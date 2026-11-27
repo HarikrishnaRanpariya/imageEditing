@@ -1,0 +1,167 @@
+/* ---- BapslaScreen base stylesheet (inlined into every layout) ----
+   Variables are injected by the renderer from the theme palette + screen format. */
+@font-face { font-family: "Cinzel"; src: url("{{assets}}/fonts/Cinzel.ttf"); font-weight: 400 900; }
+@font-face { font-family: "Cinzel Decorative"; src: url("{{assets}}/fonts/CinzelDecorative-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Cormorant Garamond"; src: url("{{assets}}/fonts/CormorantGaramond.ttf"); font-weight: 300 700; }
+@font-face { font-family: "Cormorant Garamond"; src: url("{{assets}}/fonts/CormorantGaramond-Italic.ttf"); font-style: italic; font-weight: 300 700; }
+@font-face { font-family: "Montserrat"; src: url("{{assets}}/fonts/Montserrat.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Noto Serif Gujarati"; src: url("{{assets}}/fonts/NotoSerifGujarati.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Noto Sans Gujarati"; src: url("{{assets}}/fonts/NotoSansGujarati.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Mogra"; src: url("{{assets}}/fonts/Mogra.ttf"); }
+@font-face { font-family: "Noto Serif Devanagari"; src: url("{{assets}}/fonts/NotoSerifDevanagari.ttf"); font-weight: 100 900; }
+
+:root {
+  --W: {{width}}px; --H: {{height}}px;
+  --bg1: {{bg1}}; --bg2: {{bg2}}; --bg3: {{bg3}};
+  --accent: {{accent}}; --accent2: {{accent2}}; --text: {{text}}; --muted: {{muted}}; --shadow: {{shadow}};
+  --gold: linear-gradient(175deg, #fff4c4 0%, var(--accent) 38%, #b9822a 62%, #fbe3a0 100%);
+  --orn: "{{assets}}/ornaments";
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--W); height: var(--H); overflow: hidden; background: var(--bg1); }
+body { -webkit-font-smoothing: antialiased; color: var(--text); font-family: "Cormorant Garamond", serif; }
+.canvas { position: relative; width: var(--W); height: var(--H); overflow: hidden; }
+.abs { position: absolute; }
+
+/* Background layers: rich gradient, temple-jali lattice, prabha glow, vignette */
+.bg { position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 85% at {{glow_x}} 45%, color-mix(in srgb, var(--bg3) 50%, transparent) 0%, transparent 68%),
+    linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 55%, var(--bg1) 100%); }
+.jali { position: absolute; inset: 0; background: var(--accent); opacity: .07;
+  -webkit-mask: url("{{assets}}/ornaments/jali.svg") 0 0 / 120px 120px repeat; }
+.vignette { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 75% 80% at 50% 50%, transparent 55%, rgba(0,0,0,.45) 100%); }
+.glow { position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent2) 55%, transparent) 0%,
+              color-mix(in srgb, var(--accent) 22%, transparent) 38%, transparent 68%); }
+.mandala { position: absolute; background: var(--accent); opacity: .13;
+  -webkit-mask: url("{{assets}}/ornaments/lotus-mandala.svg") center / contain no-repeat; }
+.divider { background: var(--accent); -webkit-mask: url("{{assets}}/ornaments/divider.svg") center / contain no-repeat; }
+.corner { position: absolute; width: 150px; height: 150px; background: var(--accent); opacity: .85;
+  -webkit-mask: url("{{assets}}/ornaments/corner.svg") center / contain no-repeat; }
+.corner.tr { transform: scaleX(-1); } .corner.bl { transform: scaleY(-1); } .corner.br { transform: scale(-1,-1); }
+.inset-frame { position: absolute; inset: 26px; border: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); outline-offset: 8px; pointer-events: none; }
+
+/* Typography */
+.gold { background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 10px var(--shadow)); }
+.t-gu-display { font-family: "Noto Serif Gujarati", serif; font-weight: 800; line-height: 1.42; }
+.t-gu { font-family: "Noto Serif Gujarati", serif; font-weight: 500; line-height: 1.55; }
+.t-display { font-family: "Cinzel", serif; font-weight: 700; letter-spacing: .04em; line-height: 1.08; text-transform: uppercase; }
+.t-serif { font-family: "Cormorant Garamond", serif; font-weight: 500; }
+.t-italic { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 500; }
+.t-meta { font-family: "Montserrat", sans-serif; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+.t-shadow { text-shadow: 0 3px 14px var(--shadow), 0 1px 2px rgba(0,0,0,.5); }
+.center { text-align: center; }
+/* Dark plate behind text so gold type keeps >= 4.5:1 contrast over glows/photos */
+.text-plate { position: absolute; pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, color-mix(in srgb, var(--bg1) 78%, transparent) 0%,
+              color-mix(in srgb, var(--bg1) 45%, transparent) 55%, transparent 100%); }
+[data-fit] { overflow: hidden; flex-shrink: 0; }
+
+/* Photo slots */
+.photo { position: absolute; overflow: hidden; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.photo .ph-bg { object-fit: cover; filter: blur(38px) saturate(1.1) brightness(.55); transform: scale(1.25); }
+.photo .ph { object-fit: cover; }
+.photo.contain .ph { object-fit: contain; }
+.photo.arch { clip-path: url(#arch-clip); }
+.arch-frame { position: absolute; pointer-events: none; overflow: visible; }
+.arch-frame path { fill: none; vector-effect: non-scaling-stroke; }
+.frame-rect { position: absolute; pointer-events: none; border: 5px solid var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent2) 60%, transparent) inset, 0 18px 50px rgba(0,0,0,.45); }
+.label-plate { position: absolute; left: 50%; transform: translateX(-50%); padding: 8px 34px; white-space: nowrap;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg1) 85%, transparent), color-mix(in srgb, var(--bg1) 95%, black));
+  border: 2px solid var(--accent); border-radius: 40px; font-family: "Noto Serif Gujarati", "Cormorant Garamond", serif;
+  font-weight: 600; color: var(--accent2); }
+
+/* ---- Festive motifs ---- */
+.toran { position: absolute; left: 0; right: 0; height: 120px; z-index: 5;
+  background: url("{{assets}}/ornaments/toran.svg") repeat-x 0 0 / 400px 120px;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,.45)); }
+.diya { position: absolute; width: 130px; height: 130px; background: url("{{assets}}/ornaments/diya.svg") center / contain no-repeat; }
+.morpankh { position: absolute; width: 150px; height: 560px; background: url("{{assets}}/ornaments/morpankh.svg") center / contain no-repeat;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); }
+.flower { position: absolute; width: 70px; height: 70px; background: url("{{assets}}/ornaments/flower.svg") center / contain no-repeat; opacity: .85; }
+.moon { position: absolute; border-radius: 50%;
+  background: radial-gradient(circle at 42% 40%, #ffffff 0%, #f4f1e6 38%, #d9d4c2 62%, #bdb7a3 72%, transparent 73%);
+  box-shadow: 0 0 120px 40px rgba(240,236,220,.35), 0 0 260px 120px rgba(160,170,230,.18); }
+.waves { position: absolute; background: var(--accent); -webkit-mask: url("{{assets}}/ornaments/soundwaves.svg") center / 100% 100% no-repeat; }
+
+/* ---- Live telecast: keep the lower band of the centre screen dark behind the speaker / musicians ---- */
+.telecast { position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; pointer-events: none;
+  background: linear-gradient(180deg, rgba(4,3,6,0) 0%, rgba(4,3,6,.92) 22%, #030205 40%, #020104 100%); }
+.telecast::before { content: ""; position: absolute; left: 18%; right: 18%; top: 21%; height: 2px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 35%, transparent), transparent); }
+
+/* ---- Text plates for artwork backgrounds ---- */
+.zone { position: absolute; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; gap: 14px; padding: 26px 30px; }
+.zone.glass { background: linear-gradient(180deg, color-mix(in srgb, var(--bg1) 70%, transparent), color-mix(in srgb, var(--bg1) 82%, transparent));
+  border: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); border-radius: 26px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.35); backdrop-filter: blur(8px); }
+.zone.clear { background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(0,0,0,.35), transparent 75%); }
+
+/* ---- Singhasan bays ---- */
+.bay { position: absolute; filter: drop-shadow(0 22px 34px rgba(0,0,0,.6)); }
+.bay .photo { background: radial-gradient(ellipse at 50% 40%, #5a0d18, #1c0307); }
+.bay svg.singhasan { position: absolute; left: 0; top: 0; }
+.bay-label { position: absolute; transform: translateX(-50%); white-space: nowrap; z-index: 6; }
+
+/* ---- Kirtan lyrics ---- */
+.lyrics { font-family: "Noto Serif Gujarati", serif; font-weight: 600; color: var(--text); line-height: 1.5; }
+.lyrics .st { margin-bottom: .55em; }
+.lyrics .ln { white-space: nowrap; }
+.lyrics .ln.in { padding-left: 2.2em; color: var(--accent2); }
+.lyrics .mk { display: inline-block; margin-left: .5em; padding: 0 .45em; font-size: .55em; line-height: 1.6; vertical-align: middle;
+  border: 2px solid var(--accent); border-radius: 1em; color: var(--accent); font-weight: 700; }
+
+@font-face { font-family: "Open Sans"; src: url("{{assets}}/fonts/OpenSans.ttf"); font-weight: 300 800; font-stretch: 75% 100%; }
+.t-pro { font-family: "Open Sans", "Montserrat", sans-serif; }
+
+/* ---- Mirrored side screen: identical content to the other side, layout positions swapped.
+   The canvas is flipped and every photo / text group (.photo, .cf) is flipped back, so photos and text
+   are NEVER mirrored — only their positions are. ---- */
+body.mirror .canvas { scale: -1 1; }
+body.mirror .canvas .photo, body.mirror .canvas .cf { scale: -1 1; }
+
+/* ---- Telecast zone, centre shape: dark only behind the seated speaker (mid-centre bottom) ---- */
+.telecast.center-zone { left: 50%; right: auto; transform: translateX(-50%);
+  background: radial-gradient(ellipse 50% 100% at 50% 100%, #020104 0%, #020104 52%, rgba(2,1,4,.93) 62%, rgba(2,1,4,.7) 74%, rgba(2,1,4,.35) 87%, rgba(2,1,4,0) 100%); }
+.telecast.center-zone::before { display: none; }
+
+/* ---- Motion layers (animated centre); positions are computed per frame by the renderer ---- */
+.fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.fx .p { position: absolute; border-radius: 50%; background: radial-gradient(circle, #fff6d6 0%, var(--accent) 45%, transparent 70%); }
+.fx .sweep { position: absolute; top: -40%; height: 180%; width: 520px; transform: rotate(18deg);
+  background: linear-gradient(90deg, transparent, rgba(255,240,200,.16), rgba(255,255,255,.26), rgba(255,240,200,.16), transparent);
+  mix-blend-mode: screen; }
+.fx .halo { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,236,190,.35), transparent 65%); }
+
+/* ---- Window frames from artwork (Sinhasan_Stars): photos sit BEHIND the art's transparent arches ---- */
+.art-overlay { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+
+/* ---- Mosaic tiles ---- */
+.tile { position: absolute; border-radius: 14px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,.5);
+  outline: 3px solid color-mix(in srgb, var(--accent) 80%, transparent); outline-offset: -3px; }
+.tile .photo { inset: 0; }
+
+/* ---- Medallion ---- */
+.medal-ring { position: absolute; border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 0 10px var(--accent), 0 0 0 16px color-mix(in srgb, var(--accent2) 60%, transparent), 0 30px 80px rgba(0,0,0,.6); }
+.photo.round { border-radius: 50%; }
+
+/* ---- Cutouts (background-removed darshan subjects) ---- */
+.photo.cutout { overflow: visible; }
+.photo.cutout img.cut { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; object-fit: contain;
+  object-position: 50% 100%; filter: drop-shadow(0 18px 30px rgba(0,0,0,.55)) drop-shadow(0 0 2px rgba(0,0,0,.3)); }
+.photo.cutout img.cut.blend { filter: none; object-fit: fill; }
+.halo-disc { position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent2) 55%, transparent) 0%, color-mix(in srgb, var(--accent) 28%, transparent) 34%, transparent 68%); }
+.rays { position: absolute; inset: -40%; pointer-events: none; opacity: .16;
+  background: repeating-conic-gradient(from 0deg at 50% 60%, var(--accent2) 0deg 2deg, transparent 2deg 9deg);
+  -webkit-mask: radial-gradient(circle at 50% 60%, #000 0%, transparent 55%); }
+.floor { position: absolute; left: 0; right: 0; bottom: 0; height: 120px;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg1) 85%, black)); }

@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- center/kirtan: Thakorji arch | Kirtan Aradhana + current kirtan | Swamishri arch, sound-wave ribbons.
+     Content lives in the upper band; the lower telecast band stays dark for the music team / live telecast. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.title-col { position:absolute; left:600px; width:1360px; top:20px; height:{{content_h}}px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; gap:4px; }
+.title-gu { font-size:118px; width:1300px; max-height:170px; }
+.title-en { font-size:62px; width:1300px; max-height:84px; white-space:nowrap; }
+.kirtan { font-family:"Noto Serif Gujarati",serif; font-weight:600; font-size:52px; color:var(--accent2); width:1240px; max-height:86px; white-space:nowrap; }
+.poet { font-size:30px; color:var(--muted); }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="bg"></div><div class="jali"></div>
+  <div class="waves" style="left:0;right:0;top:{{waves_top}}px;height:260px;opacity:.38"></div>
+  <div class="text-plate" style="left:560px;top:-80px;width:1440px;height:{{plate_h}}px"></div>
+  {{> partials/arch-photo.html slot=left x=170 y=26 w=@arch_w h=@arch_h}}
+  {{> partials/arch-photo.html slot=right x=@right_x y=26 w=@arch_w h=@arch_h}}
+  <div class="title-col">
+    {{#if title_gu}}<div class="t-gu-display gold title-gu" data-fit data-min="60">{{title_gu}}</div>{{/if}}
+    {{#if title}}<div class="t-display gold title-en" data-fit data-min="40">{{title}}</div>{{/if}}
+    <div class="divider" style="width:560px;height:52px"></div>
+    {{#if kirtan_title_gu}}<div class="kirtan t-shadow" data-fit data-min="{{min_text}}">{{kirtan_title_gu}}</div>{{/if}}
+    {{#if kirtan_poet_gu}}<div class="t-meta poet" style="letter-spacing:.06em;text-transform:none;font-family:'Noto Serif Gujarati',serif">— {{kirtan_poet_gu}}</div>{{/if}}
+  </div>
+  {{> partials/telecast.html}}
+</div>
+</body></html>

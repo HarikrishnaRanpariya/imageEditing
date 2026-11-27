@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- side/background-focus: the same organisation artwork as the centre, cropped around its figures (never cutting
+     one; figure_span in config/backgrounds.json), so side and centre screens read as one set. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.top { position:absolute; left:110px; right:110px; top:40px; height:180px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+.top .gu { font-family:"Noto Serif Gujarati",serif; font-weight:800; font-size:80px; line-height:1.3; max-height:120px; white-space:nowrap; }
+.shade { position:absolute; left:0; right:0; top:0; height:300px; background: linear-gradient(180deg, rgba(0,0,0,.55), transparent); }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  {{> partials/rect-photo.html slot=art x=0 y=0 w=@width h=@height}}
+  {{#if title_gu}}<div class="shade"></div><div class="cf top"><div class="gu gold" style="width:1680px" data-fit data-min="48">{{title_gu}}</div></div>{{/if}}
+</div>
+</body></html>

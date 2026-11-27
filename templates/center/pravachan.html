@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- center/pravachan: topic image on one side, topic title + speaker on the other. The speaker sits in front of
+     the screen with live telecast, so the lower band is kept dark (telecast_pct). options.image_side: left|right. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.imgwrap { position:absolute; top:0; height:{{img_h}}px; width:1300px; {{#if image_right}}right:0;{{else}}left:0;{{/if}}
+  -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%), linear-gradient({{#if image_right}}90deg{{else}}270deg{{/if}}, transparent 0%, #000 30%);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.title-col { position:absolute; top:40px; height:{{content_h}}px; width:1120px; {{#if image_right}}left:110px;{{else}}right:110px;{{/if}}
+  display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:8px; }
+.label { font-size:30px; color:var(--accent); }
+.title-gu { font-size:120px; width:1120px; max-height:190px; }
+.title-en { font-size:{{title_en_px}}px; line-height:1.1; width:1120px; max-height:{{title_en_h}}px; }
+.speaker { font-size:50px; color:var(--accent2); width:1080px; max-height:70px; white-space:nowrap; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="bg"></div><div class="jali"></div>
+  <div class="mandala" style="{{#if image_right}}left{{else}}right{{/if}}:-300px;top:-420px;width:1400px;height:1400px;opacity:.10"></div>
+  <div class="imgwrap">{{> partials/rect-photo.html slot=topic x=0 y=0 w=1300 h=@img_h}}</div>
+  <div class="title-col">
+    <div class="t-meta label">{{label}}</div>
+    {{#if title_gu}}<div class="t-gu-display gold title-gu" data-fit data-min="60">{{title_gu}}</div>{{/if}}
+    {{#if title}}<div class="t-display gold title-en" data-fit data-min="44">{{title}}</div>{{/if}}
+    <div class="divider" style="width:520px;height:48px"></div>
+    {{#if subtitle}}<div class="t-italic t-shadow speaker" data-fit data-min="{{min_text}}">{{subtitle}}</div>{{/if}}
+  </div>
+  {{> partials/telecast.html}}
+</div>
+</body></html>

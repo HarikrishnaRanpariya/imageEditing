@@ -1,0 +1,48 @@
+{
+  "id": "sample-fest-guru-purnima",
+  "category": "festival",
+  "created": "2026-11-22T16:25:47",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "Guru Purnima",
+    "title_gu": "ગુરુ પૂર્ણિમા",
+    "subtitle": "",
+    "date": "2026-07-29",
+    "date_text": "Wednesday, 29 July 2026",
+    "show_date": false,
+    "tithi_gu": "અષાઢ સુદ ૧૫",
+    "tithi_en": "Ashadh sud 15",
+    "calendar_source": "https://www.anirdesh.com/kirtan/utsav-dates.php?year=2026"
+  },
+  "screens": {
+    "left": {
+      "layout": "side/festival-message",
+      "slots": {
+        "photo": {
+          "query": {
+            "festival": "guru-purnima",
+            "subject": "mahant-swami",
+            "require_faces": true
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        }
+      }
+    },
+    "center": {
+      "layout": "center/background-art",
+      "slots": {}
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "palette": "night-indigo",
+  "background": "parampara-cosmic",
+  "festival": "guru-purnima"
+}

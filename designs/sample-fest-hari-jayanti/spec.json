@@ -1,0 +1,74 @@
+{
+  "id": "sample-fest-hari-jayanti",
+  "category": "festival",
+  "created": "2026-11-22T16:24:30",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "Shri Hari Jayanti",
+    "title_gu": "શ્રીહરિ જયંતિ",
+    "subtitle": "",
+    "date": "2026-03-26",
+    "date_text": "Thursday, 26 March 2026",
+    "show_date": false,
+    "tithi_gu": "ચૈત્ર સુદ ૯",
+    "tithi_en": "Chaitra sud 9",
+    "calendar_source": "https://www.anirdesh.com/kirtan/utsav-dates.php?year=2026"
+  },
+  "screens": {
+    "left": {
+      "layout": "side/festival-message",
+      "slots": {
+        "photo": {
+          "query": {
+            "festival": "hari-jayanti",
+            "subject": "mahant-swami",
+            "require_faces": true
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        }
+      }
+    },
+    "center": {
+      "layout": "center/festival-medallion",
+      "slots": {
+        "bg": {
+          "query": {
+            "festival": "hari-jayanti"
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        },
+        "medal": {
+          "query": {
+            "tags": [
+              "source:murti-darshan",
+              "shrine:B"
+            ],
+            "latest": true
+          },
+          "fallback": {
+            "subject": "bhagwan-swaminarayan",
+            "exclude_subjects": [
+              "mahant-swami"
+            ]
+          },
+          "replace": true
+        }
+      }
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "palette": "kesari-gold",
+  "festival": "hari-jayanti"
+}

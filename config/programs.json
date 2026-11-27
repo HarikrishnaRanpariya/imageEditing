@@ -1,0 +1,113 @@
+{
+  "$comment": "Program packs (bapsla make program <id> / make ravi-sabha). kinds map a segment to a design category + default args. cuesheet_rules: keywords (matched in the lowercase entry title of an Ontime cue sheet; 'ignore' wins) → kind; only entries whose Video_BackScreen is empty or '[Backdrop]' produce screens. Learned from the Ravisabha cue sheet of 22 Nov 2026 (reference/cuesheet/): centre = backdrop for nearly every segment; sides mostly carry live darshan video, slides or AirPlay, so the side images are clean holding cards and slide backgrounds.",
+  "ravi-sabha": {
+    "label": "Ravi Sabha (weekly assembly)",
+    "weekdays": [
+      5,
+      6
+    ],
+    "default_weekday": 6,
+    "palette": "kesari-gold",
+    "kinds": {
+      "pre": {
+        "category": "murti",
+        "label": "Pre-sabha darshan"
+      },
+      "opening": {
+        "category": "kirtan",
+        "label": "Stuti · Dhun · Prarthana · Kirtan",
+        "args": {
+          "title": "Kirtan Aradhana",
+          "title_gu": "કીર્તન આરાધના"
+        }
+      },
+      "katha": {
+        "category": "pravachan",
+        "label": "Sant katha / pravachan (topic)"
+      },
+      "lecture": {
+        "category": "professional",
+        "label": "Lecture / seminar (professional)",
+        "args": {
+          "brand": "baps-charities"
+        }
+      },
+      "sabha": {
+        "category": "sabha",
+        "label": "Sabha backdrop",
+        "args": {
+          "title": "Ravi Sabha",
+          "title_gu": "રવિ સભા"
+        }
+      },
+      "closing": {
+        "category": "generic",
+        "label": "Announcements · Sankalp · Arti (holding backdrop)",
+        "args": {
+          "background": "parampara-cosmic"
+        }
+      }
+    },
+    "default_segments": [
+      {
+        "kind": "pre"
+      },
+      {
+        "kind": "opening"
+      },
+      {
+        "kind": "sabha"
+      },
+      {
+        "kind": "closing"
+      }
+    ],
+    "always": [
+      {
+        "kind": "pre",
+        "first": true
+      },
+      {
+        "kind": "closing"
+      }
+    ],
+    "cuesheet_rules": {
+      "ignore": [
+        "emcee",
+        "pujan",
+        "video",
+        "ashirwad",
+        "arti",
+        "ashtak",
+        "nididhyasan",
+        "timer",
+        "viday shlok"
+      ],
+      "opening": [
+        "dhoon",
+        "dhun",
+        "prathana",
+        "prarthana",
+        "stuti",
+        "kirtan"
+      ],
+      "lecture": [
+        "lecture",
+        "seminar",
+        "speech",
+        "presentation",
+        "workshop"
+      ],
+      "katha": [
+        "sant katha",
+        "katha:",
+        "pravachan",
+        "discourse"
+      ],
+      "closing": [
+        "announcement",
+        "sankalp"
+      ]
+    }
+  }
+}

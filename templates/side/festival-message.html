@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- side/festival-message: utsav name, tithi + date, significance (config/festivals.json), arch photo. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.col { position:absolute; left:110px; width:1000px; top:130px; height:{{col_h_side}}px; display:flex; flex-direction:column; justify-content:center; gap:14px; }
+.jay { font-family:"Noto Serif Gujarati",serif; font-size:38px; font-weight:600; }
+.title-gu { font-size:112px; max-height:260px; width:1000px; }
+.title-en { font-size:62px; max-height:150px; width:1000px; }
+.tithi { font-family:"Noto Serif Gujarati",serif; font-size:44px; font-weight:600; color:var(--accent2); }
+.when { font-size:30px; color:var(--muted); }
+.sig { font-size:48px; line-height:1.3; color:var(--text); max-height:260px; width:1000px; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="bg"></div><div class="jali"></div>
+  <div class="mandala" style="left:-420px;top:-160px;width:1400px;height:1400px;opacity:.08"></div>
+  <div class="glow" style="left:1030px;top:-80px;width:950px;height:1240px"></div>
+  {{#if motif_moon}}<div class="moon" style="left:860px;top:70px;width:230px;height:230px"></div>{{/if}}
+  {{> partials/arch-photo.html slot=photo x=1180 y=120 w=620 h=880}}
+  <div class="cf col">
+    {{#if jay}}<div class="jay gold">{{jay}}</div>{{/if}}
+    {{#if title_gu}}<div class="t-gu-display gold title-gu" data-fit data-max="150" data-min="60">{{title_gu}}</div>{{/if}}
+    {{#if title}}<div class="t-display gold title-en" data-fit data-min="{{min_text}}">{{title}}</div>{{/if}}
+    {{#if tithi_gu}}<div class="tithi t-shadow">{{tithi_gu}}</div>{{/if}}
+    {{#if date_text}}<div class="t-meta when">{{date_text}}</div>{{/if}}
+    <div class="divider" style="width:480px;height:46px;margin-left:-40px"></div>
+    {{#if significance_en}}<div class="t-italic t-shadow sig" data-fit data-min="{{min_text}}">{{significance_en}}</div>{{/if}}
+  </div>
+  {{#if motif_diya}}{{&diyas_html}}{{/if}}
+  {{> partials/festive.html}}
+  <div class="inset-frame"></div>
+  <div class="vignette" style="opacity:.6"></div>
+</div>
+</body></html>

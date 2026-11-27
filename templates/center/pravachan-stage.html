@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- center/pravachan-stage: broadcast-style stage for a seated speaker with live telecast.
+     3-bay grid (margins 120 · bays 780 | 760 | 780): image bay · speaker bay · title bay.
+     The speaker bay is *designed* darkness — a low-key centre with a soft overhead backlight that rims the speaker on
+     camera — not a blob. One hue family (palette bg1→bg3 + gold accent), 60/30/10, editorial type hierarchy.
+     options.mirror swaps image/title bays (photo and text are never flipped). -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.stage { position:absolute; inset:0; background:
+  radial-gradient(ellipse 34% 75% at 20% 48%, color-mix(in srgb, var(--bg3) 55%, transparent) 0%, transparent 70%),
+  radial-gradient(ellipse 30% 70% at 80% 42%, color-mix(in srgb, var(--bg2) 70%, transparent) 0%, transparent 72%),
+  linear-gradient(180deg, color-mix(in srgb, var(--bg1) 92%, var(--bg2)) 0%, color-mix(in srgb, var(--bg1) 70%, black) 100%); }
+.beam { position:absolute; left:50%; top:-60px; width:760px; height:620px; transform:translateX(-50%);
+  background: radial-gradient(ellipse 50% 60% at 50% 0%, color-mix(in srgb, var(--accent2) 16%, transparent) 0%, transparent 70%); }
+.floor { position:absolute; left:0; right:0; bottom:0; height:100%;
+  background: linear-gradient(180deg, transparent 0%, transparent 44%, rgba(3,2,4,.5) 66%, rgba(3,2,4,.93) 86%, rgb(3,2,4) 100%); }
+.motif { position:absolute; right:-260px; top:-170px; width:1100px; height:1100px; opacity:.07; }
+.keyline { position:absolute; left:120px; right:120px; top:54px; height:1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 55%, transparent) 18%, transparent 42%, transparent 58%, color-mix(in srgb, var(--accent) 55%, transparent) 82%, transparent); }
+.tblock { position:absolute; left:1660px; width:780px; top:96px; height:{{content_h}}px; display:flex; flex-direction:column; justify-content:center; gap:18px; }
+.eyebrow { font-family:"Montserrat",sans-serif; font-weight:600; font-size:28px; letter-spacing:.34em; text-transform:uppercase; color:var(--muted); }
+.rule { width:120px; height:3px; background:var(--gold); border-radius:2px; }
+.t-gu { font-family:"Noto Serif Gujarati",serif; font-weight:800; font-size:150px; line-height:1.3; width:780px; max-height:380px; }
+.t-en-sub { font-family:"Cormorant Garamond",serif; font-weight:600; font-size:68px; line-height:1.12; color:var(--accent2); width:780px; max-height:160px; }
+.t-en-main { font-family:"Cormorant Garamond",serif; font-weight:700; font-size:146px; line-height:1.0; letter-spacing:-.005em; width:780px; max-height:380px; }
+.seat { position:absolute; left:50%; bottom:0; width:1020px; height:70%; transform:translateX(-50%); z-index:20; pointer-events:none;
+  background: radial-gradient(ellipse 50% 100% at 50% 100%, rgba(2,1,3,1) 0%, rgba(2,1,3,.97) 46%, rgba(2,1,3,.75) 64%, rgba(2,1,3,.3) 82%, transparent 100%); }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="stage"></div>
+  <div class="mandala motif"></div>
+  <div class="beam"></div>
+  {{> partials/cutout-photo.html slot=topic x=140 y=40 w=760 h=728}}
+  <div class="floor"></div>
+  <div class="keyline"></div>
+  <div class="cf tblock">
+    {{#if label}}<div class="eyebrow">{{label}}</div>{{/if}}
+    <div class="rule"></div>
+    {{#if title_gu}}<div class="t-gu gold" data-fit data-min="64">{{title_gu}}</div>
+      {{#if title}}<div class="t-en-sub" data-fit data-min="{{min_text}}">{{title}}</div>{{/if}}
+    {{else}}{{#if title}}<div class="t-en-main gold" data-fit data-min="56">{{title}}</div>{{/if}}{{/if}}
+    {{#if subtitle}}<div class="t-en-sub" style="font-style:italic;font-size:44px" data-fit data-min="{{min_text}}">{{subtitle}}</div>{{/if}}
+  </div>
+  <div class="seat"></div>
+</div>
+</body></html>

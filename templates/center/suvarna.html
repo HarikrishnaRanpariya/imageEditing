@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- center/suvarna: "gold leaf on ink". Warm-black lacquer ground with paper grain and drifting gold dust, a
+     Thakorji (left) and Swamishri (right) in one pair of identical gilt jharokha windows, mirrored about the centre
+     axis; centred typography between them; a faint gold-line mandir silhouette on a gilded horizon on the same axis. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.ground { position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 30% 75% at 84% 48%, color-mix(in srgb, var(--bg3) 70%, transparent) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 75% at 16% 48%, color-mix(in srgb, var(--bg3) 70%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, var(--bg2) 0%, var(--bg1) 100%); }
+svg.fx { position:absolute; left:0; top:0; width:2560px; height:768px; }
+.grain { position:absolute; inset:0; opacity:.22; mix-blend-mode:overlay; }
+/* gold line mandir silhouette on a gilded horizon */
+.horizon { position:absolute; left:690px; width:1180px; top:676px; height:3px;
+  background: linear-gradient(90deg, transparent, var(--accent) 18%, var(--accent2) 50%, var(--accent) 82%, transparent); opacity:.75; }
+.mandir { position:absolute; left:980px; width:600px; top:420px; height:256px; opacity:.16;
+  background: linear-gradient(180deg, var(--accent2), var(--accent));
+  -webkit-mask: url("{{assets}}/ornaments/mandir-skyline.svg") 50% 100% / contain no-repeat; }
+.mandir-glow { position:absolute; left:910px; width:740px; top:520px; height:240px; border-radius:50%;
+  background: radial-gradient(ellipse at 50% 70%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%); }
+/* One gilt jharokha per darshan, identical and mirrored (crop + frame only — no cutout, nothing over a murti or face) */
+.backlight { position:absolute; top:64px; width:680px; height:680px; border-radius:50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 34%, transparent) 0%, color-mix(in srgb, var(--accent) 10%, transparent) 45%, transparent 70%); }
+.photo[data-slot="left"] .ph-bg { display:none; }
+.photo[data-slot="left"], .photo[data-slot="right"] { -webkit-mask: url("{{assets}}/ornaments/jharokha-window.svg") 0 0 / 100% 100% no-repeat; }
+.jh-depth { position:absolute; pointer-events:none;
+  background: radial-gradient(ellipse 70% 62% at 50% 46%, transparent 58%, rgba(0,0,0,.6) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.3) 0%, transparent 16%, transparent 80%, rgba(0,0,0,.45) 100%);
+  -webkit-mask: url("{{assets}}/ornaments/jharokha-window.svg") 0 0 / 100% 100% no-repeat; }
+.jh-shadow { position:absolute; filter: drop-shadow(0 30px 50px rgba(0,0,0,.7)); }
+.jh-shadow > div { position:absolute; inset:0; background: var(--bg1); -webkit-mask: url("{{assets}}/ornaments/jharokha-window.svg") 0 0 / 100% 100% no-repeat; }
+.jh-frame { position:absolute; pointer-events:none; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 45%, transparent)) drop-shadow(0 4px 6px rgba(0,0,0,.6)); }
+.jh-frame > div { position:absolute; inset:0; background: var(--gold);
+  -webkit-mask: url("{{assets}}/ornaments/jharokha-frame.svg") 0 0 / 100% 100% no-repeat; }
+/* Typography — centred on the axis between the windows */
+.copy { position:absolute; left:750px; top:58px; width:1060px; height:420px; z-index:6; display:flex; flex-direction:column;
+  justify-content:center; align-items:center; text-align:center; }
+.kicker { display:flex; align-items:center; gap:22px; font-family:"Noto Serif Gujarati", serif; font-weight:500; font-size:32px; color:var(--muted); }
+.kicker .bar { width:90px; height:3px; background:var(--accent); }
+.headline { font-size:150px; width:1060px; max-height:220px; margin-top:4px; }
+.english { font-family:"Cinzel", serif; font-weight:600; font-size:46px; letter-spacing:.32em; color:var(--text); white-space:nowrap;
+  max-width:1060px; margin-top:-8px; }
+.date { margin-top:22px; padding:0 6px; font-size:30px; letter-spacing:.24em; color:var(--accent2); display:flex; align-items:center; gap:20px; }
+.date::before, .date::after { content:""; width:14px; height:14px; transform:rotate(45deg); background:var(--accent); flex:none; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="2"/>
+    <feColorMatrix type="saturate" values="0"/></filter>
+  <filter id="dust"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="1" seed="8" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .85  0 0 0 0 .55  0 0 0 9 -6.6"/></filter>
+  <radialGradient id="dustfade" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <mask id="dustmask"><rect width="2560" height="768" fill="url(#dustfade)"/></mask>
+</defs></svg>
+<div class="canvas">
+  <div class="ground"></div>
+  <svg class="fx" viewBox="0 0 2560 768">
+    <g opacity=".5" mask="url(#dustmask)"><rect width="2560" height="768" filter="url(#dust)"/></g>
+  </svg>
+  <div class="mandir-glow"></div><div class="mandir"></div><div class="horizon"></div>
+
+  <div class="backlight" style="left:30px"></div>
+  <div class="jh-shadow" style="left:170px;top:104px;width:400px;height:600px"><div></div></div>
+  {{> partials/rect-photo.html slot=left x=170 y=104 w=400 h=600}}
+  <div class="jh-depth" style="left:170px;top:104px;width:400px;height:600px"></div>
+  <div class="jh-frame" style="left:130px;top:8px;width:480px;height:736px"><div></div></div>
+
+  <div class="backlight" style="left:1850px"></div>
+  <div class="jh-shadow" style="left:1990px;top:104px;width:400px;height:600px"><div></div></div>
+  {{> partials/rect-photo.html slot=right x=1990 y=104 w=400 h=600}}
+  <div class="jh-depth" style="left:1990px;top:104px;width:400px;height:600px"></div>
+  <div class="jh-frame" style="left:1950px;top:8px;width:480px;height:736px"><div></div></div>
+
+  <div class="copy">
+    <div class="kicker"><span class="bar"></span>॥ શ્રી સ્વામિનારાયણો વિજયતે ॥<span class="bar"></span></div>
+    {{#if title_gu}}<div class="t-gu-display gold headline" data-fit data-min="84">{{title_gu}}</div>{{/if}}
+    {{#if title}}<div class="english" data-fit data-min="34">{{title}}</div>{{/if}}
+    {{#if date_text}}<div class="t-meta date" data-fit data-min="30" style="max-width:1060px;justify-content:center">{{date_text}}</div>{{/if}}
+  </div>
+  <svg class="fx grain" viewBox="0 0 2560 768"><rect width="2560" height="768" filter="url(#paper)"/></svg>
+  <div class="vignette" style="background: radial-gradient(ellipse 75% 95% at 50% 50%, transparent 60%, rgba(0,0,0,.5) 100%)"></div>
+</div>
+</body></html>

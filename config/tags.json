@@ -1,0 +1,146 @@
+{
+  "$comment": "Caption keyword rules -> tags. Matching is case-insensitive substring on caption + page title. Order of 'subjects' does not matter; an image can have many tags. Edit freely and run `bapsla library retag` to apply to the whole library.",
+  "subjects": {
+    "mahant-swami": [
+      "swamishri",
+      "mahant swami",
+      "param pujya mahant",
+      "p. p. mahant",
+      "msm"
+    ],
+    "pramukh-swami": [
+      "pramukh swami",
+      "pramukhswami",
+      "psm"
+    ],
+    "yogiji-maharaj": [
+      "yogiji maharaj",
+      "yogi bapa",
+      "yogi smruti"
+    ],
+    "shastriji-maharaj": [
+      "shastriji maharaj"
+    ],
+    "bhagatji-maharaj": [
+      "bhagatji maharaj"
+    ],
+    "gunatitanand-swami": [
+      "gunatitanand",
+      "aksharbrahma",
+      "akshar-purushottam",
+      "aksharbrahman",
+      "shri gunatitanand swami"
+    ],
+    "bhagwan-swaminarayan": [
+      "bhagwan swaminarayan",
+      "shriji maharaj",
+      "harikrishna maharaj",
+      "ghanshyam maharaj",
+      "nilkanth varni",
+      "akshar-purushottam maharaj",
+      "thakorji",
+      "bhagwan shri swaminarayan",
+      "parabrahma",
+      "shri swaminarayan"
+    ],
+    "murti": [
+      "murti",
+      "murtis",
+      "darshan of shri",
+      "harikrishna maharaj",
+      "akshar-purushottam maharaj",
+      "ghanshyam maharaj",
+      "nilkanth varni",
+      "radhaji",
+      "bhagwan shri krishna",
+      "shri krishna"
+    ],
+    "mandir": [
+      "mandir",
+      "shikhar",
+      "akshar dwar",
+      "smruti mandir",
+      "akshardham"
+    ]
+  },
+  "scenes": {
+    "puja": [
+      "puja",
+      "pooja"
+    ],
+    "darshan": [
+      "darshan",
+      "engrossed"
+    ],
+    "sabha": [
+      "sabha",
+      "assembly",
+      "address",
+      "blessings",
+      "pravachan"
+    ],
+    "arti": [
+      "arti",
+      "aarti"
+    ],
+    "kirtan": [
+      "kirtan",
+      "sing",
+      "bhajan"
+    ],
+    "blessing": [
+      "blesses",
+      "blessing",
+      "ashirvad",
+      "sanctifies",
+      "sanctified"
+    ],
+    "children": [
+      "child",
+      "children",
+      "balak",
+      "balika",
+      "kishore",
+      "kishori",
+      "yuvak"
+    ],
+    "festival": [
+      "utsav",
+      "celebration",
+      "festival",
+      "diwali",
+      "annakut",
+      "janmashtami",
+      "holi",
+      "fuldol",
+      "navratri",
+      "purnima"
+    ],
+    "murti-pratishtha": [
+      "pratishtha"
+    ],
+    "scripture": [
+      "shikshapatri",
+      "satsang diksha",
+      "vachanamrut",
+      "swamini vato",
+      "scriptural"
+    ],
+    "travel": [
+      "arrives",
+      "departs",
+      "welcome",
+      "airport"
+    ]
+  },
+  "negative": {
+    "$comment": "Images with these caption words are de-prioritised for hero slots (still searchable).",
+    "words": [
+      "list of",
+      "document",
+      "letter",
+      "file",
+      "screen"
+    ]
+  }
+}

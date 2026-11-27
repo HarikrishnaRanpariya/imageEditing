@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Wrapper: runs the bapsla CLI with the project virtualenv (creates it on first use).
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PY="$ROOT/.venv/bin/python"
+if [[ ! -x "$PY" ]]; then
+  echo "Creating virtualenv in $ROOT/.venv ..." >&2
+  "$(command -v python3.12 || command -v python3)" -m venv "$ROOT/.venv"
+  "$ROOT/.venv/bin/pip" install -q -r "$ROOT/requirements.txt"
+fi
+cd "$ROOT"
+exec "$PY" -m bapsla "$@"

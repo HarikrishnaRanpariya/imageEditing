@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- center/hero-panorama: one wide hero photo melting into a colour field with the event title.
+     `mirror` swaps sides of the LAYOUT (the photo itself is never flipped). -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.hero { position:absolute; top:0; height:768px; width:1640px; {{#if mirror}}left:0;{{else}}right:0;{{/if}}
+  -webkit-mask-image: linear-gradient({{#if mirror}}270deg{{else}}90deg{{/if}}, transparent 0%, #000 34%, #000 100%); }
+.hero .photo { inset:0; }
+.title-col { position:absolute; top:60px; height:648px; width:1080px; {{#if mirror}}right:110px;{{else}}left:110px;{{/if}}
+  display:flex; flex-direction:column; justify-content:center; align-items:{{#if mirror}}flex-end{{else}}flex-start{{/if}};
+  text-align:{{#if mirror}}right{{else}}left{{/if}}; gap:12px; }
+.title-gu { font-size:140px; width:1080px; max-height:200px; }
+.title-en { font-size:96px; line-height:1.1; width:1080px; max-height:220px; }
+.subtitle { font-size:48px; color:var(--accent2); width:1000px; max-height:130px; }
+.when { font-size:32px; color:var(--muted); }
+.rule { width:520px; height:4px; background:var(--gold); border-radius:2px; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="bg"></div><div class="jali"></div>
+  <div class="mandala" style="{{#if mirror}}right{{else}}left{{/if}}:-420px;top:-300px;width:1400px;height:1400px"></div>
+  <div class="hero">{{> partials/rect-photo.html slot=hero x=0 y=0 w=1640 h=768}}</div>
+  <div class="title-col">
+    {{#if title_gu}}<div class="t-gu-display gold title-gu" data-fit data-min="60">{{title_gu}}</div>{{/if}}
+    {{#if title}}<div class="t-display gold title-en" data-fit data-min="50">{{title}}</div>{{/if}}
+    <div class="rule"></div>
+    {{#if subtitle}}<div class="t-italic t-shadow subtitle" data-fit data-min="34">{{subtitle}}</div>{{/if}}
+    {{#if date_text}}<div class="t-meta when">{{date_text}}</div>{{/if}}
+  </div>
+  <div class="inset-frame" style="inset:22px"></div>
+  <div class="vignette" style="opacity:.6"></div>
+</div>
+</body></html>

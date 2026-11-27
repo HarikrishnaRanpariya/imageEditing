@@ -1,0 +1,54 @@
+{
+  "id": "2026-11-22-ravi-sabha-03-healing-in-harmony-integrating-ayurveda-in-moder",
+  "category": "professional",
+  "created": "2026-11-24T23:15:00",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "Healing in Harmony: Integrating Ayurveda in Modern Medicine",
+    "title_gu": "",
+    "subtitle": "",
+    "date": "2026-11-22",
+    "date_text": "Sunday, 22 November 2026",
+    "show_date": false
+  },
+  "screens": {
+    "left": {
+      "layout": "side/pro-title",
+      "slots": {}
+    },
+    "center": {
+      "layout": "center/pro-brand",
+      "slots": {}
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "brand": "baps-charities",
+  "palette": "brand:baps-charities",
+  "look": "brand-clean",
+  "extras": [
+    {
+      "name": "slide-title",
+      "layout": "side/slide-background",
+      "options": {
+        "variant": "title"
+      }
+    },
+    {
+      "name": "slide-content",
+      "layout": "side/slide-background",
+      "options": {
+        "variant": "content"
+      }
+    }
+  ],
+  "exclude_media_ids": [
+    "882555",
+    "md-43-20261122A",
+    "md-43-20261122B",
+    "md-43-20261122D"
+  ]
+}

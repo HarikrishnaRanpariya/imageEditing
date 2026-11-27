@@ -1,0 +1,46 @@
+.venv/
+__pycache__/
+*.pyc
+.cache/
+.DS_Store
+
+# Downloaded BAPS photos are large and © BAPS — keep them local; the index (library/index.db) is shareable.
+library/images/
+library/full/
+library/render/
+library/research.db
+library/research.db-journal
+
+# Render intermediates (spec.json, render.json, PNG outputs and preview stay tracked)
+designs/*/build/
+
+# Large ML models are downloaded on first use (rembg ISNet ~179 MB)
+assets/models/models/
+*.raw.png
+designs/*/layered/
+designs/*/profiles/
+designs/*/*-package.zip
+
+# ---- Public repo: core toolchain only -------------------------------------------------------------------------
+# Generated outputs (renders, previews, motion, PSDs, packages, render logs) never go to git; a design is its
+# thinking (concept.md) + recipe (spec.json) — re-render to get the images.
+designs/*/*
+!designs/*/spec.json
+!designs/*/concept.md
+
+# Local photo index (rebuild with `scripts/bapsla library sync`) and cached scripture (re-fetched on demand)
+library/
+content/
+
+# BAPS organisation artwork, logos and image textures — copied in locally; see SETUP.md step 5.
+assets/backgrounds/
+assets/brands/
+assets/portraits/
+
+# Personal/session data: history logs, cue-sheet snapshots, editor state
+history/*.jsonl
+reference/
+*.new
+
+# Editor/tool lock files
+.github/extensions/*/.source-write.lock

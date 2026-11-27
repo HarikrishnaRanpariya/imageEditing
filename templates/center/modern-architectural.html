@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.field { position:absolute; inset:0; background:linear-gradient(125deg,var(--bg1),var(--bg2),var(--bg1)); }
+.arch-shape { position:absolute; top:-350px; left:665px; width:1230px; height:1050px;
+  border-radius:50% 50% 0 0; border:24px solid color-mix(in srgb,var(--accent) 14%,transparent); }
+.arch-inner { position:absolute; top:-260px; left:755px; width:1050px; height:960px;
+  border-radius:50% 50% 0 0; border:6px solid color-mix(in srgb,var(--accent) 27%,transparent); }
+.temple { position:absolute; left:790px; bottom:12px; width:980px; height:220px;
+  color:var(--accent); opacity:.12; }
+.photo .ph-bg { display:none; }
+.copy { position:absolute; left:730px; top:190px; width:1100px; height:380px; text-align:center;
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:18px; }
+.headline { font-size:140px; width:1080px; max-height:230px; color:var(--accent2); }
+.english { font-size:58px; width:1080px; max-height:100px; color:var(--text); }
+.rule { width:180px; height:6px; background:var(--accent); }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas"><div class="field"></div><div class="arch-shape"></div><div class="arch-inner"></div>
+  <svg class="temple" viewBox="0 0 980 220" aria-hidden="true">
+    <path fill="currentColor" d="M0 205h980v15H0zM100 178h780v22H100zM180 96h620v82H180zM150 91l80-26 80 26zm520 0 80-26 80 26zM330 91l160-55 160 55zM470 35h40L490 0zm-260 29h40l-20-30zm520 0h40l-20-30z"/>
+    <path fill="var(--bg1)" d="M225 116h36v62h-36zm80 0h36v62h-36zm80 0h36v62h-36zm87 0h36v62h-36zm87 0h36v62h-36zm80 0h36v62h-36zm80 0h36v62h-36z"/>
+  </svg>
+  {{> partials/rect-photo.html slot=left x=80 y=40 w=560 h=680}}
+  {{> partials/rect-photo.html slot=right x=1920 y=40 w=560 h=680}}
+  <div class="copy">
+    {{#if title_gu}}<div class="t-gu-display headline" data-fit data-min="80">{{title_gu}}</div>{{/if}}
+    {{#if title}}<div class="t-display english" data-fit data-min="52">{{title}}</div>{{/if}}
+    <div class="rule"></div>
+  </div>
+</div></body></html>

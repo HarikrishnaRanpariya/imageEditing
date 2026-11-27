@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- side/lyrics: kirtan lyrics for the sabha to sing along (verbatim from anirdesh.com or the music team).
+     Also used for per-stanza live slides (designs/<id>/slides/). -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.head { position:absolute; left:110px; right:110px; top:70px; height:150px; display:flex; flex-direction:column; justify-content:center; gap:6px; }
+.ktitle { font-family:"Noto Serif Gujarati",serif; font-weight:800; font-size:62px; line-height:1.3; max-height:90px; white-space:nowrap; }
+.poet { font-family:"Noto Serif Gujarati",serif; font-size:34px; color:var(--muted); }
+.lyrics { position:absolute; left:110px; right:110px; top:250px; height:{{lyrics_h}}px; font-size:{{lyrics_px}}px;
+  display:flex; flex-direction:column; justify-content:{{lyrics_justify}}; }
+.lyrics .st:last-child { margin-bottom:0; }
+.ref { position:absolute; right:110px; bottom:54px; font-size:24px; color:var(--muted); opacity:.85; }
+.slide-no { position:absolute; left:110px; bottom:54px; font-size:24px; color:var(--accent); }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="bg"></div><div class="jali" style="opacity:.05"></div>
+  <div class="waves" style="left:-200px;right:-200px;top:820px;height:240px;opacity:.12"></div>
+  <div class="mandala" style="right:-420px;top:-300px;width:1300px;height:1300px;opacity:.07"></div>
+  <div class="cf head">
+    {{#if kirtan_title_gu}}<div class="ktitle gold" data-fit data-min="44">{{kirtan_title_gu}}</div>{{/if}}
+    {{#if kirtan_poet_gu}}<div class="poet">— {{kirtan_poet_gu}}</div>{{/if}}
+  </div>
+  <div class="divider" style="position:absolute;left:60px;top:220px;width:520px;height:40px"></div>
+  <div class="cf lyrics t-shadow" data-fit data-max="{{lyrics_max}}" data-min="{{min_text}}">{{&lyrics_html}}</div>
+  {{#if slide_no}}<div class="cf t-meta slide-no">{{slide_no}}</div>{{/if}}
+  {{#if kirtan_ref}}<div class="cf t-meta ref">{{kirtan_ref}}</div>{{/if}}
+  <div class="inset-frame"></div>
+</div>
+</body></html>

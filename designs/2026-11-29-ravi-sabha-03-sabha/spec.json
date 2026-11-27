@@ -1,0 +1,31 @@
+{
+  "id": "2026-11-29-ravi-sabha-03-sabha",
+  "category": "sabha",
+  "created": "2026-11-24T12:37:35",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "Ravi Sabha",
+    "title_gu": "રવિ સભા",
+    "subtitle": "",
+    "date": "2026-11-29",
+    "date_text": "Sunday, 29 November 2026",
+    "show_date": false
+  },
+  "screens": {
+    "left": {
+      "layout": "side/welcome",
+      "slots": {}
+    },
+    "center": {
+      "layout": "center/darshan-trio",
+      "slots": {}
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "palette": "kesari-gold",
+  "look": "temple-glow"
+}

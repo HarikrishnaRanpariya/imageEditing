@@ -1,0 +1,161 @@
+{
+  "baps_vicharan": {
+    "base": "https://www.baps.org",
+    "index": "https://www.baps.org/vicharan.aspx",
+    "month_url": "https://www.baps.org/vicharan.aspx?yr={year}&mn={month}",
+    "archive_month_url": "https://www.baps.org/HH-Pramukh-Swami-Maharaj-Vicharan.aspx?yr={year}&mn={month}",
+    "archive_until_year": 2016,
+    "mahant_swami_from_year": 2016,
+    "day_page_pattern": "https?://www\\.baps\\.org/Vicharan/\\d{4}/[^'\" ]+?\\.aspx",
+    "image_sizes": {
+      "web": "/WebImages/",
+      "full": "/FullSizeImages/"
+    },
+    "notes": "One page per day (sometimes several per day). Images live under /Data/Sites/1/Media/GalleryImages/<galleryId>/WebImages/ (~600px) and /FullSizeImages/ (camera originals, often 4000px+, 10-15MB). Captions are in img alt/title and div.description. YouTube id in hidden input *hdfVideoId."
+  },
+  "baps_org": {
+    "base": "https://www.baps.org",
+    "about": "https://www.baps.org/About-BAPS.aspx",
+    "glossary": "https://www.baps.org/glossary.aspx"
+  },
+  "anirdesh": {
+    "base": "https://www.anirdesh.com",
+    "vato_prakaran_url": "https://www.anirdesh.com/vato/index.php?prakaran={prakaran}&lang={lang}",
+    "vachanamrut_url": "https://www.anirdesh.com/vachanamrut/index.php?format={lang}&vachno={number}",
+    "sections": [
+      "vachanamrut",
+      "vato",
+      "kirtan",
+      "charitra",
+      "diksha",
+      "gita",
+      "chintamani",
+      "harililamrut",
+      "bhagvat"
+    ],
+    "notes": "Swamini Vato: 7 prakarans; each vat has div#vat_gu_N and div#vat_en_N. Vachanamrut: 273 numbered (vachno 1..273); h3.pra_secno = reference (e.g. Gadhada I-1), h1.title_<lang> = title, p[id^=vach-N-para-] = paragraphs.",
+    "kirtan_json": "https://www.anirdesh.com/kirtan/getkirtan.php?part={part}&no={no}",
+    "utsav_calendar": "https://www.anirdesh.com/kirtan/utsav-dates.php?year={year}",
+    "sites": {
+      "vachanamrut": {
+        "url": "https://www.anirdesh.com/vachanamrut/",
+        "label": "Vachanamrut (273 discourses of Bhagwan Swaminarayan)",
+        "support": "bapsla content vachanamrut N [--para M | --quote]"
+      },
+      "vato": {
+        "url": "https://www.anirdesh.com/vato/",
+        "label": "Swamini Vato (Gunatitanand Swami, 7 prakarans)",
+        "support": "bapsla content vato P N | pick-vato"
+      },
+      "diksha": {
+        "url": "https://www.anirdesh.com/diksha/",
+        "label": "Satsang Diksha (Mahant Swami Maharaj, 315 shloks)",
+        "support": "bapsla content diksha N"
+      },
+      "kirtan": {
+        "url": "https://www.anirdesh.com/kirtan/",
+        "label": "Kirtan Muktavali, kirtans, arti, prarthana, dhoon",
+        "support": "bapsla content kirtan PART.NO"
+      },
+      "utsav": {
+        "url": "https://www.anirdesh.com/kirtan/utsav-dates.php",
+        "label": "Utsav & tithi calendar",
+        "support": "bapsla festival dates --year Y"
+      },
+      "yogi-gita": {
+        "url": "https://www.anirdesh.com/yogi-gita/",
+        "label": "Yogi Gita (teachings of Yogiji Maharaj)",
+        "support": "manual: quote verbatim as source=custom with ref"
+      },
+      "charitra": {
+        "url": "https://www.anirdesh.com/charitra/",
+        "label": "Jivan Charitra (biographies)",
+        "support": "manual: source=custom"
+      },
+      "chintamani": {
+        "url": "https://www.anirdesh.com/chintamani/",
+        "label": "Bhaktachintamani",
+        "support": "manual: source=custom"
+      },
+      "harililamrut": {
+        "url": "https://www.anirdesh.com/harililamrut/",
+        "label": "Harililamrut",
+        "support": "manual: source=custom"
+      },
+      "gita": {
+        "url": "https://www.anirdesh.com/gita/",
+        "label": "Bhagavad Gita",
+        "support": "manual: source=custom"
+      },
+      "bhagvat": {
+        "url": "https://www.anirdesh.com/bhagvat/",
+        "label": "Shrimad Bhagvat",
+        "support": "manual: source=custom"
+      },
+      "kavya": {
+        "url": "https://www.anirdesh.com/kavya/",
+        "label": "Kavya (poetry, Chosath Padi …)",
+        "support": "manual: source=custom"
+      },
+      "aksharamrutam": {
+        "url": "https://www.anirdesh.com/aksharamrutam/",
+        "label": "Akshar Amrutam",
+        "support": "manual: source=custom"
+      },
+      "karika": {
+        "url": "https://www.anirdesh.com/karika/",
+        "label": "Karika",
+        "support": "manual: source=custom"
+      }
+    }
+  },
+  "canva": {
+    "mcp_url": "https://mcp.canva.com/mcp",
+    "reference_designs": [
+      {
+        "id": "DAGrB_078ao",
+        "url": "https://www.canva.com/design/DAGrB_078ao/edit",
+        "role": "centre backdrop library (64 pages, 2560x768 + some 1920x1080 side pages)"
+      },
+      {
+        "id": "DAG81qn3wzE",
+        "url": "https://www.canva.com/design/DAG81qn3wzE/edit",
+        "role": "scripture backdrops (Vachanamrut, Harililamrut, Bhaktachintamani, Swamini Vato), 2567x768"
+      }
+    ]
+  },
+  "http": {
+    "user_agent": "BapslaScreen/1.0 (satsang sabha screen design; contact: local volunteer)",
+    "min_delay_sec": 1.0,
+    "timeout_sec": 40,
+    "image_delay_sec": 0.3
+  },
+  "murti_darshan": {
+    "notes": "Daily murti darshan pages of BAPS mandirs. Add more mandirs with the same page pattern (Global-Network/<region>/<Mandir>/Murti-Darshan.aspx). Archive available via ?date=YYYY-MM-DD back to 2011.",
+    "mandirs": {
+      "los-angeles": {
+        "label": "BAPS Shri Swaminarayan Mandir, Los Angeles",
+        "url": "https://www.baps.org/Global-Network/North-America/LosAngeles/Murti-Darshan.aspx",
+        "shrines": {
+          "A": "Bhagwan Swaminarayan & Aksharbrahma Gunatitanand Swami (Akshar-Purushottam Maharaj)",
+          "B": "Shri Ghanshyam Maharaj",
+          "D": "Shri Harikrishna Maharaj, Bhagwan Shri Krishna & Shri Radhaji"
+        },
+        "shrine_names": {
+          "A": {
+            "gu": "અક્ષરપુરુષોત્તમ મહારાજ",
+            "en": "Akshar-Purushottam Maharaj"
+          },
+          "B": {
+            "gu": "શ્રી ઘનશ્યામ મહારાજ",
+            "en": "Shri Ghanshyam Maharaj"
+          },
+          "D": {
+            "gu": "શ્રી હરિકૃષ્ણ મહારાજ · શ્રી રાધાકૃષ્ણ દેવ",
+            "en": "Shri Harikrishna Maharaj · Shri Radha-Krishna Dev"
+          }
+        }
+      }
+    }
+  }
+}

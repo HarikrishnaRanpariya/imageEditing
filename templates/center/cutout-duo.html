@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- center/cutout-duo: Thakorji and Swamishri as background-removed cutouts standing on a deep, glowing field,
+     title in the middle — the team's favourite Canva style, automated. Falls back to soft-edged photos when the
+     cutout quality gate rejects a photo. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.bgf { position:absolute; inset:0; background:
+  radial-gradient(ellipse 45% 90% at 16% 70%, color-mix(in srgb, var(--bg3) 70%, transparent), transparent 70%),
+  radial-gradient(ellipse 45% 90% at 84% 70%, color-mix(in srgb, var(--bg3) 70%, transparent), transparent 70%),
+  radial-gradient(ellipse 60% 120% at 50% 50%, var(--bg2), var(--bg1) 75%); }
+.title-col { position:absolute; left:760px; width:1040px; top:30px; height:{{content_h}}px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; gap:6px; }
+.title-gu { font-size:140px; width:1040px; max-height:220px; }
+.title-en { font-size:80px; line-height:1.1; width:1040px; max-height:190px; }
+.subtitle { font-size:52px; color:var(--accent2); width:980px; max-height:130px; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="bgf"></div><div class="jali" style="opacity:.05"></div>
+  <div class="rays" style="left:-1200px;right:1200px"></div><div class="rays" style="left:1200px;right:-1200px"></div>
+  {{> partials/cutout-photo.html slot=left x=90 y=@cut_y w=640 h=@cut_h}}
+  {{> partials/cutout-photo.html slot=right x=1830 y=@cut_y w=640 h=@cut_h}}
+  <div class="floor"></div>
+  <div class="title-col">
+    {{#if title_gu}}<div class="t-gu-display gold title-gu" data-fit data-min="64">{{title_gu}}</div>{{/if}}
+    {{#if title}}<div class="t-display gold title-en" data-fit data-min="44">{{title}}</div>{{/if}}
+    <div class="divider" style="width:520px;height:48px"></div>
+    {{#if subtitle}}<div class="t-italic t-shadow subtitle" data-fit data-min="{{min_text}}">{{subtitle}}</div>{{/if}}
+  </div>
+  {{> partials/telecast.html}}
+</div>
+</body></html>

@@ -1,0 +1,209 @@
+{
+  "id": "satsang",
+  "label": "BAPS Satsang (default)",
+  "description": "Devotional theme for BAPS sabhas and utsavs. Bhagwan Swaminarayan and the present guru, Mahant Swami Maharaj, are the primary focus. Authentic photographs only.",
+  "focus": {
+    "primary": [
+      "bhagwan-swaminarayan",
+      "mahant-swami"
+    ],
+    "secondary": [
+      "pramukh-swami",
+      "yogiji-maharaj",
+      "shastriji-maharaj",
+      "bhagatji-maharaj",
+      "gunatitanand-swami"
+    ],
+    "rule": "Every screen set must feature Bhagwan Swaminarayan (murti) and/or Mahant Swami Maharaj as the focal subject on at least the center screen. Secondary gurus appear for their own utsavs, parampara layouts, or historical prasang content."
+  },
+  "parampara": [
+    {
+      "id": "bhagwan-swaminarayan",
+      "name": "Bhagwan Swaminarayan",
+      "name_gu": "ભગવાન સ્વામિનારાયણ",
+      "honorific": "Shriji Maharaj",
+      "label_gu": "ભગવાન સ્વામિનારાયણ",
+      "label_en": "Bhagwan Swaminarayan"
+    },
+    {
+      "id": "gunatitanand-swami",
+      "name": "Aksharbrahma Gunatitanand Swami",
+      "name_gu": "અક્ષરબ્રહ્મ ગુણાતીતાનંદ સ્વામી",
+      "label_gu": "ગુણાતીતાનંદ સ્વામી",
+      "label_en": "Gunatitanand Swami"
+    },
+    {
+      "id": "bhagatji-maharaj",
+      "name": "Brahmaswarup Bhagatji Maharaj",
+      "name_gu": "બ્રહ્મસ્વરૂપ ભગતજી મહારાજ",
+      "label_gu": "ભગતજી મહારાજ",
+      "label_en": "Bhagatji Maharaj"
+    },
+    {
+      "id": "shastriji-maharaj",
+      "name": "Brahmaswarup Shastriji Maharaj",
+      "name_gu": "બ્રહ્મસ્વરૂપ શાસ્ત્રીજી મહારાજ",
+      "label_gu": "શાસ્ત્રીજી મહારાજ",
+      "label_en": "Shastriji Maharaj"
+    },
+    {
+      "id": "yogiji-maharaj",
+      "name": "Brahmaswarup Yogiji Maharaj",
+      "name_gu": "બ્રહ્મસ્વરૂપ યોગીજી મહારાજ",
+      "label_gu": "યોગીજી મહારાજ",
+      "label_en": "Yogiji Maharaj"
+    },
+    {
+      "id": "pramukh-swami",
+      "name": "Brahmaswarup Pramukh Swami Maharaj",
+      "name_gu": "બ્રહ્મસ્વરૂપ પ્રમુખસ્વામી મહારાજ",
+      "label_gu": "પ્રમુખસ્વામી મહારાજ",
+      "label_en": "Pramukh Swami Maharaj"
+    },
+    {
+      "id": "mahant-swami",
+      "name": "Pragat Brahmaswarup Mahant Swami Maharaj",
+      "name_gu": "પ્રગટ બ્રહ્મસ્વરૂપ મહંતસ્વામી મહારાજ",
+      "short": "Swamishri",
+      "label_gu": "મહંતસ્વામી મહારાજ",
+      "label_en": "Mahant Swami Maharaj"
+    }
+  ],
+  "palettes": {
+    "kesari-gold": {
+      "label": "Kesari & Gold (default, daytime sabha)",
+      "bg1": "#5a0f0a",
+      "bg2": "#a8320f",
+      "bg3": "#e0781e",
+      "accent": "#f6c453",
+      "accent2": "#fff1c7",
+      "text": "#fff8ea",
+      "muted": "#f3d9a8",
+      "shadow": "rgba(40,6,2,0.55)"
+    },
+    "royal-maroon": {
+      "label": "Royal Maroon (formal, Guru Purnima, Pramukh Varni)",
+      "bg1": "#2a0611",
+      "bg2": "#5c0c22",
+      "bg3": "#8e1c35",
+      "accent": "#e8c06a",
+      "accent2": "#fbe9c0",
+      "text": "#fff6e8",
+      "muted": "#e3c7a0",
+      "shadow": "rgba(15,2,6,0.6)"
+    },
+    "night-indigo": {
+      "label": "Night Indigo (evening sabha, Janmashtami, Shivratri)",
+      "bg1": "#070b26",
+      "bg2": "#142060",
+      "bg3": "#2c3f99",
+      "accent": "#f2c75c",
+      "accent2": "#e9efff",
+      "text": "#f6f7ff",
+      "muted": "#c6cdf2",
+      "shadow": "rgba(0,0,10,0.6)"
+    },
+    "ivory-lotus": {
+      "label": "Amber Lotus (Annakut, Diwali day, Ram Navami)",
+      "bg1": "#3a1604",
+      "bg2": "#7a3509",
+      "bg3": "#c06a1c",
+      "accent": "#f8cf6a",
+      "accent2": "#fff3d6",
+      "text": "#fffaf0",
+      "muted": "#f6d9a8",
+      "shadow": "rgba(35,12,0,0.6)"
+    },
+    "festive-emerald": {
+      "label": "Festive Emerald (Holi/Fuldol, Vasant Panchami, Shakotsav)",
+      "bg1": "#03251b",
+      "bg2": "#0b5a3c",
+      "bg3": "#1f8a5b",
+      "accent": "#f4cf62",
+      "accent2": "#fbf3d6",
+      "text": "#f7fff9",
+      "muted": "#cfe9d6",
+      "shadow": "rgba(0,15,8,0.6)"
+    },
+    "diya-night": {
+      "label": "Diya Night (Diwali, Dev Diwali)",
+      "bg1": "#160604",
+      "bg2": "#3d0f08",
+      "bg3": "#8a3410",
+      "accent": "#ffc75a",
+      "accent2": "#fff0c8",
+      "text": "#fff7ea",
+      "muted": "#f2c993",
+      "shadow": "rgba(10,2,0,0.65)"
+    },
+    "moonlit-silver": {
+      "label": "Moonlit Silver (Sharad Purnima)",
+      "bg1": "#05081c",
+      "bg2": "#121a45",
+      "bg3": "#33407e",
+      "accent": "#e9e4d4",
+      "accent2": "#ffffff",
+      "text": "#f7f8ff",
+      "muted": "#c9cfe8",
+      "shadow": "rgba(0,0,12,0.65)"
+    },
+    "vasant-pitambar": {
+      "label": "Vasant Pitambar (Vasant Panchami)",
+      "bg1": "#1f2a06",
+      "bg2": "#4a5a10",
+      "bg3": "#8f9a1c",
+      "accent": "#ffd84a",
+      "accent2": "#fff6c9",
+      "text": "#fffbea",
+      "muted": "#f0e7a6",
+      "shadow": "rgba(12,16,0,0.6)"
+    },
+    "sandhya-dusk": {
+      "label": "Sandhya Dusk (painted sunset sky, evening sabha, silhouette art)",
+      "bg1": "#0e0a26",
+      "bg2": "#4a1a4e",
+      "bg3": "#ef7a3c",
+      "accent": "#f5c35c",
+      "accent2": "#ffe7bd",
+      "text": "#fff6ea",
+      "muted": "#f1cfae",
+      "shadow": "rgba(8,4,20,0.65)"
+    },
+    "suvarna-ink": {
+      "label": "Suvarna Ink (gold leaf on warm black, premium/editorial)",
+      "bg1": "#0b0908",
+      "bg2": "#1c1511",
+      "bg3": "#4a3218",
+      "accent": "#d9aa4e",
+      "accent2": "#f7e4b5",
+      "text": "#f8f1e4",
+      "muted": "#cdb995",
+      "shadow": "rgba(0,0,0,0.7)"
+    }
+  },
+  "default_palette": "kesari-gold",
+  "fonts": {
+    "display": "Cinzel",
+    "display_ornate": "Cinzel Decorative",
+    "serif": "Cormorant Garamond",
+    "sans": "Montserrat",
+    "gujarati": "Noto Serif Gujarati",
+    "gujarati_display": "Mogra",
+    "gujarati_sans": "Noto Sans Gujarati",
+    "devanagari": "Noto Serif Devanagari"
+  },
+  "taglines": {
+    "jay": {
+      "gu": "જય સ્વામિનારાયણ",
+      "en": "Jay Swaminarayan"
+    },
+    "mantra": {
+      "gu": "સ્વામિનારાયણ મહામંત્ર",
+      "en": "Swaminarayan Mahamantra"
+    },
+    "vijayate": {
+      "gu": "॥ શ્રી સ્વામિનારાયણો વિજયતે ॥",
+      "en": "Shri Swaminarayano Vijayate"
+    }
+  }
+}

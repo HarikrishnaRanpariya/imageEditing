@@ -1,0 +1,152 @@
+{
+  "$comment": "Design categories = presets for a whole screen set. layouts: 'center' + 'side' (side content is rendered once and shown on BOTH side screens; the right screen mirrors the layout so each half of the hall sees the same image, facing the centre). text_level 'minimal' (default) keeps screens reusable: titles only — no taglines, dates, captions, speakers or cue-sheet details. telecast: dark area behind the speaker/musicians for live telecast (shape 'center' = mid-centre bottom only, 'band' = full width). focus_level = QA level when the centre lacks Bhagwan Swaminarayan / Mahant Swami Maharaj. look = default finishing stack from config/looks.json (override with --look).",
+  "sabha": {
+    "label": "Regular sabha (Ravi Sabha, Satsang Sabha, Shibir)",
+    "description": "Stage set (same family as kirtan/pravachan): Thakorji + Swamishri dissolving into the stage floor with the sabha title; Thakorji stage card on both sides. --photo-query switches the centre to a topic-relevant hero photo from past vicharan.",
+    "layouts": {
+      "center": "center/kirtan-stage",
+      "side": "side/topic-stage"
+    },
+    "palette": "kesari-gold",
+    "focus_level": "fail",
+    "text_level": "minimal",
+    "topic_center": "center/hero-panorama",
+    "look": "temple-glow",
+    "options": {
+      "center": {
+        "waves": false
+      }
+    }
+  },
+  "kirtan": {
+    "label": "Kirtan aradhana",
+    "description": "Concert-stage set: Thakorji (Ghanshyam Maharaj) + Swamishri dissolving into a designed dark floor (music team sits in front / live telecast) with 'Kirtan Aradhana' and the current kirtan; matching Thakorji stage card on both sides (side/topic-stage). Lyrics slides only with --lyrics.",
+    "layouts": {
+      "center": "center/kirtan-stage",
+      "side": "side/topic-stage"
+    },
+    "palette": "night-indigo",
+    "telecast_pct": 30,
+    "telecast_shape": "band",
+    "focus_level": "fail",
+    "text_level": "minimal",
+    "defaults": {
+      "title": "Kirtan Aradhana",
+      "title_gu": "કીર્તન આરાધના"
+    },
+    "look": "temple-glow"
+  },
+  "pravachan": {
+    "label": "Pravachan / katha (topic discourse)",
+    "description": "Speaker sits in front of the centre screen with live telecast: only the MID-CENTRE bottom is dark. Topic image one side, topic title the other; topic card on both side screens.",
+    "layouts": {
+      "center": "center/pravachan-stage",
+      "side": "side/topic-stage"
+    },
+    "palette": "royal-maroon",
+    "telecast_pct": 48,
+    "telecast_shape": "center",
+    "telecast_width_pct": 60,
+    "focus_level": "warn",
+    "text_level": "minimal",
+    "defaults": {
+      "title": "Pravachan",
+      "title_gu": "પ્રવચન"
+    },
+    "look": "soft-matte"
+  },
+  "festival": {
+    "label": "Festival / utsav",
+    "description": "Per-festival creative format (config/festivals.json → layouts): mosaic, medallion, hero, parampara art or arches — filled with real photos from past BAPS celebrations of that utsav (vicharan galleries on the festival date). Name + tithi from the anirdesh calendar.",
+    "layouts": {
+      "center": "center/festival",
+      "side": "side/festival-message"
+    },
+    "focus_level": "fail",
+    "text_level": "minimal",
+    "look": "festive-sparkle"
+  },
+  "murti": {
+    "label": "Murti darshan (khand murti on Sinhasan_Stars)",
+    "description": "Today's LA murti darshan in the three carved gold arches of the Sinhasan_Stars artwork; one arch (Akshar-Purushottam Maharaj) on both side screens.",
+    "layouts": {
+      "center": "center/art-windows",
+      "side": "side/art-window"
+    },
+    "palette": "night-indigo",
+    "art": "sinhasan-stars",
+    "focus_level": "fail",
+    "text_level": "minimal",
+    "defaults": {
+      "title_gu": "નિત્ય દર્શન"
+    },
+    "look": "moonlight"
+  },
+  "generic": {
+    "label": "BAPS generic background",
+    "description": "Organisation artwork full-bleed on the centre; the same artwork cropped around its figures on both sides.",
+    "layouts": {
+      "center": "center/background-art",
+      "side": "side/background-focus"
+    },
+    "palette": "night-indigo",
+    "background": "parampara-cosmic",
+    "focus_level": "fail",
+    "text_level": "minimal",
+    "look": "none"
+  },
+  "murti-classic": {
+    "label": "Murti darshan (generated singhasans)",
+    "description": "Today's murti darshan in generated carved singhasans (alternate look).",
+    "layouts": {
+      "center": "center/murti-singhasan",
+      "side": "side/murti"
+    },
+    "palette": "royal-maroon",
+    "focus_level": "fail",
+    "text_level": "minimal",
+    "slot_defaults": {
+      "side": {
+        "hero": {
+          "query": {
+            "tags": [
+              "source:murti-darshan",
+              "shrine:A"
+            ],
+            "latest": true
+          }
+        }
+      }
+    },
+    "look": "temple-glow"
+  },
+  "professional": {
+    "label": "Professional event (BAPS Charities, seminars, lectures, community)",
+    "description": "Brand system from config/brands.json (default baps-charities): brand colour field, logo, clean typography; optional topic photo; matching slide backgrounds for presenters' decks.",
+    "layouts": {
+      "center": "center/pro-brand",
+      "side": "side/pro-title"
+    },
+    "brand": "baps-charities",
+    "focus_level": "info",
+    "text_level": "minimal",
+    "extras": [
+      {
+        "name": "slide-title",
+        "layout": "side/slide-background",
+        "options": {
+          "variant": "title"
+        }
+      },
+      {
+        "name": "slide-content",
+        "layout": "side/slide-background",
+        "options": {
+          "variant": "content"
+        }
+      }
+    ],
+    "photo_center": "center/pro-split",
+    "look": "brand-clean"
+  }
+}

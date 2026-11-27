@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- side/pro-title: brand side screen — logo, event title, subtitle, optional photo card. Same on both sides (mirrored). -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.canvas { background: linear-gradient(125deg, var(--bg2) 0%, var(--bg2) 50%, var(--bg1) 100%); }
+.mark { position:absolute; right:-160px; top:-120px; height:1300px; opacity:.11; }
+.col { position:absolute; left:120px; width:{{col_w}}px; top:110px; height:860px; display:flex; flex-direction:column; justify-content:center; gap:26px; }
+.logo { width:{{logo_w}}px; }
+.title { font-family:"Open Sans",sans-serif; font-weight:800; font-size:128px; line-height:1.14; color:#fff; width:{{col_w}}px; max-height:400px; }
+.title-gu { font-family:"Noto Sans Gujarati",sans-serif; font-weight:700; font-size:70px; line-height:1.3; color:#fff; width:{{col_w}}px; max-height:110px; }
+.sub { font-family:"Open Sans",sans-serif; font-weight:600; font-size:60px; line-height:1.2; color:var(--accent2); width:{{col_w}}px; max-height:140px; }
+.card { position:absolute; left:1180px; top:150px; width:600px; height:780px; border-radius:26px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.35); }
+.card .photo { inset:0; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  {{#if icon_src}}<img class="mark" src="{{icon_src}}">{{/if}}
+  {{#if has_photo}}<div class="card">{{> partials/rect-photo.html slot=photo x=0 y=0 w=600 h=780}}</div>{{/if}}
+  <div class="cf col">
+    {{#if logo_src}}<img class="logo" src="{{logo_src}}">{{/if}}
+    {{#if title}}<div class="title" data-fit data-min="56">{{title}}</div>{{/if}}
+    {{#if title_gu}}<div class="title-gu" data-fit data-min="44">{{title_gu}}</div>{{/if}}
+    {{#if subtitle}}<div class="sub" data-fit data-min="{{min_text}}">{{subtitle}}</div>{{/if}}
+  </div>
+</div>
+</body></html>

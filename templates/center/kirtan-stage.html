@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- center/kirtan-stage: concert-stage companion of pravachan-stage (same light, grid and type system); also the
+     regular sabha centre (options.waves=false drops the sound-lines).
+     Margins 150 · bays 640 | 1000 | 640: Thakorji cutout · title + current kirtan · Swamishri cutout.
+     The music team sits in front of the screen, so the lower ~30% falls smoothly into a designed dark floor
+     (no hard band); both cutouts dissolve into it. Fine gold sound-lines sit behind the title, never over a face. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.stage { position:absolute; inset:0; background:
+  radial-gradient(ellipse 22% 70% at 18% 44%, color-mix(in srgb, var(--bg3) 60%, transparent) 0%, transparent 72%),
+  radial-gradient(ellipse 22% 70% at 82% 44%, color-mix(in srgb, var(--bg3) 60%, transparent) 0%, transparent 72%),
+  radial-gradient(ellipse 30% 60% at 50% 30%, color-mix(in srgb, var(--bg2) 75%, transparent) 0%, transparent 75%),
+  linear-gradient(180deg, color-mix(in srgb, var(--bg1) 92%, var(--bg2)) 0%, color-mix(in srgb, var(--bg1) 70%, black) 100%); }
+.beam { position:absolute; left:50%; top:-80px; width:1200px; height:560px; transform:translateX(-50%);
+  background: radial-gradient(ellipse 50% 60% at 50% 0%, color-mix(in srgb, var(--accent2) 14%, transparent) 0%, transparent 70%); }
+.sound { position:absolute; left:760px; width:1040px; top:{{wave_top}}px; height:200px; opacity:.16; }
+.floor { position:absolute; left:0; right:0; bottom:0; height:62%; z-index:20; pointer-events:none;
+  background: linear-gradient(180deg, transparent 0%, rgba(3,2,4,.35) 30%, rgba(3,2,4,.86) 58%, rgba(3,2,4,.97) 78%, rgb(3,2,4) 100%); }
+.keyline { position:absolute; left:150px; right:150px; top:48px; height:1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 55%, transparent) 30%, color-mix(in srgb, var(--accent) 55%, transparent) 70%, transparent); }
+.tcol { position:absolute; z-index:30; left:780px; width:1000px; top:60px; height:{{content_h}}px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; gap:10px; }
+.t-gu { font-family:"Noto Serif Gujarati",serif; font-weight:800; font-size:136px; line-height:1.25; width:1000px; max-height:200px; white-space:nowrap; }
+.t-en { font-family:"Cormorant Garamond",serif; font-weight:600; font-size:58px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent2); width:1000px; max-height:80px; white-space:nowrap; }
+.t-en-main { font-family:"Cormorant Garamond",serif; font-weight:700; font-size:130px; line-height:1.0; width:1000px; max-height:280px; }
+.orn { width:420px; height:40px; opacity:.85; }
+.kirtan { font-family:"Noto Serif Gujarati",serif; font-weight:600; font-size:54px; color:var(--text); width:960px; max-height:86px; white-space:nowrap; }
+.poet { font-family:"Noto Serif Gujarati",serif; font-size:32px; color:var(--muted); }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="stage"></div>
+  <div class="beam"></div>
+  {{#if waves}}<div class="waves sound"></div>{{/if}}
+  {{> partials/cutout-photo.html slot=left x=150 y=40 w=640 h=728}}
+  {{> partials/cutout-photo.html slot=right x=1770 y=40 w=640 h=728}}
+  <div class="floor"></div>
+  <div class="keyline"></div>
+  <div class="cf tcol">
+    {{#if title_gu}}<div class="t-gu gold" data-fit data-min="64">{{title_gu}}</div>
+      {{#if title}}<div class="t-en" data-fit data-min="{{min_text}}">{{title}}</div>{{/if}}
+    {{else}}{{#if title}}<div class="t-en-main gold" data-fit data-min="56">{{title}}</div>{{/if}}{{/if}}
+    <div class="divider orn"></div>
+    {{#if kirtan_title_gu}}<div class="kirtan t-shadow" data-fit data-min="{{min_text}}">{{kirtan_title_gu}}</div>{{/if}}
+    {{#if kirtan_poet_gu}}<div class="poet">— {{kirtan_poet_gu}}</div>{{/if}}
+  </div>
+</div>
+</body></html>

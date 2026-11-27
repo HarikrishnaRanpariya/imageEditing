@@ -1,0 +1,23 @@
+{
+  "$comment": "Screen FORMATS (pixel canvases). Add new formats here; venues reference them by id. safe_margin_pct = inner margin kept free of critical content. min_text_px = smallest text height allowed on this screen (readability at viewing distance).",
+  "formats": {
+    "side-1900x1080": {
+      "width": 1900,
+      "height": 1080,
+      "kind": "side",
+      "aspect": "1.76:1",
+      "safe_margin_pct": 5,
+      "min_text_px": 34,
+      "notes": "Left/right sabha hall screens. Near 16:9. Used for darshan photos, quotes, schedule, announcements."
+    },
+    "center-2560x768": {
+      "width": 2560,
+      "height": 768,
+      "kind": "center",
+      "aspect": "10:3",
+      "safe_margin_pct": 4,
+      "min_text_px": 30,
+      "notes": "Wide stage backdrop behind the mancha. Very short height: bold, large type; avoid tall portrait crops; keep focal subjects inside the vertical middle 80%."
+    }
+  }
+}

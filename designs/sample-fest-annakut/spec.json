@@ -1,0 +1,74 @@
+{
+  "id": "sample-fest-annakut",
+  "category": "festival",
+  "created": "2026-11-22T16:42:46",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "Annakut",
+    "title_gu": "અન્નકૂટ",
+    "subtitle": "",
+    "date": "2026-11-09",
+    "date_text": "Monday, 09 November 2026",
+    "show_date": false,
+    "tithi_gu": "",
+    "tithi_en": "1 day after Diwali",
+    "calendar_source": "https://www.anirdesh.com/kirtan/utsav-dates.php?year=2026"
+  },
+  "screens": {
+    "left": {
+      "layout": "side/festival-message",
+      "slots": {
+        "photo": {
+          "query": {
+            "festival": "annakut",
+            "subject": "mahant-swami",
+            "require_faces": true
+          },
+          "fallback": {
+            "subject": "mahant-swami",
+            "require_faces": true
+          },
+          "replace": true
+        }
+      }
+    },
+    "center": {
+      "layout": "center/festival-medallion",
+      "slots": {
+        "bg": {
+          "query": {
+            "festival": "annakut",
+            "orientation": "landscape"
+          },
+          "fallback": {
+            "festival": "annakut"
+          },
+          "replace": true
+        },
+        "medal": {
+          "query": {
+            "tags": [
+              "source:murti-darshan",
+              "shrine:A"
+            ],
+            "latest": true
+          },
+          "fallback": {
+            "subject": "bhagwan-swaminarayan",
+            "exclude_subjects": [
+              "mahant-swami"
+            ]
+          },
+          "replace": true
+        }
+      }
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "palette": "ivory-lotus",
+  "festival": "annakut"
+}

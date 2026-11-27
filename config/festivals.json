@@ -1,0 +1,733 @@
+{
+  "$comment": "BAPS utsav definitions. Dates are NEVER hard-coded: they are looked up in the anirdesh utsav calendar (calendar_names must match its English event names exactly). title_gu defaults to the calendar's Gujarati name. 'slots' override the photo queries of the festival layouts (center/festival: left = festival focus, right = second focus; side/darshan hero). 'keywords' tag vicharan captions as festival:<id>. motifs default to none (real festival photos from past BAPS celebrations are used instead of drawn ornaments); add ['toran','diya','petals','moon','morpankh'] only if wanted.",
+  "hari-jayanti": {
+    "name_en": "Shri Hari Jayanti",
+    "calendar_names": [
+      "Shri Hari Jayanti"
+    ],
+    "also": "Ram Navami",
+    "significance_en": "Birth anniversary of Bhagwan Swaminarayan — born on Chaitra sud 9, Samvat 1837 (3 April 1781) in Chhapaiya.",
+    "palette": "kesari-gold",
+    "motifs": [],
+    "slots": {
+      "medal": {
+        "query": {
+          "tags": [
+            "source:murti-darshan",
+            "shrine:B"
+          ],
+          "latest": true
+        },
+        "fallback": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami"
+          ]
+        }
+      },
+      "bg": {
+        "query": {
+          "festival": "hari-jayanti"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "photo": {
+        "query": {
+          "festival": "hari-jayanti",
+          "subject": "mahant-swami",
+          "require_faces": true
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      }
+    },
+    "keywords": [
+      "hari jayanti",
+      "swaminarayan jayanti",
+      "ram navami"
+    ],
+    "quote_theme": "manifestation of Bhagwan on earth",
+    "layouts": {
+      "center": "center/festival-medallion"
+    }
+  },
+  "vasant-panchami": {
+    "name_en": "Vasant Panchami",
+    "calendar_names": [
+      "Vasant Panchami"
+    ],
+    "significance_en": "Birth anniversary of Brahmaswarup Shastriji Maharaj (born 1865, Mahelav). On Vasant Panchami 1826 Bhagwan Swaminarayan wrote the Shikshapatri.",
+    "palette": "vasant-pitambar",
+    "motifs": [],
+    "slots": {
+      "t1": {
+        "query": {
+          "festival": "vasant-panchami"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t2": {
+        "query": {
+          "festival": "vasant-panchami"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t3": {
+        "query": {
+          "festival": "vasant-panchami"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t4": {
+        "query": {
+          "festival": "vasant-panchami"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t5": {
+        "query": {
+          "festival": "vasant-panchami"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t6": {
+        "query": {
+          "festival": "vasant-panchami"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "photo": {
+        "query": {
+          "festival": "vasant-panchami",
+          "subject": "mahant-swami",
+          "require_faces": true
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      }
+    },
+    "keywords": [
+      "vasant panchami",
+      "shastriji maharaj jayanti",
+      "shikshapatri jayanti"
+    ],
+    "quote_theme": "Akshar-Purushottam upasana, Shikshapatri",
+    "layouts": {
+      "center": "center/festival-mosaic"
+    }
+  },
+  "guru-purnima": {
+    "name_en": "Guru Purnima",
+    "calendar_names": [
+      "Guru Purnima"
+    ],
+    "significance_en": "Ashadh sud 15 — the day devotees offer reverence and gratitude to the Guru, honouring the Guru Parampara and Pragat Brahmaswarup Mahant Swami Maharaj.",
+    "palette": "royal-maroon",
+    "motifs": [],
+    "layouts": {
+      "center": "center/background-art",
+      "side": "side/festival-message"
+    },
+    "background": "parampara-cosmic",
+    "slots": {
+      "photo": {
+        "query": {
+          "festival": "guru-purnima",
+          "subject": "mahant-swami",
+          "require_faces": true
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      }
+    },
+    "keywords": [
+      "guru purnima",
+      "guru-purnima",
+      "guru pujan"
+    ],
+    "quote_theme": "glory of the Satpurush / Guru",
+    "look": "none"
+  },
+  "janmashtami": {
+    "name_en": "Janmashtami",
+    "calendar_names": [
+      "Janmashtami"
+    ],
+    "significance_en": "Shravan vad 8 — birth of Bhagwan Shri Krishna, celebrated at midnight with dhun, kirtan and darshan of the cradle (paranu).",
+    "palette": "night-indigo",
+    "motifs": [],
+    "slots": {
+      "medal": {
+        "query": {
+          "tags": [
+            "source:murti-darshan",
+            "shrine:D"
+          ],
+          "latest": true
+        },
+        "fallback": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami"
+          ]
+        }
+      },
+      "bg": {
+        "query": {
+          "festival": "janmashtami"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "photo": {
+        "query": {
+          "festival": "janmashtami",
+          "subject": "mahant-swami",
+          "require_faces": true
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      }
+    },
+    "keywords": [
+      "janmashtami",
+      "krishna janma"
+    ],
+    "quote_theme": "bhakti, Shri Krishna",
+    "layouts": {
+      "center": "center/festival-medallion"
+    },
+    "look": "moonlight"
+  },
+  "diwali": {
+    "name_en": "Diwali",
+    "calendar_names": [
+      "Diwali"
+    ],
+    "significance_en": "Aso vad 30 — the festival of lights. Chopda Pujan and Sharda Pujan are performed, followed by Nutan Varsh and the Annakut.",
+    "palette": "diya-night",
+    "motifs": [],
+    "slots": {
+      "t1": {
+        "query": {
+          "festival": "diwali"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t2": {
+        "query": {
+          "festival": "diwali"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t3": {
+        "query": {
+          "festival": "diwali"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t4": {
+        "query": {
+          "festival": "diwali"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t5": {
+        "query": {
+          "festival": "diwali"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t6": {
+        "query": {
+          "festival": "diwali"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "photo": {
+        "query": {
+          "festival": "diwali",
+          "subject": "mahant-swami",
+          "require_faces": true
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      }
+    },
+    "keywords": [
+      "diwali",
+      "chopda pujan",
+      "sharda pujan",
+      "deepavali"
+    ],
+    "quote_theme": "inner light, devotion",
+    "layouts": {
+      "center": "center/festival-mosaic"
+    }
+  },
+  "annakut": {
+    "name_en": "Annakut",
+    "calendar_names": [
+      "Annakut",
+      "Nutan Varsh"
+    ],
+    "significance_en": "Nutan Varsh (Kartik sud 1) — the new year begins with the Annakut, an offering of hundreds of vegetarian dishes to Thakorji.",
+    "palette": "ivory-lotus",
+    "motifs": [],
+    "slots": {
+      "medal": {
+        "query": {
+          "tags": [
+            "source:murti-darshan",
+            "shrine:A"
+          ],
+          "latest": true
+        },
+        "fallback": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami"
+          ]
+        }
+      },
+      "bg": {
+        "query": {
+          "festival": "annakut",
+          "orientation": "landscape"
+        },
+        "fallback": {
+          "festival": "annakut"
+        }
+      },
+      "photo": {
+        "query": {
+          "festival": "annakut",
+          "subject": "mahant-swami",
+          "require_faces": true
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      }
+    },
+    "keywords": [
+      "annakut",
+      "new year",
+      "nutan varsh"
+    ],
+    "offset_from": {
+      "name": "Diwali",
+      "days": 1
+    },
+    "layouts": {
+      "center": "center/festival-medallion"
+    },
+    "name_gu": "અન્નકૂટ"
+  },
+  "msm-janmotsav": {
+    "name_en": "Mahant Swami Maharaj Janmotsav",
+    "calendar_names": [
+      "Mahant Swami Janmotsav"
+    ],
+    "significance_en": "Bhadarva vad 9 — birth anniversary of Pragat Brahmaswarup Mahant Swami Maharaj (born 13 September 1933, Jabalpur).",
+    "palette": "kesari-gold",
+    "motifs": [],
+    "layouts": {
+      "center": "center/hero-panorama"
+    },
+    "slots": {
+      "hero": {
+        "query": {
+          "festival": "msm-janmotsav",
+          "subject": "mahant-swami",
+          "orientation": "landscape",
+          "require_faces": true,
+          "min_face_area": 0.004
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "photo": {
+        "query": {
+          "festival": "msm-janmotsav",
+          "subject": "mahant-swami",
+          "require_faces": true
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      }
+    },
+    "keywords": [
+      "mahant swami maharaj's birthday",
+      "janma jayanti",
+      "janmotsav",
+      "birthday celebration"
+    ],
+    "quote_theme": "glory of the Pragat Guru"
+  },
+  "psm-janmotsav": {
+    "name_en": "Pramukh Swami Maharaj Janmotsav",
+    "calendar_names": [
+      "Pramukh Janmotsav"
+    ],
+    "significance_en": "Magshar sud 8 — birth anniversary of Brahmaswarup Pramukh Swami Maharaj (born 7 December 1921, Chansad).",
+    "palette": "royal-maroon",
+    "motifs": [],
+    "slots": {
+      "t1": {
+        "query": {
+          "festival": "psm-janmotsav"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t2": {
+        "query": {
+          "festival": "psm-janmotsav"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t3": {
+        "query": {
+          "festival": "psm-janmotsav"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t4": {
+        "query": {
+          "festival": "psm-janmotsav"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t5": {
+        "query": {
+          "festival": "psm-janmotsav"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t6": {
+        "query": {
+          "festival": "psm-janmotsav"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "photo": {
+        "query": {
+          "festival": "psm-janmotsav",
+          "subject": "mahant-swami",
+          "require_faces": true
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      }
+    },
+    "keywords": [
+      "pramukh swami maharaj's birthday",
+      "pramukh varni",
+      "janmotsav"
+    ],
+    "quote_theme": "In the joy of others lies our own",
+    "layouts": {
+      "center": "center/festival-mosaic"
+    }
+  },
+  "sharad-purnima": {
+    "name_en": "Sharad Purnima",
+    "name_gu": "શરદ પૂર્ણિમા",
+    "calendar_names": [
+      "Gunatit Janmotsav",
+      "Sharad Purnima"
+    ],
+    "significance_en": "Aso sud 15 — birth anniversary of Aksharbrahma Gunatitanand Swami (born 1785, Bhadra), celebrated under the full moon of Sharad.",
+    "palette": "moonlit-silver",
+    "motifs": [],
+    "slots": {
+      "medal": {
+        "query": {
+          "tags": [
+            "source:murti-darshan",
+            "shrine:A"
+          ],
+          "latest": true
+        },
+        "fallback": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami"
+          ]
+        }
+      },
+      "bg": {
+        "query": {
+          "festival": "sharad-purnima"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "photo": {
+        "query": {
+          "festival": "sharad-purnima",
+          "subject": "mahant-swami",
+          "require_faces": true
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      }
+    },
+    "keywords": [
+      "sharad purnima",
+      "gunatit janmotsav",
+      "gunatitanand swami's birth"
+    ],
+    "quote_theme": "Aksharbrahma, Swamini Vato",
+    "layouts": {
+      "center": "center/festival-medallion"
+    },
+    "look": "moonlight"
+  },
+  "yogi-jayanti": {
+    "name_en": "Yogi Jayanti",
+    "calendar_names": [
+      "Yogi Jayanti"
+    ],
+    "significance_en": "Vaishakh vad 12 — birth anniversary of Brahmaswarup Yogiji Maharaj (born 1892, Dhari).",
+    "palette": "kesari-gold",
+    "motifs": [],
+    "slots": {
+      "t1": {
+        "query": {
+          "festival": "yogi-jayanti"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t2": {
+        "query": {
+          "festival": "yogi-jayanti"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t3": {
+        "query": {
+          "festival": "yogi-jayanti"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t4": {
+        "query": {
+          "festival": "yogi-jayanti"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t5": {
+        "query": {
+          "festival": "yogi-jayanti"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t6": {
+        "query": {
+          "festival": "yogi-jayanti"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "photo": {
+        "query": {
+          "festival": "yogi-jayanti",
+          "subject": "mahant-swami",
+          "require_faces": true
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      }
+    },
+    "keywords": [
+      "yogi jayanti",
+      "yogiji maharaj's birthday"
+    ],
+    "layouts": {
+      "center": "center/festival-mosaic"
+    }
+  },
+  "fuldol": {
+    "name_en": "Fuldol",
+    "calendar_names": [
+      "Fuldol"
+    ],
+    "significance_en": "Fagun sud 15 — the festival of colours; Bhagwan Swaminarayan celebrated Fuldol with devotees, showering them with colour.",
+    "palette": "festive-emerald",
+    "motifs": [],
+    "keywords": [
+      "fuldol",
+      "holi"
+    ],
+    "layouts": {
+      "center": "center/festival-mosaic"
+    },
+    "slots": {
+      "t1": {
+        "query": {
+          "festival": "fuldol"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t2": {
+        "query": {
+          "festival": "fuldol"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t3": {
+        "query": {
+          "festival": "fuldol"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t4": {
+        "query": {
+          "festival": "fuldol"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t5": {
+        "query": {
+          "festival": "fuldol"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "t6": {
+        "query": {
+          "festival": "fuldol"
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      },
+      "photo": {
+        "query": {
+          "festival": "fuldol",
+          "subject": "mahant-swami",
+          "require_faces": true
+        },
+        "fallback": {
+          "scene": "festival",
+          "require_faces": true
+        }
+      }
+    }
+  }
+}

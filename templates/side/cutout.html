@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- side/cutout: one background-removed darshan subject (Swamishri by default) with the title. Mirrored on the right. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.bgf { position:absolute; inset:0; background:
+  radial-gradient(ellipse 45% 80% at 72% 70%, color-mix(in srgb, var(--bg3) 75%, transparent), transparent 70%),
+  radial-gradient(ellipse 80% 110% at 40% 40%, var(--bg2), var(--bg1) 80%); }
+.col { position:absolute; left:110px; width:880px; top:150px; height:780px; display:flex; flex-direction:column; justify-content:center; gap:16px; }
+.title-gu { font-size:120px; max-height:300px; width:880px; }
+.title-en { font-size:72px; line-height:1.1; max-height:250px; width:880px; }
+.subtitle { font-size:52px; color:var(--accent2); max-height:160px; width:880px; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="bgf"></div><div class="jali" style="opacity:.05"></div>
+  <div class="rays" style="left:200px;right:-800px;top:-200px;bottom:-500px"></div>
+  {{> partials/cutout-photo.html slot=hero x=1000 y=110 w=820 h=970}}
+  <div class="floor"></div>
+  <div class="cf col">
+    {{#if title_gu}}<div class="t-gu-display gold title-gu" data-fit data-min="56">{{title_gu}}</div>{{/if}}
+    {{#if title}}<div class="t-display gold title-en" data-fit data-min="{{min_text}}">{{title}}</div>{{/if}}
+    <div class="divider" style="width:480px;height:46px;margin-left:-40px"></div>
+    {{#if subtitle}}<div class="t-italic t-shadow subtitle" data-fit data-min="{{min_text}}">{{subtitle}}</div>{{/if}}
+  </div>
+</div>
+</body></html>

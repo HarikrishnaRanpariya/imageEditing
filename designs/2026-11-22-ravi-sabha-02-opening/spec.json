@@ -1,0 +1,38 @@
+{
+  "id": "2026-11-22-ravi-sabha-02-opening",
+  "category": "kirtan",
+  "created": "2026-11-24T23:14:48",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "Kirtan Aradhana",
+    "title_gu": "કીર્તન આરાધના",
+    "subtitle": "",
+    "date": "2026-11-22",
+    "date_text": "Sunday, 22 November 2026",
+    "show_date": false
+  },
+  "screens": {
+    "left": {
+      "layout": "side/topic-stage",
+      "slots": {}
+    },
+    "center": {
+      "layout": "center/kirtan-stage",
+      "slots": {}
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "palette": "kesari-gold",
+  "look": "temple-glow",
+  "telecast_pct": 30,
+  "telecast_shape": "band",
+  "exclude_media_ids": [
+    "md-43-20261122A",
+    "md-43-20261122B",
+    "md-43-20261122D"
+  ]
+}

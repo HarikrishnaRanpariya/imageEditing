@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Create (and render) a "ravi-sabha" screen set.  Works offline with:  scripts/make-ravi-sabha --offline ...
+# Help:  scripts/make-ravi-sabha --help
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+GLOBAL=()
+ARGS=()
+for a in "$@"; do
+  case "$a" in --offline|--json) GLOBAL+=("$a") ;; *) ARGS+=("$a") ;; esac
+done
+exec "$ROOT/scripts/bapsla" ${GLOBAL[@]+"${GLOBAL[@]}"} make ravi-sabha ${ARGS[@]+"${ARGS[@]}"}

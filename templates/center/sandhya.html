@@ -1,0 +1,145 @@
+<!doctype html>
+<!-- center/sandhya: painted dusk sky, low sun behind a silhouetted shikharbaddha mandir reflected in still water,
+     atmospheric depth (far hills → mandir → foreground parikrama), Thakorji in a gold-rimmed arch window (left),
+     Swamishri as a soft photo dissolve (right). One light source — the sun — lights clouds, rims and water. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+:root { --hz: 642px; }
+.sky { position:absolute; left:0; right:0; top:0; height:var(--hz);
+  background: linear-gradient(180deg, var(--bg1) 0%, color-mix(in srgb, var(--bg1) 55%, var(--bg2)) 26%, var(--bg2) 50%,
+    color-mix(in srgb, var(--bg2) 45%, var(--bg3)) 70%, var(--bg3) 87%, color-mix(in srgb, var(--bg3) 50%, var(--accent2)) 100%); }
+.sun-bloom { position:absolute; left:calc(1280px - 900px); top:calc(var(--hz) - 520px); width:1800px; height:1040px; border-radius:50%;
+  background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--accent2) 70%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 38%, transparent) 16%, color-mix(in srgb, var(--bg3) 30%, transparent) 36%, transparent 62%); }
+.sun { position:absolute; left:1155px; top:calc(var(--hz) - 210px); width:250px; height:250px; border-radius:50%;
+  background: radial-gradient(circle at 50% 50%, var(--accent2) 0%, var(--accent2) 52%, color-mix(in srgb, var(--accent) 80%, var(--accent2)) 70%, transparent 72%);
+  box-shadow: 0 0 80px 30px color-mix(in srgb, var(--accent2) 45%, transparent); }
+.sunrays { position:absolute; left:1280px; top:var(--hz); width:0; height:0; }
+.sunrays::before { content:""; position:absolute; left:-1500px; top:-1500px; width:3000px; height:3000px; opacity:.07;
+  background: repeating-conic-gradient(from 0deg, var(--accent2) 0deg 1.4deg, transparent 1.4deg 7deg);
+  -webkit-mask: radial-gradient(circle, transparent 7%, #000 9%, rgba(0,0,0,.45) 16%, transparent 30%); }
+.stars { position:absolute; inset:0; opacity:.55;
+  background-image:
+    radial-gradient(circle at 12% 9%, var(--accent2) 0 1.6px, transparent 2.4px), radial-gradient(circle at 23% 18%, var(--accent2) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 37% 6%, var(--accent2) 0 1.8px, transparent 2.6px), radial-gradient(circle at 63% 11%, var(--accent2) 0 1.4px, transparent 2.2px),
+    radial-gradient(circle at 71% 4%, var(--accent2) 0 1.8px, transparent 2.6px), radial-gradient(circle at 82% 15%, var(--accent2) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 91% 7%, var(--accent2) 0 1.6px, transparent 2.4px), radial-gradient(circle at 4% 22%, var(--accent2) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 52% 3%, var(--accent2) 0 1.4px, transparent 2.2px), radial-gradient(circle at 96% 24%, var(--accent2) 0 1.4px, transparent 2.2px);
+  -webkit-mask: linear-gradient(180deg, #000 0%, transparent 34%); }
+svg.paint { position:absolute; left:0; top:0; width:2560px; height:768px; }
+.far { position:absolute; left:0; width:2560px; top:calc(var(--hz) - 190px); height:200px;
+  background: color-mix(in srgb, var(--bg2) 55%, var(--bg3));
+  -webkit-mask: url("{{assets}}/ornaments/far-skyline.svg") 0 100% / 2560px 200px no-repeat; opacity:.75; }
+.haze { position:absolute; left:0; right:0; top:calc(var(--hz) - 120px); height:130px;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg3) 45%, transparent) 70%, color-mix(in srgb, var(--accent2) 30%, transparent)); }
+.rim { position:absolute; inset:0; filter: drop-shadow(0 -2px 1px color-mix(in srgb, var(--accent2) 75%, transparent))
+  drop-shadow(0 -6px 14px color-mix(in srgb, var(--accent) 45%, transparent)); }
+.mandir { position:absolute; left:965px; width:630px; top:calc(var(--hz) - 270px); height:270px;
+  background: color-mix(in srgb, var(--bg1) 82%, var(--bg2));
+  -webkit-mask: url("{{assets}}/ornaments/mandir-skyline.svg") 50% 100% / contain no-repeat; }
+.ground { position:absolute; left:0; right:0; top:calc(var(--hz) - 118px); height:120px;
+  background: color-mix(in srgb, var(--bg1) 90%, var(--bg2));
+  -webkit-mask: url("{{assets}}/ornaments/ground-skyline.svg") 0 100% / auto 120px repeat-x; }
+.birds { position:absolute; left:1660px; top:120px; width:420px; height:154px; opacity:.6;
+  background: var(--bg1); -webkit-mask: url("{{assets}}/ornaments/birds.svg") center / contain no-repeat; }
+.water { position:absolute; left:0; right:0; top:var(--hz); bottom:0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg3) 55%, var(--bg2)) 0%, color-mix(in srgb, var(--bg2) 60%, var(--bg1)) 45%, var(--bg1) 100%); }
+.reflect { position:absolute; left:0; right:0; top:var(--hz); height:126px; transform-origin:50% 0; opacity:.55;
+  filter:url(#ripple) blur(1px); -webkit-mask: linear-gradient(180deg, #000 0%, transparent 92%); }
+.reflect > div { transform: scaleY(-1); transform-origin: 50% 0; position:absolute; inset:0; }
+.reflect .mandir, .reflect .ground { top:-270px; }
+.reflect .ground { top:-118px; }
+.glitter { position:absolute; left:1080px; width:400px; top:calc(var(--hz) + 4px); height:120px; opacity:.8;
+  background: repeating-linear-gradient(180deg, var(--accent2) 0 3px, transparent 3px 11px);
+  -webkit-mask: radial-gradient(ellipse 50% 100% at 50% 0%, #000 0%, rgba(0,0,0,.4) 45%, transparent 75%); filter:url(#ripple); }
+.shore { position:absolute; left:0; right:0; top:calc(var(--hz) - 2px); height:4px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent2) 60%, transparent) 40%, color-mix(in srgb, var(--accent2) 60%, transparent) 60%, transparent); }
+/* Thakorji window */
+.win-glow { position:absolute; left:40px; top:-40px; width:640px; height:860px; border-radius:50%;
+  background: radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--accent) 40%, transparent) 0%, transparent 62%); }
+.photo[data-slot="left"] { border-radius: 230px 230px 6px 6px / 170px 170px 6px 6px; box-shadow: 0 30px 70px rgba(0,0,0,.6); }
+.photo[data-slot="left"] .ph-bg { display:none; }
+.win-frame { position:absolute; pointer-events:none; border:7px solid var(--accent);
+  border-radius: 246px 246px 12px 12px / 186px 186px 12px 12px;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent2) 70%, transparent), 0 0 34px color-mix(in srgb, var(--accent) 40%, transparent); }
+.win-frame.outer { border-width:3px; border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow:none; }
+.win-base { position:absolute; height:18px; background:var(--gold); border-radius:3px; box-shadow:0 12px 26px rgba(0,0,0,.5); }
+/* Swamishri dissolve */
+.photo[data-slot="right"] { z-index:4;
+  -webkit-mask: linear-gradient(270deg, transparent 0, #000 16%), linear-gradient(0deg, transparent 0, #000 22%); -webkit-mask-composite: source-in; mask-composite: intersect; } .halo-disc { opacity:.55; }
+/* Typography */
+.title-plate { position:absolute; left:780px; top:0; width:1000px; height:420px;
+  background: radial-gradient(ellipse 50% 52% at 50% 46%, color-mix(in srgb, var(--bg1) 55%, transparent), transparent 80%); }
+.copy { position:absolute; left:760px; top:12px; width:1040px; height:300px; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; text-align:center; z-index:6; }
+.kicker { font-family:"Noto Serif Gujarati", serif; font-weight:500; font-size:32px; color:var(--muted); letter-spacing:.04em; }
+.headline { font-size:124px; width:1040px; max-height:180px; margin-top:-4px; }
+.english { display:flex; align-items:center; gap:28px; margin-top:-6px; }
+.english .rule { width:120px; height:3px; background: linear-gradient(90deg, transparent, var(--accent)); }
+.english .rule.r { background: linear-gradient(90deg, var(--accent), transparent); }
+.english .t { font-family:"Cinzel", serif; font-weight:600; font-size:44px; letter-spacing:.34em; padding-left:.34em; color:var(--text);
+  white-space:nowrap; max-width:760px; }
+.date { margin-top:14px; font-size:30px; letter-spacing:.32em; color:var(--accent2); }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="paint" x="-20%" y="-60%" width="140%" height="220%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.0032 0.021" numOctaves="4" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="110" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="3"/>
+  </filter>
+  <filter id="ripple" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.16" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <linearGradient id="cloud-lit" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" style="stop-color:var(--bg2)" stop-opacity="0"/>
+    <stop offset=".55" style="stop-color:var(--bg3)" stop-opacity=".55"/>
+    <stop offset="1" style="stop-color:var(--accent2)" stop-opacity=".85"/>
+  </linearGradient>
+  <linearGradient id="cloud-dim" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" style="stop-color:var(--bg1)" stop-opacity="0"/>
+    <stop offset="1" style="stop-color:var(--bg3)" stop-opacity=".5"/>
+  </linearGradient>
+</defs></svg>
+<div class="canvas">
+  <div class="sky"></div><div class="stars"></div>
+  <div class="sun-bloom"></div><div class="sunrays"></div>
+  <svg class="paint" viewBox="0 0 2560 768">
+    <g filter="url(#paint)">
+      <ellipse cx="380" cy="250" rx="520" ry="26" fill="url(#cloud-dim)"/>
+      <ellipse cx="2200" cy="210" rx="560" ry="24" fill="url(#cloud-dim)"/>
+      <ellipse cx="560" cy="430" rx="700" ry="30" fill="url(#cloud-lit)"/>
+      <ellipse cx="2000" cy="410" rx="720" ry="34" fill="url(#cloud-lit)"/>
+      <ellipse cx="1280" cy="520" rx="980" ry="22" fill="url(#cloud-lit)"/>
+      <ellipse cx="760" cy="575" rx="560" ry="14" fill="url(#cloud-lit)"/>
+      <ellipse cx="1840" cy="570" rx="600" ry="14" fill="url(#cloud-lit)"/>
+    </g>
+  </svg>
+  <div class="sun"></div>
+  <div class="far"></div><div class="haze"></div>
+  <div class="birds"></div>
+  <div class="water"></div>
+  <div class="reflect"><div><div class="mandir"></div><div class="ground"></div></div></div>
+  <div class="glitter"></div>
+  <div class="rim"><div class="mandir"></div><div class="ground"></div></div>
+  <div class="shore"></div>
+
+  <div class="win-glow"></div>
+  {{> partials/rect-photo.html slot=left x=150 y=56 w=420 h=570}}
+  <div class="win-frame" style="left:134px;top:40px;width:452px;height:602px"></div>
+  <div class="win-frame outer" style="left:116px;top:22px;width:488px;height:638px;border-radius:264px 264px 14px 14px / 204px 204px 14px 14px"></div>
+  <div class="win-base" style="left:104px;top:644px;width:512px"></div>
+
+  {{> partials/cutout-photo.html slot=right x=1800 y=0 w=700 h=768}}
+
+  <div class="title-plate"></div>
+  <div class="copy">
+    <div class="kicker">॥ શ્રી સ્વામિનારાયણો વિજયતે ॥</div>
+    {{#if title_gu}}<div class="t-gu-display gold headline" data-fit data-min="84">{{title_gu}}</div>{{/if}}
+    {{#if title}}<div class="english"><div class="rule"></div><div class="t" data-fit data-min="34">{{title}}</div><div class="rule r"></div></div>{{/if}}
+    {{#if date_text}}<div class="t-meta date" data-fit data-min="30" style="max-width:1000px">{{date_text}}</div>{{/if}}
+  </div>
+  <div class="vignette" style="background: radial-gradient(ellipse 80% 95% at 50% 55%, transparent 60%, rgba(0,0,0,.42) 100%)"></div>
+</div>
+</body></html>

@@ -1,0 +1,4 @@
+<div class="bay" style="left:{{$slot._bx}}px;top:{{$slot._by}}px;width:{{$slot._bw}}px;height:{{$slot._bh}}px;">
+  <div class="photo {{$slot._class}}" data-slot="{{slot}}" style="left:{{$slot._ox}}px;top:{{$slot._oy}}px;width:{{$slot._ow}}px;height:{{$slot._oh}}px;clip-path:{{&$slot._clip}};">{{$slot._html}}</div>
+  {{&$slot._frame_svg}}
+</div>

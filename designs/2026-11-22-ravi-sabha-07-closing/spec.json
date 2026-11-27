@@ -1,0 +1,41 @@
+{
+  "id": "2026-11-22-ravi-sabha-07-closing",
+  "category": "generic",
+  "created": "2026-11-24T23:15:56",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "",
+    "title_gu": "",
+    "subtitle": "",
+    "date": "2026-11-22",
+    "date_text": "Sunday, 22 November 2026",
+    "show_date": false
+  },
+  "screens": {
+    "left": {
+      "layout": "side/background-focus",
+      "slots": {}
+    },
+    "center": {
+      "layout": "center/background-art",
+      "slots": {}
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "palette": "kesari-gold",
+  "look": "none",
+  "background": "parampara-cosmic",
+  "exclude_media_ids": [
+    "882154",
+    "882172",
+    "882215",
+    "882555",
+    "md-43-20261122A",
+    "md-43-20261122B",
+    "md-43-20261122D"
+  ]
+}

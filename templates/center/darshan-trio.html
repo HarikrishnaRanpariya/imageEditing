@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- center/darshan-trio: Thakorji arch | event title | Swamishri arch. The classic sabha backdrop. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.title-col { position:absolute; left:720px; width:1120px; top:40px; height:690px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; gap:4px; }
+.vijayate { font-family:"Noto Serif Gujarati",serif; font-size:38px; color:var(--muted); letter-spacing:.06em; }
+.title-gu { font-size:150px; width:1120px; max-height:230px; }
+.title-en { font-size:104px; width:1120px; max-height:132px; white-space:nowrap; }
+.subtitle { font-size:56px; color:var(--accent2); width:1040px; max-height:130px; }
+.when { font-size:34px; color:var(--muted); margin-top:6px; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="bg"></div><div class="jali"></div>
+  <div class="mandala" style="left:-260px;top:-220px;width:1200px;height:1200px"></div>
+  <div class="mandala" style="right:-260px;top:-220px;width:1200px;height:1200px"></div>
+  <div class="glow" style="left:-60px;top:-140px;width:820px;height:1050px"></div>
+  <div class="glow" style="right:-60px;top:-140px;width:820px;height:1050px"></div>
+  <div class="text-plate" style="left:640px;top:-40px;width:1280px;height:850px"></div>
+
+  {{> partials/arch-photo.html slot=left x=120 y=34 w=500 h=690}}
+  {{> partials/arch-photo.html slot=right x=1940 y=34 w=500 h=690}}
+
+  <div class="title-col">
+    {{#if vijayate}}<div class="vijayate">{{vijayate}}</div>{{/if}}
+    {{#if title_gu}}<div class="t-gu-display gold title-gu" data-fit data-min="60">{{title_gu}}</div>{{/if}}
+    {{#if title}}<div class="t-display gold title-en" data-fit data-min="52">{{title}}</div>{{/if}}
+    <div class="divider" style="width:620px;height:62px"></div>
+    {{#if subtitle}}<div class="t-italic t-shadow subtitle" data-fit data-min="34">{{subtitle}}</div>{{/if}}
+    {{#if date_text}}<div class="t-meta when">{{date_text}}</div>{{/if}}
+  </div>
+  <div class="vignette"></div>
+</div>
+</body></html>

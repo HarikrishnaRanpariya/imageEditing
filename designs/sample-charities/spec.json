@@ -1,0 +1,47 @@
+{
+  "id": "sample-charities",
+  "category": "professional",
+  "created": "2026-11-22T16:27:46",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "Healing in Harmony",
+    "title_gu": "",
+    "subtitle": "Integrating Ayurveda in Modern Medicine",
+    "date": "2026-11-22",
+    "date_text": "Sunday, 22 November 2026",
+    "show_date": false
+  },
+  "screens": {
+    "left": {
+      "layout": "side/pro-title",
+      "slots": {}
+    },
+    "center": {
+      "layout": "center/pro-brand",
+      "slots": {}
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "brand": "baps-charities",
+  "palette": "brand:baps-charities",
+  "extras": [
+    {
+      "name": "slide-title",
+      "layout": "side/slide-background",
+      "options": {
+        "variant": "title"
+      }
+    },
+    {
+      "name": "slide-content",
+      "layout": "side/slide-background",
+      "options": {
+        "variant": "content"
+      }
+    }
+  ]
+}

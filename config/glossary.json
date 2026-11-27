@@ -1,0 +1,28 @@
+{
+  "$comment": "Verified Gujarati headlines for common English sabha/pravachan topics. Used ONLY on an exact (case-insensitive) match of the cue-sheet topic; anything else stays English-only. Spellings follow baps.org / anirdesh usage — add entries only after checking them there.",
+  "topics": {
+    "hindu dharma": "હિન્દુ ધર્મ",
+    "sanatan dharma": "સનાતન ધર્મ",
+    "swaminarayan sampraday": "સ્વામિનારાયણ સંપ્રદાય",
+    "satsang": "સત્સંગ",
+    "bhakti": "ભક્તિ",
+    "seva": "સેવા",
+    "samp": "સંપ",
+    "suhradbhav": "સુહૃદભાવ",
+    "ekta": "એકતા",
+    "agna": "આજ્ઞા",
+    "upasana": "ઉપાસના",
+    "mahima": "મહિમા",
+    "nishtha": "નિષ્ઠા",
+    "dharma": "ધર્મ",
+    "gnan": "જ્ઞાન",
+    "vairagya": "વૈરાગ્ય",
+    "ghar sabha": "ઘર સભા",
+    "satsang shibir": "સત્સંગ શિબિર",
+    "guru parampara": "ગુરુ પરંપરા",
+    "akshar purushottam upasana": "અક્ષરપુરુષોત્તમ ઉપાસના",
+    "vachanamrut": "વચનામૃત",
+    "swamini vato": "સ્વામીની વાતો",
+    "satsang diksha": "સત્સંગ દીક્ષા"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "2026-11-29-professional-blood-drive-2026",
+  "category": "professional",
+  "created": "2026-11-24T12:38:29",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "Blood Drive 2026",
+    "title_gu": "",
+    "subtitle": "",
+    "date": "2026-11-29",
+    "date_text": "Sunday, 29 November 2026",
+    "show_date": false
+  },
+  "screens": {
+    "left": {
+      "layout": "side/pro-title",
+      "slots": {}
+    },
+    "center": {
+      "layout": "center/pro-brand",
+      "slots": {}
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "brand": "baps-charities",
+  "palette": "brand:baps-charities",
+  "look": "brand-clean",
+  "extras": [
+    {
+      "name": "slide-title",
+      "layout": "side/slide-background",
+      "options": {
+        "variant": "title"
+      }
+    },
+    {
+      "name": "slide-content",
+      "layout": "side/slide-background",
+      "options": {
+        "variant": "content"
+      }
+    }
+  ]
+}

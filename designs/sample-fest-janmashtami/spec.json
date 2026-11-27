@@ -1,0 +1,74 @@
+{
+  "id": "sample-fest-janmashtami",
+  "category": "festival",
+  "created": "2026-11-22T16:41:07",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "Janmashtami",
+    "title_gu": "જન્માષ્ટમી",
+    "subtitle": "",
+    "date": "2026-09-04",
+    "date_text": "Friday, 04 September 2026",
+    "show_date": false,
+    "tithi_gu": "શ્રાવણ વદ ૮",
+    "tithi_en": "Shravan vad 8",
+    "calendar_source": "https://www.anirdesh.com/kirtan/utsav-dates.php?year=2026"
+  },
+  "screens": {
+    "left": {
+      "layout": "side/festival-message",
+      "slots": {
+        "photo": {
+          "query": {
+            "festival": "janmashtami",
+            "subject": "mahant-swami",
+            "require_faces": true
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        }
+      }
+    },
+    "center": {
+      "layout": "center/festival-medallion",
+      "slots": {
+        "bg": {
+          "query": {
+            "festival": "janmashtami"
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        },
+        "medal": {
+          "query": {
+            "tags": [
+              "source:murti-darshan",
+              "shrine:D"
+            ],
+            "latest": true
+          },
+          "fallback": {
+            "subject": "bhagwan-swaminarayan",
+            "exclude_subjects": [
+              "mahant-swami"
+            ]
+          },
+          "replace": true
+        }
+      }
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "palette": "night-indigo",
+  "festival": "janmashtami"
+}

@@ -1,0 +1,70 @@
+{
+  "id": "sample-suvarna",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "palette": "suvarna-ink",
+  "festival": null,
+  "event": {
+    "title": "Satsang Sabha",
+    "title_gu": "સત્સંગ સભા",
+    "subtitle": "",
+    "date": "2026-11-29",
+    "date_text": "Sunday, 29 November 2026"
+  },
+  "screens": {
+    "left": {
+      "layout": "side/suvarna",
+      "slots": {
+        "photo": {
+          "media_id": "882921",
+          "focal": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "text": {
+        "meta": "Sunday · 29 November 2026"
+      }
+    },
+    "center": {
+      "layout": "center/suvarna",
+      "slots": {
+        "left": {
+          "media_id": "md-43-20261119B",
+          "focal": [
+            0.51,
+            0.45
+          ],
+          "zoom": 2.65
+        },
+        "right": {
+          "media_id": "883026",
+          "focal": [
+            0.56,
+            0.36
+          ],
+          "zoom": 1.28
+        }
+      }
+    },
+    "right": {
+      "layout": "side/suvarna",
+      "slots": {
+        "photo": {
+          "media_id": "882463",
+          "focal": [
+            0.6,
+            0.45
+          ]
+        }
+      },
+      "options": {
+        "mirror": true
+      },
+      "text": {
+        "meta": "Sunday · 29 November 2026"
+      }
+    }
+  }
+}

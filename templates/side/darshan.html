@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- side/darshan: full-bleed darshan photo (landscape) with a caption band. Portrait photos
+     automatically use side/darshan-portrait so nothing is awkwardly cropped. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.band { position:absolute; left:0; right:0; bottom:0; height:330px;
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg1) 70%, transparent) 45%, var(--bg1) 100%); }
+.caption { position:absolute; left:110px; right:110px; bottom:112px; font-size:56px; max-height:150px; color:var(--text); }
+.meta { position:absolute; left:110px; right:110px; bottom:62px; font-size:30px; color:var(--accent); }
+.jay-pill { position:absolute; top:52px; right:78px; padding:4px 30px 8px; border-radius:40px;
+  background: color-mix(in srgb, var(--bg1) 72%, transparent); border:1.5px solid color-mix(in srgb, var(--accent) 70%, transparent); }
+.jay { font-family:"Noto Serif Gujarati",serif; font-size:36px; font-weight:600; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  {{> partials/rect-photo.html slot=hero x=0 y=0 w=1900 h=1080}}
+  <div class="band"></div>
+  {{#if caption}}<div class="cf t-serif t-shadow caption" data-fit data-min="{{min_text}}">{{caption}}</div>{{/if}}
+  {{#if meta}}<div class="cf t-meta meta">{{meta}}</div>{{/if}}
+  {{#if jay}}<div class="cf jay-pill"><div class="jay gold">{{jay}}</div></div>{{/if}}
+  <div class="inset-frame"></div>
+  <div class="corner" style="left:14px;top:14px"></div><div class="corner tr" style="right:14px;top:14px"></div>
+  <div class="corner bl" style="left:14px;bottom:14px"></div><div class="corner br" style="right:14px;bottom:14px"></div>
+</div>
+</body></html>

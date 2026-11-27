@@ -1,0 +1,64 @@
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- Temple-style pointed arch (with finial) in objectBoundingBox units -->
+    <clipPath id="arch-clip" clipPathUnits="objectBoundingBox">
+      <path d="M0,1 L0,0.30 C0,0.13 0.20,0.06 0.38,0.035 C0.45,0.026 0.485,0.014 0.5,0 C0.515,0.014 0.55,0.026 0.62,0.035 C0.80,0.06 1,0.13 1,0.30 L1,1 Z"/>
+    </clipPath>
+    <linearGradient id="gold-stroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4c4"/><stop offset=".35" stop-color="{{accent}}"/>
+      <stop offset=".7" stop-color="#b9822a"/><stop offset="1" stop-color="#fbe3a0"/>
+    </linearGradient>
+  </defs>
+</svg>
+<script>
+  // Shrink text inside [data-fit] boxes until it fits; never below data-min (px).
+  // Records QA attributes that the renderer reads back via --dump-dom.
+  function bapslaFit() {
+    document.querySelectorAll('[data-fit]').forEach(function (el) {
+      var min = parseFloat(el.getAttribute('data-min') || '24');
+      var size = parseFloat(getComputedStyle(el).fontSize);
+      var guard = 200;
+      var max = parseFloat(el.getAttribute('data-max') || '0');
+      // Height tolerance: Indic matras may paint slightly outside the line box without real overflow.
+      var fits = function () {
+        var tol = Math.max(2, size * 0.12);
+        return el.scrollHeight <= el.clientHeight + tol && el.scrollWidth <= el.clientWidth + 1;
+      };
+      // Optional grow-to-fill (short quotes): enlarge up to data-max while it still fits.
+      while (max && guard-- > 0 && size < max && fits()) {
+        size = Math.min(max, size * 1.04);
+        el.style.fontSize = size + 'px';
+      }
+      if (max && !fits()) { size = size / 1.04; el.style.fontSize = size + 'px'; }
+      while (guard-- > 0 && size > min && !fits()) {
+        size = Math.max(min, size * 0.96);
+        el.style.fontSize = size + 'px';
+      }
+      var over = !fits();
+      el.setAttribute('data-qa-font', Math.round(size));
+      el.setAttribute('data-qa-overflow', over ? 'true' : 'false');
+    });
+    // Protected regions (darshan photos, murti windows, org artwork): finishing effects are masked out here.
+    var boxes = [];
+    document.querySelectorAll('.photo:not(.cutout), .art-overlay, .medal-ring, .bay').forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.width > 4 && r.height > 4) boxes.push([Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]);
+    });
+    // Cutouts: report the drawn image rect (object-fit: contain, bottom-centred) + its file, so finishing can
+    // protect the exact silhouette instead of a rectangle.
+    document.querySelectorAll('.photo.cutout img.cut').forEach(function (img) {
+      var r = img.getBoundingClientRect(), nw = img.naturalWidth, nh = img.naturalHeight;
+      if (!nw || !nh) return;
+      var k = Math.min(r.width / nw, r.height / nh), dw = nw * k, dh = nh * k;
+      boxes.push([Math.round(r.left + (r.width - dw) / 2), Math.round(r.top + r.height - dh), Math.round(dw), Math.round(dh),
+                  img.getAttribute('data-mask') || '']);
+    });
+    document.body.setAttribute('data-qa-protect', JSON.stringify(boxes));
+    document.body.setAttribute('data-qa-done', '1');
+  }
+  var bapslaRan = false;
+  function bapslaRunOnce() { if (!bapslaRan) { bapslaRan = true; bapslaFit(); } }
+  // Headless virtual time may never schedule rAF; use load + fonts.ready, with a timer fallback.
+  window.addEventListener('load', function () { document.fonts.ready.then(bapslaRunOnce); });
+  setTimeout(bapslaRunOnce, 2500);
+</script>

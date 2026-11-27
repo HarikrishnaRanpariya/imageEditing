@@ -1,0 +1,62 @@
+{
+  "id": "sample-fest-msm-janmotsav",
+  "category": "festival",
+  "created": "2026-11-22T16:24:25",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "Mahant Swami Maharaj Janmotsav",
+    "title_gu": "મહંત સ્વામી જન્મોત્સવ",
+    "subtitle": "",
+    "date": "2026-10-04",
+    "date_text": "Sunday, 04 October 2026",
+    "show_date": false,
+    "tithi_gu": "ભાદરવા વદ ૯",
+    "tithi_en": "Bhadarva vad 9",
+    "calendar_source": "https://www.anirdesh.com/kirtan/utsav-dates.php?year=2026"
+  },
+  "screens": {
+    "left": {
+      "layout": "side/festival-message",
+      "slots": {
+        "photo": {
+          "query": {
+            "festival": "msm-janmotsav",
+            "subject": "mahant-swami",
+            "require_faces": true
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        }
+      }
+    },
+    "center": {
+      "layout": "center/hero-panorama",
+      "slots": {
+        "hero": {
+          "query": {
+            "festival": "msm-janmotsav",
+            "subject": "mahant-swami",
+            "orientation": "landscape",
+            "require_faces": true,
+            "min_face_area": 0.004
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        }
+      }
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "palette": "kesari-gold",
+  "festival": "msm-janmotsav"
+}

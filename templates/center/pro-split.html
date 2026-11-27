@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- center/pro-split: topic photo panel (natural colours) fading into the brand colour field with logo + title. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.canvas { background: linear-gradient(115deg, var(--bg2), var(--bg1)); }
+.imgwrap { position:absolute; left:0; top:0; width:1250px; height:768px;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 62%, transparent 100%); }
+.mark { position:absolute; right:-140px; top:-90px; height:950px; opacity:.10; }
+.logo { position:absolute; right:110px; top:70px; width:640px; }
+.tcol { position:absolute; left:1250px; width:1200px; top:{{tc_top}}px; height:{{tc_h}}px; display:flex; flex-direction:column; justify-content:center; gap:14px; }
+.title { font-family:"Open Sans",sans-serif; font-weight:800; font-size:112px; line-height:1.14; color:#fff; width:1200px; max-height:330px; }
+.title-gu { font-family:"Noto Sans Gujarati",sans-serif; font-weight:700; font-size:66px; line-height:1.3; color:#fff; width:1200px; max-height:100px; }
+.sub { font-family:"Open Sans",sans-serif; font-weight:600; font-size:46px; color:var(--accent2); width:1200px; max-height:120px; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  {{#if icon_src}}<img class="mark" src="{{icon_src}}">{{/if}}
+  <div class="imgwrap">{{> partials/rect-photo.html slot=photo x=0 y=0 w=1250 h=768}}</div>
+  {{#if logo_src}}<img class="logo" src="{{logo_src}}">{{/if}}
+  <div class="tcol">
+    {{#if title}}<div class="title" data-fit data-min="56">{{title}}</div>{{/if}}
+    {{#if title_gu}}<div class="title-gu" data-fit data-min="44">{{title_gu}}</div>{{/if}}
+    {{#if subtitle}}<div class="sub" data-fit data-min="{{min_text}}">{{subtitle}}</div>{{/if}}
+  </div>
+  {{> partials/telecast.html}}
+</div>
+</body></html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- center/festival-medallion: Thakorji (festival murti) in a gold medallion at the centre over a softly blurred
+     photograph of a past BAPS celebration of the utsav; Gujarati name left, English + tithi right. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.bgphoto { position:absolute; inset:0; overflow:hidden; }
+.bgphoto .photo img.ph { filter: blur(6px) saturate(1.1) brightness(.62); transform: scale(1.04); }
+.tint { position:absolute; inset:0; background: linear-gradient(90deg, color-mix(in srgb, var(--bg1) 88%, transparent) 0%, color-mix(in srgb, var(--bg1) 55%, transparent) 36%, transparent 50%, color-mix(in srgb, var(--bg1) 55%, transparent) 64%, color-mix(in srgb, var(--bg1) 88%, transparent) 100%); }
+.left { position:absolute; left:90px; width:820px; top:120px; height:530px; display:flex; flex-direction:column; justify-content:center; align-items:flex-end; text-align:right; gap:10px; }
+.right { position:absolute; right:90px; width:820px; top:120px; height:530px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; text-align:left; gap:14px; }
+.title-gu { font-size:150px; width:820px; max-height:240px; }
+.title-en { font-size:84px; width:820px; max-height:110px; white-space:nowrap; }
+.tithi { font-family:"Noto Serif Gujarati",serif; font-size:46px; font-weight:600; color:var(--accent2); }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="bg"></div>
+  <div class="bgphoto">{{> partials/rect-photo.html slot=bg x=0 y=0 w=@width h=@height}}</div>
+  <div class="tint"></div>
+  <div class="glow" style="left:880px;top:-120px;width:800px;height:1000px;opacity:.6"></div>
+  {{> partials/rect-photo.html slot=medal x=990 y=94 w=580 h=580}}
+  <div class="medal-ring" style="left:990px;top:94px;width:580px;height:580px"></div>
+  <div class="left">{{#if title_gu}}<div class="t-gu-display gold title-gu" data-fit data-min="70">{{title_gu}}</div>{{/if}}</div>
+  <div class="right">
+    {{#if title}}<div class="t-display gold title-en" data-fit data-min="44">{{title}}</div>{{/if}}
+    <div class="divider" style="width:460px;height:44px;margin-left:-30px"></div>
+    {{#if tithi_gu}}<div class="tithi t-shadow">{{tithi_gu}}</div>{{/if}}
+    {{#if subtitle}}<div class="t-italic t-shadow" style="font-size:46px;color:var(--accent2);width:820px;max-height:120px" data-fit data-min="{{min_text}}">{{subtitle}}</div>{{/if}}
+  </div>
+  <div class="vignette" style="opacity:.6"></div>
+</div>
+</body></html>

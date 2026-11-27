@@ -1,0 +1,5 @@
+Pillow>=10.0
+opencv-python-headless>=4.8,<5  # optional: face-aware cropping & sharpness scoring
+imageio-ffmpeg>=0.5  # MP4/GIF for animated centre screens (bundled ffmpeg)
+psd-tools>=1.9  # layered PSD export (Photoshop / Photopea / Affinity / GIMP)
+rembg[cpu]>=2.0  # optional: background-removed cutouts (ISNet, offline after first model download)

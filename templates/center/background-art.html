@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- center/background-art: organisation-level artwork (config/backgrounds.json) full-bleed, with optional text
+     placed ONLY inside the artwork's declared safe zones (never over a figure or murti). -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.zone .gu { font-family:"Noto Serif Gujarati",serif; font-weight:800; line-height:1.35; font-size:84px; max-height:240px; }
+.zone .en { font-family:"Cinzel",serif; font-weight:700; font-size:48px; line-height:1.15; max-height:170px; text-transform:uppercase; letter-spacing:.04em; }
+.zone .sub { font-family:"Cormorant Garamond",serif; font-style:italic; font-weight:600; font-size:52px; line-height:1.2; max-height:260px; color:var(--accent2); }
+.zone .meta { font-family:"Montserrat",sans-serif; font-weight:600; letter-spacing:.18em; text-transform:uppercase; font-size:28px; color:var(--muted); }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  {{> partials/rect-photo.html slot=art x=0 y=0 w=@width h=@height}}
+  {{#if zone_left_on}}<div class="zone {{zone_style}}" style="left:{{zl_x}}px;top:{{zl_y}}px;width:{{zl_w}}px;height:{{zl_h}}px">
+    {{#if title_gu}}<div class="gu gold" style="width:{{zl_iw}}px" data-fit data-min="44">{{title_gu}}</div>{{/if}}
+    {{#if title}}<div class="en gold" style="width:{{zl_iw}}px" data-fit data-min="{{min_text}}">{{title}}</div>{{/if}}
+  </div>{{/if}}
+  {{#if zone_right_on}}<div class="zone {{zone_style}}" style="left:{{zr_x}}px;top:{{zr_y}}px;width:{{zr_w}}px;height:{{zr_h}}px">
+    {{#if subtitle}}<div class="sub t-shadow" style="width:{{zr_iw}}px" data-fit data-min="{{min_text}}">{{subtitle}}</div>{{/if}}
+    <div class="divider" style="width:300px;height:36px"></div>
+    {{#if date_text}}<div class="meta" style="width:{{zr_iw}}px">{{date_text}}</div>{{/if}}
+  </div>{{/if}}
+</div>
+</body></html>

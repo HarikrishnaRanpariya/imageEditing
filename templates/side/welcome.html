@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- side/welcome: event welcome / announcement with optional programme schedule and a Swamishri arch. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.col { position:absolute; left:110px; width:1000px; top:90px; height:900px; display:flex; flex-direction:column; justify-content:center; gap:16px; }
+.jay { font-family:"Noto Serif Gujarati",serif; font-size:40px; font-weight:600; }
+.title-gu { font-size:96px; max-height:250px; width:1000px; }
+.title-en { font-size:70px; max-height:180px; width:1000px; }
+.subtitle { font-size:52px; color:var(--accent2); max-height:130px; }
+.meta { font-size:30px; color:var(--muted); line-height:1.6; }
+.schedule { margin-top:10px; font-family:"Montserrat",sans-serif; font-size:40px; line-height:1.55; color:var(--text); max-height:330px; }
+.schedule b { color:var(--accent); font-weight:700; display:inline-block; min-width:190px; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="bg"></div><div class="jali"></div>
+  <div class="mandala" style="left:-420px;top:-160px;width:1400px;height:1400px;opacity:.08"></div>
+  <div class="glow" style="left:1030px;top:-80px;width:950px;height:1240px"></div>
+  {{> partials/arch-photo.html slot=photo x=1180 y=80 w=620 h=920}}
+  <div class="cf col">
+    {{#if jay}}<div class="jay gold">{{jay}}</div>{{/if}}
+    {{#if title_gu}}<div class="t-gu-display gold title-gu" data-fit data-max="130" data-min="56">{{title_gu}}</div>{{/if}}
+    {{#if title}}<div class="t-display gold title-en" data-fit data-min="46">{{title}}</div>{{/if}}
+    <div class="divider" style="width:520px;height:52px;margin-left:-40px"></div>
+    {{#if subtitle}}<div class="t-italic t-shadow subtitle" data-fit data-min="{{min_text}}">{{subtitle}}</div>{{/if}}
+    {{#if meta}}<div class="t-meta meta">{{meta}}</div>{{/if}}
+    {{#if schedule_html}}<div class="schedule" data-fit data-min="{{min_text}}">{{schedule_html}}</div>{{/if}}
+  </div>
+  <div class="inset-frame"></div>
+  <div class="vignette" style="opacity:.7"></div>
+</div>
+</body></html>

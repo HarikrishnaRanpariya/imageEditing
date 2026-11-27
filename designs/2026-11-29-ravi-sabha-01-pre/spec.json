@@ -1,0 +1,33 @@
+{
+  "id": "2026-11-29-ravi-sabha-01-pre",
+  "category": "murti",
+  "created": "2026-11-24T12:37:07",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "",
+    "title_gu": "નિત્ય દર્શન",
+    "subtitle": "",
+    "date": "2026-11-29",
+    "date_text": "Sunday, 29 November 2026",
+    "show_date": false
+  },
+  "screens": {
+    "left": {
+      "layout": "side/art-window",
+      "slots": {}
+    },
+    "center": {
+      "layout": "center/art-windows",
+      "slots": {}
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "palette": "night-indigo",
+  "look": "moonlight",
+  "art": "sinhasan-stars",
+  "mandir": "los-angeles"
+}

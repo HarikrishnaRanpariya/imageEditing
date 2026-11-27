@@ -1,0 +1,83 @@
+<!doctype html>
+<!-- side/suvarna: companion of center/suvarna — warm-black lacquer, paper grain, gold dust, a dry-brush gold enso
+     framing a tall pill darshan window, editorial left-aligned title column. options.mirror swaps sides
+     (use on the right screen); text and photo are counter-flipped by base.css. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.ground { position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 42% 60% at 24% 46%, color-mix(in srgb, var(--bg3) 70%, transparent) 0%, transparent 72%),
+    linear-gradient(180deg, var(--bg2) 0%, var(--bg1) 100%); }
+svg.fx { position:absolute; left:0; top:0; width:1900px; height:1080px; }
+.grain { opacity:.22; mix-blend-mode:overlay; }
+.horizon { position:absolute; left:820px; width:960px; top:948px; height:3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2) 40%, transparent); opacity:.7; }
+.mandir { position:absolute; left:1200px; width:560px; top:708px; height:240px; opacity:.13;
+  background: linear-gradient(180deg, var(--accent2), var(--accent));
+  -webkit-mask: url("{{assets}}/ornaments/mandir-skyline.svg") 50% 100% / contain no-repeat; }
+.photo[data-slot="photo"] { border-radius:999px; box-shadow: 0 40px 90px rgba(0,0,0,.7); }
+.photo[data-slot="photo"] .ph-bg { display:none; }
+.pill { position:absolute; pointer-events:none; border-radius:999px; }
+.pill.inner { border:7px solid var(--accent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent2) 60%, transparent), 0 0 44px color-mix(in srgb, var(--accent) 35%, transparent); }
+.pill.outer { border:3px solid color-mix(in srgb, var(--accent) 50%, transparent); }
+.copy { position:absolute; left:830px; top:150px; width:960px; height:760px; display:flex; flex-direction:column; justify-content:center;
+  align-items:flex-start; text-align:left; }
+.kicker { display:flex; align-items:center; gap:22px; font-family:"Noto Serif Gujarati", serif; font-weight:500; font-size:38px; color:var(--muted); }
+.kicker .bar { width:90px; height:3px; background:var(--accent); }
+.headline { font-size:150px; width:960px; max-height:330px; margin-top:6px; }
+.english { font-family:"Cinzel", serif; font-weight:600; font-size:50px; letter-spacing:.28em; color:var(--text); white-space:nowrap; max-width:960px; }
+.sub { font-size:48px; color:var(--accent2); width:940px; max-height:140px; margin-top:22px; }
+.meta { margin-top:28px; font-size:34px; letter-spacing:.26em; color:var(--accent2); display:flex; align-items:center; gap:20px; max-width:960px; }
+.meta::before { content:""; width:16px; height:16px; transform:rotate(45deg); background:var(--accent); flex:none; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="brush" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="3" seed="13" result="edge"/>
+    <feDisplacementMap in="SourceGraphic" in2="edge" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="2"/>
+    <feColorMatrix type="saturate" values="0"/></filter>
+  <filter id="dust"><feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="1" seed="6" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .85  0 0 0 0 .55  0 0 0 9 -6.6"/></filter>
+  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" style="stop-color:var(--accent2)"/>
+    <stop offset=".45" style="stop-color:var(--accent)"/>
+    <stop offset=".7" style="stop-color:var(--bg3)"/>
+    <stop offset="1" style="stop-color:var(--accent2)"/>
+  </linearGradient>
+  <radialGradient id="dustfade" cx=".3" cy=".45" r=".6">
+    <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <mask id="dustmask"><rect width="1900" height="1080" fill="url(#dustfade)"/></mask>
+</defs></svg>
+<div class="canvas">
+  <div class="ground"></div>
+  <svg class="fx" viewBox="0 0 1900 1080">
+    <g opacity=".5" mask="url(#dustmask)"><rect width="1900" height="1080" filter="url(#dust)"/></g>
+    <g filter="url(#brush)" fill="none" stroke="url(#leaf)" stroke-linecap="round">
+      <circle cx="430" cy="430" r="330" stroke-width="56" stroke-dasharray="1700 374" transform="rotate(-40 430 430)" opacity=".95"/>
+      <circle cx="430" cy="430" r="314" stroke="var(--bg1)" stroke-width="3" stroke-dasharray="1548 2073" transform="rotate(-36 430 430)" opacity="0.35"/>
+      <circle cx="430" cy="430" r="325" stroke="var(--bg1)" stroke-width="4" stroke-dasharray="1290 2073" transform="rotate(-30 430 430)" opacity="0.3"/>
+      <circle cx="430" cy="430" r="339" stroke="var(--bg1)" stroke-width="3" stroke-dasharray="1634 2073" transform="rotate(-38 430 430)" opacity="0.35"/>
+      <circle cx="430" cy="430" r="349" stroke="var(--bg1)" stroke-width="5" stroke-dasharray="1032 2073" transform="rotate(-22 430 430)" opacity="0.25"/>
+      <circle cx="438" cy="424" r="366" stroke-width="10" stroke-dasharray="900 1400" transform="rotate(150 438 424)" opacity=".7"/>
+    </g>
+  </svg>
+  <div class="mandir"></div><div class="horizon"></div>
+
+  {{> partials/rect-photo.html slot=photo x=190 y=120 w=480 h=840}}
+  <div class="pill inner" style="left:172px;top:102px;width:516px;height:876px"></div>
+  <div class="pill outer" style="left:148px;top:78px;width:564px;height:924px"></div>
+
+  <div class="copy cf">
+    <div class="kicker"><span class="bar"></span>જય સ્વામિનારાયણ</div>
+    {{#if title_gu}}<div class="t-gu-display gold headline" data-fit data-min="96">{{title_gu}}</div>{{/if}}
+    {{#if title}}<div class="english" data-fit data-min="40">{{title}}</div>{{/if}}
+    {{#if subtitle}}<div class="t-italic sub" data-fit data-min="{{min_text}}">{{subtitle}}</div>{{/if}}
+    {{#if meta}}<div class="t-meta meta" data-fit data-min="{{min_text}}">{{meta}}</div>{{/if}}
+  </div>
+  <svg class="fx grain" viewBox="0 0 1900 1080"><rect width="1900" height="1080" filter="url(#paper)"/></svg>
+  <div class="vignette" style="background: radial-gradient(ellipse 80% 90% at 50% 50%, transparent 60%, rgba(0,0,0,.5) 100%)"></div>
+</div>
+</body></html>

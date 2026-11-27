@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- center/murti-singhasan: today's murti darshan (baps.org Murti-Darshan) in three carved gold singhasans.
+     Bays are defined in templates/layouts.json; frames are generated at exact bay size (bapsla/ornaments.py). -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.side-text { position:absolute; top:150px; width:{{side_w}}px; height:470px; display:flex; flex-direction:column; justify-content:center;
+  align-items:center; text-align:center; gap:16px; }
+.side-text .gu { font-family:"Noto Serif Gujarati",serif; font-weight:800; font-size:64px; line-height:1.35; max-height:280px; width:{{side_w}}px; }
+.side-text .en { font-size:34px; color:var(--muted); max-height:120px; width:{{side_w}}px; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="bg"></div><div class="jali" style="opacity:.09"></div>
+  <div class="mandala" style="left:-330px;top:-270px;width:1300px;height:1300px;opacity:.12"></div>
+  <div class="mandala" style="right:-330px;top:-270px;width:1300px;height:1300px;opacity:.12"></div>
+  <div class="glow" style="left:880px;top:-200px;width:800px;height:1200px;opacity:.75"></div>
+  <div class="glow" style="left:300px;top:-120px;width:680px;height:1000px;opacity:.45"></div>
+  <div class="glow" style="left:1580px;top:-120px;width:680px;height:1000px;opacity:.45"></div>
+  {{#if title_gu}}<div class="side-text" style="left:40px"><div class="gu gold" data-fit data-min="40">{{title_gu}}</div>
+    {{#if title}}<div class="t-display en" data-fit data-min="{{min_text}}">{{title}}</div>{{/if}}</div>{{/if}}
+  {{#if subtitle}}<div class="side-text" style="right:40px"><div class="t-italic gold" style="font-size:56px;width:{{side_w}}px;max-height:300px" data-fit data-min="{{min_text}}">{{subtitle}}</div>
+    {{#if date_text}}<div class="t-meta" style="font-size:26px;color:var(--muted)">{{date_text}}</div>{{/if}}</div>{{/if}}
+  {{> partials/singhasan-photo.html slot=left}}
+  {{> partials/singhasan-photo.html slot=center}}
+  {{> partials/singhasan-photo.html slot=right}}
+  {{#if motif_diya}}{{&diyas_html}}{{/if}}
+  {{> partials/festive.html}}
+  <div class="vignette" style="opacity:.8"></div>
+</div>
+</body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- center/festival: festival focus (murti / guru) arch | utsav name + tithi + date | Swamishri arch,
+     dressed with the festival's motifs (toran, diya, moon, morpankh, petals) from config/festivals.json. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.title-col { position:absolute; left:720px; width:1120px; top:{{col_top}}px; height:{{col_h}}px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; gap:4px; z-index:4; }
+.vijayate { font-family:"Noto Serif Gujarati",serif; font-size:34px; color:var(--muted); }
+.title-gu { font-size:140px; width:1120px; max-height:210px; }
+.title-en { font-size:78px; width:1120px; max-height:100px; white-space:nowrap; }
+.tithi { font-family:"Noto Serif Gujarati",serif; font-size:40px; font-weight:600; color:var(--accent2); }
+.when { font-size:32px; color:var(--muted); }
+.subtitle { font-size:48px; color:var(--accent2); width:1060px; max-height:70px; white-space:nowrap; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="bg"></div><div class="jali"></div>
+  <div class="mandala" style="left:-260px;top:-220px;width:1200px;height:1200px"></div>
+  <div class="mandala" style="right:-260px;top:-220px;width:1200px;height:1200px"></div>
+  <div class="glow" style="left:-60px;top:-140px;width:820px;height:1050px"></div>
+  {{#if motif_moon}}<div class="moon" style="left:1620px;top:-60px;width:220px;height:220px;z-index:1"></div>{{/if}}
+  <div class="glow" style="right:-60px;top:-140px;width:820px;height:1050px"></div>
+  <div class="text-plate" style="left:640px;top:-40px;width:1280px;height:850px"></div>
+  {{#if motif_morpankh}}
+    <div class="morpankh" style="left:700px;top:150px;transform:rotate(-16deg)"></div>
+    <div class="morpankh" style="left:1710px;top:150px;transform:rotate(16deg) scaleX(-1)"></div>
+  {{/if}}
+  {{> partials/arch-photo.html slot=left x=150 y=@arch_y w=470 h=@arch_h}}
+  {{> partials/arch-photo.html slot=right x=1940 y=@arch_y w=470 h=@arch_h}}
+  <div class="title-col">
+    {{#if title_gu}}<div class="t-gu-display gold title-gu" data-fit data-min="64">{{title_gu}}</div>{{/if}}
+    {{#if title}}<div class="t-display gold title-en" data-fit data-min="44">{{title}}</div>{{/if}}
+    <div class="divider" style="width:560px;height:50px"></div>
+    {{#if subtitle}}<div class="t-italic t-shadow subtitle" data-fit data-min="{{min_text}}">{{subtitle}}</div>{{/if}}
+    {{#if tithi_gu}}<div class="tithi t-shadow">{{tithi_gu}}</div>{{/if}}
+    {{#if date_text}}<div class="t-meta when">{{date_text}}</div>{{/if}}
+  </div>
+  {{#if motif_diya}}{{&diyas_html}}{{/if}}
+  {{> partials/festive.html}}
+  <div class="vignette"></div>
+</div>
+</body></html>

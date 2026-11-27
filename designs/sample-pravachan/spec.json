@@ -1,0 +1,48 @@
+{
+  "id": "sample-pravachan",
+  "category": "pravachan",
+  "created": "2026-11-22T16:21:25",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "Hindu Dharma",
+    "title_gu": "હિન્દુ ધર્મ",
+    "subtitle": "",
+    "date": "2026-11-22",
+    "date_text": "Sunday, 22 November 2026",
+    "show_date": false
+  },
+  "screens": {
+    "left": {
+      "layout": "side/topic",
+      "slots": {}
+    },
+    "center": {
+      "layout": "center/pravachan",
+      "slots": {
+        "topic": {
+          "query": {
+            "text": "Swamishri blesses the assembly"
+          },
+          "replace": true,
+          "fallback": {
+            "subject": "mahant-swami",
+            "scene": "sabha",
+            "require_faces": true
+          }
+        }
+      },
+      "options": {
+        "image_side": "left"
+      }
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "palette": "royal-maroon",
+  "telecast_pct": 48,
+  "telecast_shape": "center",
+  "telecast_width_pct": 60
+}

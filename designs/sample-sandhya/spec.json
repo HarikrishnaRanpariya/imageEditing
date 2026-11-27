@@ -1,0 +1,66 @@
+{
+  "id": "sample-sandhya",
+  "created": "2026-11-27T12:21:52",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "palette": "sandhya-dusk",
+  "festival": null,
+  "event": {
+    "title": "Satsang Sabha",
+    "title_gu": "સત્સંગ સભા",
+    "subtitle": "",
+    "date": "2026-11-29",
+    "date_text": "Sunday, 29 November 2026"
+  },
+  "screens": {
+    "left": {
+      "layout": "side/sandhya",
+      "slots": {
+        "photo": {
+          "media_id": "882624",
+          "focal": [
+            0.5,
+            0.4
+          ]
+        }
+      },
+      "text": {
+        "meta": "Sunday · 29 November 2026"
+      }
+    },
+    "center": {
+      "layout": "center/sandhya",
+      "slots": {
+        "left": {
+          "media_id": "md-43-20261120A",
+          "focal": [
+            0.5,
+            0.3
+          ]
+        },
+        "right": {
+          "media_id": "881635",
+          "cutout": "blend"
+        }
+      }
+    },
+    "right": {
+      "layout": "side/sandhya",
+      "slots": {
+        "photo": {
+          "media_id": "882863",
+          "focal": [
+            0.55,
+            0.45
+          ]
+        }
+      },
+      "options": {
+        "mirror": true
+      },
+      "text": {
+        "meta": "Sunday · 29 November 2026"
+      }
+    }
+  }
+}

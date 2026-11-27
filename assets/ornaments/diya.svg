@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+ <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".9"/>
+  <stop offset=".35" stop-color="#ffb347" stop-opacity=".35"/><stop offset="1" stop-color="#ff8a00" stop-opacity="0"/></radialGradient>
+ <radialGradient id="flame" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#fff2a8"/>
+  <stop offset=".65" stop-color="#ffb22e"/><stop offset="1" stop-color="#e2540a"/></radialGradient>
+ <linearGradient id="clay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9773a"/><stop offset="1" stop-color="#7a2e10"/></linearGradient>
+</defs>
+<circle cx="100" cy="100" r="96" fill="url(#glow)"/>
+<path d="M100,40 C84,70 86,96 100,108 C114,96 116,70 100,40 Z" fill="url(#flame)"/>
+<path d="M30,118 Q100,104 170,118 Q160,168 100,172 Q40,168 30,118 Z" fill="url(#clay)"/>
+<path d="M30,118 Q100,104 170,118 Q100,132 30,118 Z" fill="#f0b45a"/>
+<path d="M44,140 Q100,152 156,140" fill="none" stroke="#ffd27a" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+<path d="M170,118 l20,-10 -6,16 Z" fill="#a8461b"/>
+</svg>

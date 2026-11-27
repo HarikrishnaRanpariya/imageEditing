@@ -1,0 +1,32 @@
+{
+  "id": "2026-11-29-ravi-sabha-04-closing",
+  "category": "generic",
+  "created": "2026-11-24T12:37:49",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "",
+    "title_gu": "",
+    "subtitle": "",
+    "date": "2026-11-29",
+    "date_text": "Sunday, 29 November 2026",
+    "show_date": false
+  },
+  "screens": {
+    "left": {
+      "layout": "side/background-focus",
+      "slots": {}
+    },
+    "center": {
+      "layout": "center/background-art",
+      "slots": {}
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "palette": "kesari-gold",
+  "look": "none",
+  "background": "parampara-cosmic"
+}

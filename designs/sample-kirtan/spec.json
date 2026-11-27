@@ -1,0 +1,33 @@
+{
+  "id": "sample-kirtan",
+  "category": "kirtan",
+  "created": "2026-11-22T16:34:33",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "Kirtan Aradhana",
+    "title_gu": "કીર્તન આરાધના",
+    "subtitle": "",
+    "date": "2026-11-22",
+    "date_text": "Sunday, 22 November 2026",
+    "show_date": false
+  },
+  "screens": {
+    "left": {
+      "layout": "side/welcome",
+      "slots": {}
+    },
+    "center": {
+      "layout": "center/kirtan",
+      "slots": {}
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "palette": "night-indigo",
+  "animate": true,
+  "telecast_pct": 30,
+  "telecast_shape": "band"
+}

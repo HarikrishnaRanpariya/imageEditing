@@ -1,0 +1,1327 @@
+{
+  "$comment": "Layout registry. 'slots' declare how each photo slot is auto-filled from the library when a spec doesn't pin an image. Query keys map to library.search(). 'fallback' is tried if the primary query returns nothing. Geometry is read from the template itself (data-slot elements). Add a layout = add an HTML file + an entry here.",
+  "center/sandhya": {
+    "kind": "center",
+    "file": "center/sandhya.html",
+    "description": "Painted dusk sky: low sun behind a silhouetted shikharbaddha mandir reflected in water; Thakorji in a gold arch window (left), Swamishri photo dissolve (right), title in the sky.",
+    "slots": {
+      "left": {
+        "role": "thakorji",
+        "query": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami",
+            "pramukh-swami"
+          ]
+        },
+        "fallback": {
+          "subject": "murti"
+        }
+      },
+      "right": {
+        "role": "guru",
+        "query": {
+          "subject": "mahant-swami",
+          "require_faces": true,
+          "exclude_subjects": [
+            "murti"
+          ]
+        },
+        "cutout": "blend",
+        "face_h": 0.2,
+        "face_y": 0.3
+      }
+    },
+    "text": [
+      "title_gu",
+      "title",
+      "date_text"
+    ]
+  },
+  "side/sandhya": {
+    "kind": "side",
+    "file": "side/sandhya.html",
+    "description": "Companion of center/sandhya: painted dusk sky, parikrama silhouette over water, darshan photo in a gold arch window + title column. options.mirror for the right screen.",
+    "slots": {
+      "photo": {
+        "role": "thakorji",
+        "query": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami",
+            "pramukh-swami"
+          ]
+        },
+        "fallback": {
+          "subject": "murti"
+        }
+      }
+    },
+    "text": [
+      "title_gu",
+      "title",
+      "subtitle",
+      "meta"
+    ]
+  },
+  "center/suvarna": {
+    "kind": "center",
+    "file": "center/suvarna.html",
+    "description": "Gold leaf on ink: warm-black lacquer, paper grain, gold dust; Thakorji (left) and Swamishri (right) in a mirrored pair of identical gilt jharokha windows (cusped arch, kalash; set slot zoom/focal for a head-and-hands crop), centred title over a gold-line mandir horizon on the same axis.",
+    "slots": {
+      "left": {
+        "role": "thakorji",
+        "query": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami",
+            "pramukh-swami"
+          ]
+        },
+        "fallback": {
+          "subject": "murti"
+        }
+      },
+      "right": {
+        "role": "guru",
+        "query": {
+          "subject": "mahant-swami",
+          "require_faces": true,
+          "exclude_subjects": [
+            "murti"
+          ]
+        }
+      }
+    },
+    "text": [
+      "title_gu",
+      "title",
+      "date_text"
+    ]
+  },
+  "side/suvarna": {
+    "kind": "side",
+    "file": "side/suvarna.html",
+    "description": "Companion of center/suvarna: warm-black lacquer, dry-brush gold enso around a tall pill darshan window + editorial title column. options.mirror for the right screen.",
+    "slots": {
+      "photo": {
+        "role": "thakorji",
+        "query": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami",
+            "pramukh-swami"
+          ]
+        },
+        "fallback": {
+          "subject": "murti"
+        }
+      }
+    },
+    "text": [
+      "title_gu",
+      "title",
+      "subtitle",
+      "meta"
+    ]
+  },
+  "center/modern-editorial": {
+    "kind": "center",
+    "file": "center/modern-editorial.html",
+    "description": "Asymmetric editorial title and authentic Swamishri photograph.",
+    "slots": {
+      "hero": {
+        "role": "guru",
+        "query": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      }
+    },
+    "text": [
+      "title_gu",
+      "title"
+    ]
+  },
+  "center/modern-architectural": {
+    "kind": "center",
+    "file": "center/modern-architectural.html",
+    "description": "Contemporary architectural lines around two authentic darshan photographs.",
+    "slots": {
+      "left": {
+        "role": "thakorji",
+        "query": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami"
+          ]
+        }
+      },
+      "right": {
+        "role": "guru",
+        "query": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      }
+    },
+    "text": [
+      "title_gu",
+      "title"
+    ]
+  },
+  "side/modern-editorial": {
+    "kind": "side",
+    "file": "side/modern-editorial.html",
+    "description": "Minimal typographic side screen with an authentic darshan photograph.",
+    "slots": {
+      "photo": {
+        "role": "thakorji",
+        "query": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami"
+          ]
+        }
+      }
+    },
+    "text": [
+      "title_gu",
+      "title"
+    ]
+  },
+  "center/darshan-trio": {
+    "kind": "center",
+    "file": "center/darshan-trio.html",
+    "description": "Thakorji (murti) arch left, event title centre, Swamishri arch right. Default stage backdrop.",
+    "slots": {
+      "left": {
+        "role": "thakorji",
+        "query": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami",
+            "pramukh-swami"
+          ]
+        },
+        "fallback": {
+          "subject": "murti"
+        }
+      },
+      "right": {
+        "role": "guru",
+        "query": {
+          "subject": "mahant-swami",
+          "exclude_subjects": [
+            "mandir",
+            "murti"
+          ],
+          "require_faces": true,
+          "min_face_area": 0.004
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      }
+    },
+    "text": [
+      "vijayate",
+      "title_gu",
+      "title",
+      "subtitle",
+      "date_text"
+    ]
+  },
+  "center/hero-panorama": {
+    "kind": "center",
+    "file": "center/hero-panorama.html",
+    "description": "One wide landscape hero photo fading into a colour field with the title. Use 'mirror' to swap sides.",
+    "slots": {
+      "hero": {
+        "role": "guru",
+        "query": {
+          "subject": "mahant-swami",
+          "orientation": "landscape",
+          "require_faces": true,
+          "exclude_subjects": [
+            "mandir",
+            "murti"
+          ],
+          "min_face_area": 0.004
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      }
+    },
+    "text": [
+      "title_gu",
+      "title",
+      "subtitle",
+      "date_text"
+    ]
+  },
+  "center/parampara": {
+    "kind": "center",
+    "file": "center/parampara.html",
+    "description": "Guru parampara in seven arches (Bhagwan Swaminarayan -> Mahant Swami Maharaj). Put official portraits in assets/portraits/<id>.jpg for best results.",
+    "slots": {
+      "p1": {
+        "role": "parampara",
+        "parampara": "bhagwan-swaminarayan",
+        "query": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami"
+          ]
+        }
+      },
+      "p2": {
+        "role": "parampara",
+        "parampara": "gunatitanand-swami",
+        "query": {
+          "subject": "gunatitanand-swami",
+          "exclude_subjects": [
+            "mahant-swami"
+          ]
+        }
+      },
+      "p3": {
+        "role": "parampara",
+        "parampara": "bhagatji-maharaj",
+        "query": {
+          "subject": "bhagatji-maharaj"
+        }
+      },
+      "p4": {
+        "role": "parampara",
+        "parampara": "shastriji-maharaj",
+        "query": {
+          "subject": "shastriji-maharaj"
+        }
+      },
+      "p5": {
+        "role": "parampara",
+        "parampara": "yogiji-maharaj",
+        "query": {
+          "subject": "yogiji-maharaj"
+        }
+      },
+      "p6": {
+        "role": "parampara",
+        "parampara": "pramukh-swami",
+        "query": {
+          "subject": "pramukh-swami",
+          "require_faces": true,
+          "exclude_subjects": [
+            "mandir",
+            "murti"
+          ]
+        }
+      },
+      "p7": {
+        "role": "parampara",
+        "parampara": "mahant-swami",
+        "query": {
+          "subject": "mahant-swami",
+          "exclude_subjects": [
+            "mandir",
+            "murti"
+          ],
+          "require_faces": true
+        }
+      }
+    },
+    "text": [
+      "title_gu",
+      "title"
+    ]
+  },
+  "side/darshan": {
+    "kind": "side",
+    "file": "side/darshan.html",
+    "description": "Full-bleed darshan photo with caption band. Portrait photos switch to side/darshan-portrait automatically.",
+    "variants": {
+      "portrait": "side/darshan-portrait",
+      "square": "side/darshan-portrait"
+    },
+    "slots": {
+      "hero": {
+        "role": "darshan",
+        "query": {
+          "subject": "mahant-swami",
+          "orientation": "landscape",
+          "require_faces": true,
+          "min_face_area": 0.004
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      }
+    },
+    "text": [
+      "caption",
+      "meta",
+      "jay"
+    ],
+    "caption_band": 0.3
+  },
+  "side/darshan-portrait": {
+    "kind": "side",
+    "file": "side/darshan-portrait.html",
+    "description": "Portrait darshan photo in an arch with caption column; blurred same-photo backdrop.",
+    "slots": {
+      "hero": {
+        "role": "darshan",
+        "query": {
+          "subject": "mahant-swami",
+          "orientation": "portrait",
+          "require_faces": true,
+          "min_face_area": 0.004
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      }
+    },
+    "text": [
+      "caption",
+      "meta",
+      "jay"
+    ]
+  },
+  "side/quote": {
+    "kind": "side",
+    "file": "side/quote.html",
+    "description": "Arch photo + scripture quote (Gujarati + English + reference) from anirdesh.com.",
+    "slots": {
+      "photo": {
+        "role": "guru",
+        "query": {
+          "subject": "mahant-swami",
+          "exclude_subjects": [
+            "mandir",
+            "murti"
+          ],
+          "require_faces": true,
+          "min_face_area": 0.004
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      }
+    },
+    "text": [
+      "label",
+      "quote_gu",
+      "quote_en",
+      "ref"
+    ]
+  },
+  "side/welcome": {
+    "kind": "side",
+    "file": "side/welcome.html",
+    "description": "Welcome / announcement with optional programme schedule and Thakorji or Swamishri arch.",
+    "slots": {
+      "photo": {
+        "role": "thakorji",
+        "query": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami",
+            "pramukh-swami"
+          ],
+          "orientation": "portrait"
+        },
+        "fallback": {
+          "tags": [
+            "source:murti-darshan",
+            "shrine:B"
+          ],
+          "latest": true
+        }
+      }
+    },
+    "text": [
+      "jay",
+      "title_gu",
+      "title",
+      "subtitle",
+      "meta",
+      "schedule"
+    ]
+  },
+  "center/kirtan": {
+    "kind": "center",
+    "file": "center/kirtan.html",
+    "telecast_safe": true,
+    "description": "Kirtan aradhana: Thakorji arch | 'Kirtan Aradhana' + current kirtan title & poet | Swamishri arch, sound-wave ribbons; dark lower band for musicians/telecast.",
+    "slots": {
+      "left": {
+        "role": "thakorji",
+        "query": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami",
+            "pramukh-swami"
+          ]
+        },
+        "fallback": {
+          "subject": "murti"
+        }
+      },
+      "right": {
+        "role": "guru",
+        "query": {
+          "subject": "mahant-swami",
+          "require_faces": true,
+          "min_face_area": 0.004,
+          "exclude_subjects": [
+            "mandir",
+            "murti"
+          ]
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      }
+    },
+    "text": [
+      "title_gu",
+      "title",
+      "kirtan_title_gu",
+      "kirtan_poet_gu"
+    ]
+  },
+  "center/kirtan-stage": {
+    "kind": "center",
+    "file": "center/kirtan-stage.html",
+    "telecast_safe": true,
+    "description": "Concert-stage kirtan backdrop (companion of pravachan-stage): Thakorji cutout | title + current kirtan | Swamishri cutout; lower ~30% falls into a designed dark floor for the music team / telecast.",
+    "slots": {
+      "left": {
+        "role": "thakorji",
+        "query": {
+          "tags": [
+            "source:murti-darshan",
+            "shrine:B"
+          ],
+          "latest": true
+        },
+        "fallback": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami",
+            "pramukh-swami"
+          ]
+        },
+        "cutout": true
+      },
+      "right": {
+        "role": "guru",
+        "query": {
+          "subject": "mahant-swami",
+          "require_faces": true,
+          "max_faces": 1,
+          "min_face_area": 0.006,
+          "exclude_subjects": [
+            "murti",
+            "mandir"
+          ],
+          "scene": "blessing",
+          "exclude_text": [
+            "tilak",
+            "applies",
+            "eats",
+            "lunch",
+            "medical",
+            "checkup",
+            "walks",
+            "writes",
+            "sanctifies",
+            "reads"
+          ]
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true,
+          "max_faces": 1,
+          "exclude_subjects": [
+            "murti",
+            "mandir"
+          ],
+          "exclude_text": [
+            "tilak",
+            "applies",
+            "eats",
+            "lunch",
+            "medical",
+            "checkup",
+            "walks",
+            "writes",
+            "sanctifies",
+            "reads"
+          ]
+        },
+        "cutout": "blend",
+        "face_h": 0.18,
+        "face_y": 0.25
+      }
+    },
+    "text": [
+      "title_gu",
+      "title",
+      "kirtan_title_gu",
+      "kirtan_poet_gu"
+    ]
+  },
+  "center/pravachan": {
+    "kind": "center",
+    "file": "center/pravachan.html",
+    "telecast_safe": true,
+    "description": "Pravachan: topic image on one side (options.image_side left|right), topic title + speaker on the other; dark lower band behind the seated speaker for live telecast.",
+    "slots": {
+      "topic": {
+        "role": "topic",
+        "query": {
+          "subject": "mahant-swami",
+          "scene": "sabha",
+          "require_faces": true
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      }
+    },
+    "text": [
+      "label",
+      "title_gu",
+      "title",
+      "subtitle"
+    ]
+  },
+  "center/festival": {
+    "kind": "center",
+    "file": "center/festival.html",
+    "description": "Utsav backdrop: festival focus arch | festival name, tithi, date | Swamishri arch, with festival motifs (toran, diya, moon, morpankh, petals).",
+    "slots": {
+      "left": {
+        "role": "thakorji",
+        "query": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami",
+            "pramukh-swami"
+          ]
+        },
+        "fallback": {
+          "subject": "murti"
+        }
+      },
+      "right": {
+        "role": "guru",
+        "query": {
+          "subject": "mahant-swami",
+          "require_faces": true,
+          "min_face_area": 0.004,
+          "exclude_subjects": [
+            "mandir",
+            "murti"
+          ]
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      }
+    },
+    "text": [
+      "title_gu",
+      "title",
+      "subtitle",
+      "tithi_gu",
+      "date_text"
+    ]
+  },
+  "center/murti-singhasan": {
+    "kind": "center",
+    "file": "center/murti-singhasan.html",
+    "description": "Today's murti darshan (baps.org Murti-Darshan, default Los Angeles shrines B | A | D) in three carved gold singhasans. Optional title (left) and subtitle/date (right).",
+    "slots": {
+      "left": {
+        "role": "murti",
+        "frame": "singhasan",
+        "bay": [
+          425,
+          46,
+          430,
+          700
+        ],
+        "query": {
+          "tags": [
+            "source:murti-darshan",
+            "shrine:B"
+          ],
+          "latest": true
+        },
+        "fallback": {
+          "subject": "murti",
+          "exclude_subjects": [
+            "mahant-swami"
+          ]
+        }
+      },
+      "center": {
+        "role": "murti",
+        "frame": "singhasan",
+        "bay": [
+          1045,
+          14,
+          470,
+          742
+        ],
+        "query": {
+          "tags": [
+            "source:murti-darshan",
+            "shrine:A"
+          ],
+          "latest": true
+        },
+        "fallback": {
+          "subject": "murti",
+          "exclude_subjects": [
+            "mahant-swami"
+          ]
+        }
+      },
+      "right": {
+        "role": "murti",
+        "frame": "singhasan",
+        "bay": [
+          1705,
+          46,
+          430,
+          700
+        ],
+        "query": {
+          "tags": [
+            "source:murti-darshan",
+            "shrine:D"
+          ],
+          "latest": true
+        },
+        "fallback": {
+          "subject": "murti",
+          "exclude_subjects": [
+            "mahant-swami"
+          ]
+        }
+      }
+    },
+    "text": [
+      "title_gu",
+      "title",
+      "subtitle",
+      "date_text"
+    ]
+  },
+  "center/background-art": {
+    "kind": "center",
+    "file": "center/background-art.html",
+    "description": "Organisation artwork (config/backgrounds.json) full-bleed; text only in the artwork's safe zones (left: title, right: subtitle/date).",
+    "slots": {
+      "art": {
+        "role": "background"
+      }
+    },
+    "text": [
+      "title_gu",
+      "title",
+      "subtitle",
+      "date_text"
+    ]
+  },
+  "side/lyrics": {
+    "kind": "side",
+    "file": "side/lyrics.html",
+    "description": "Kirtan lyrics (verbatim) with title and poet; also used for per-stanza live slides.",
+    "slots": {},
+    "text": [
+      "kirtan_title_gu",
+      "kirtan_poet_gu",
+      "lyrics"
+    ]
+  },
+  "side/topic": {
+    "kind": "side",
+    "file": "side/topic.html",
+    "description": "Pravachan topic card: topic GU/EN, speaker, optional key points; Thakorji arch.",
+    "slots": {
+      "photo": {
+        "role": "thakorji",
+        "query": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami",
+            "pramukh-swami"
+          ],
+          "orientation": "portrait"
+        },
+        "fallback": {
+          "tags": [
+            "source:murti-darshan",
+            "shrine:B"
+          ],
+          "latest": true
+        }
+      }
+    },
+    "text": [
+      "label",
+      "title_gu",
+      "title",
+      "subtitle",
+      "points"
+    ]
+  },
+  "side/festival-message": {
+    "kind": "side",
+    "file": "side/festival-message.html",
+    "description": "Utsav name, tithi + date, significance, festival motifs; Thakorji arch.",
+    "slots": {
+      "photo": {
+        "role": "thakorji",
+        "query": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami",
+            "pramukh-swami"
+          ],
+          "orientation": "portrait"
+        },
+        "fallback": {
+          "tags": [
+            "source:murti-darshan",
+            "shrine:B"
+          ],
+          "latest": true
+        }
+      }
+    },
+    "text": [
+      "jay",
+      "title_gu",
+      "title",
+      "tithi_gu",
+      "date_text",
+      "significance_en"
+    ]
+  },
+  "side/murti": {
+    "kind": "side",
+    "file": "side/murti.html",
+    "description": "One murti darshan in a carved singhasan with its name and date. options.mirror=true places the singhasan on the left.",
+    "slots": {
+      "hero": {
+        "role": "murti",
+        "frame": "singhasan",
+        "bay": [
+          1160,
+          30,
+          600,
+          1010
+        ],
+        "query": {
+          "tags": [
+            "source:murti-darshan",
+            "shrine:A"
+          ],
+          "latest": true
+        },
+        "fallback": {
+          "subject": "murti",
+          "exclude_subjects": [
+            "mahant-swami"
+          ]
+        }
+      }
+    },
+    "text": [
+      "jay",
+      "caption",
+      "meta"
+    ]
+  },
+  "side/background-panorama": {
+    "kind": "side",
+    "file": "side/background-panorama.html",
+    "description": "Full organisation artwork as an uncropped panorama band on a blurred extension of itself; optional title above, subtitle/date below.",
+    "slots": {
+      "art": {
+        "role": "background"
+      }
+    },
+    "text": [
+      "title_gu",
+      "title",
+      "subtitle",
+      "date_text"
+    ]
+  },
+  "center/art-windows": {
+    "kind": "center",
+    "file": "center/art-windows.html",
+    "description": "Artwork with transparent windows (default sinhasan-stars: three gold arches on stars) holding today's LA murti darshan — Ghanshyam Maharaj | Akshar-Purushottam Maharaj | Harikrishna Maharaj & Radha-Krishna.",
+    "background_windows": true,
+    "slots": {
+      "left": {
+        "role": "murti",
+        "query": {
+          "tags": [
+            "source:murti-darshan",
+            "shrine:B"
+          ],
+          "latest": true
+        },
+        "fallback": {
+          "subject": "murti",
+          "exclude_subjects": [
+            "mahant-swami"
+          ]
+        }
+      },
+      "center": {
+        "role": "murti",
+        "query": {
+          "tags": [
+            "source:murti-darshan",
+            "shrine:A"
+          ],
+          "latest": true
+        },
+        "fallback": {
+          "subject": "murti",
+          "exclude_subjects": [
+            "mahant-swami"
+          ]
+        }
+      },
+      "right": {
+        "role": "murti",
+        "query": {
+          "tags": [
+            "source:murti-darshan",
+            "shrine:D"
+          ],
+          "latest": true
+        },
+        "fallback": {
+          "subject": "murti",
+          "exclude_subjects": [
+            "mahant-swami"
+          ]
+        }
+      }
+    },
+    "text": []
+  },
+  "side/art-window": {
+    "kind": "side",
+    "file": "side/art-window.html",
+    "description": "One arch of the centre artwork (stars + clouds) holding a murti darshan with its name; same on both sides, mirrored.",
+    "slots": {
+      "hero": {
+        "role": "murti",
+        "query": {
+          "tags": [
+            "source:murti-darshan",
+            "shrine:A"
+          ],
+          "latest": true
+        },
+        "fallback": {
+          "subject": "murti",
+          "exclude_subjects": [
+            "mahant-swami"
+          ]
+        }
+      }
+    },
+    "text": [
+      "title_gu",
+      "caption"
+    ]
+  },
+  "center/festival-mosaic": {
+    "kind": "center",
+    "file": "center/festival-mosaic.html",
+    "description": "Mosaic of real moments from past BAPS celebrations of the utsav around its name and tithi.",
+    "slots": {
+      "t1": {
+        "role": "festival",
+        "query": {
+          "scene": "festival",
+          "require_faces": true
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      },
+      "t2": {
+        "role": "festival",
+        "query": {
+          "scene": "festival",
+          "require_faces": true
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      },
+      "t3": {
+        "role": "festival",
+        "query": {
+          "scene": "festival",
+          "require_faces": true
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      },
+      "t4": {
+        "role": "festival",
+        "query": {
+          "scene": "festival",
+          "require_faces": true
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      },
+      "t5": {
+        "role": "festival",
+        "query": {
+          "scene": "festival",
+          "require_faces": true
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      },
+      "t6": {
+        "role": "festival",
+        "query": {
+          "scene": "festival",
+          "require_faces": true
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      }
+    },
+    "text": [
+      "title_gu",
+      "title",
+      "subtitle",
+      "tithi_gu"
+    ]
+  },
+  "center/festival-medallion": {
+    "kind": "center",
+    "file": "center/festival-medallion.html",
+    "description": "Festival murti in a gold medallion over a blurred photo of a past celebration; Gujarati name left, English + tithi right.",
+    "slots": {
+      "bg": {
+        "role": "festival",
+        "query": {
+          "scene": "festival",
+          "require_faces": true
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      },
+      "medal": {
+        "role": "thakorji",
+        "query": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami",
+            "pramukh-swami"
+          ]
+        },
+        "fallback": {
+          "subject": "murti"
+        }
+      }
+    },
+    "text": [
+      "title_gu",
+      "title",
+      "tithi_gu",
+      "subtitle"
+    ]
+  },
+  "center/pro-brand": {
+    "kind": "center",
+    "file": "center/pro-brand.html",
+    "telecast_safe": true,
+    "description": "Professional brand backdrop: colour field, faint brand mark, logo, event title/subtitle.",
+    "slots": {},
+    "text": [
+      "title",
+      "title_gu",
+      "subtitle"
+    ]
+  },
+  "center/pro-split": {
+    "kind": "center",
+    "file": "center/pro-split.html",
+    "telecast_safe": true,
+    "description": "Professional: topic photo panel fading into the brand field with logo + title.",
+    "slots": {
+      "photo": {
+        "role": "topic",
+        "query": {
+          "subject": "mahant-swami",
+          "scene": "sabha",
+          "require_faces": true
+        }
+      }
+    },
+    "text": [
+      "title",
+      "title_gu",
+      "subtitle"
+    ]
+  },
+  "side/pro-title": {
+    "kind": "side",
+    "file": "side/pro-title.html",
+    "description": "Professional side: logo, title, subtitle and optional photo card; mirrored on the right screen.",
+    "slots": {
+      "photo": {
+        "role": "topic",
+        "optional": true,
+        "query": {
+          "subject": "mahant-swami",
+          "scene": "sabha",
+          "require_faces": true
+        }
+      }
+    },
+    "text": [
+      "title",
+      "title_gu",
+      "subtitle"
+    ]
+  },
+  "side/slide-background": {
+    "kind": "side",
+    "file": "side/slide-background.html",
+    "description": "Empty themed slide background (variant title|content) for presenters' decks.",
+    "slots": {},
+    "text": []
+  },
+  "side/background-focus": {
+    "kind": "side",
+    "file": "side/background-focus.html",
+    "description": "Organisation artwork cropped around its figures for side screens (matches background-art centre).",
+    "slots": {
+      "art": {
+        "role": "background"
+      }
+    },
+    "text": [
+      "title_gu"
+    ]
+  },
+  "center/cutout-duo": {
+    "kind": "center",
+    "file": "center/cutout-duo.html",
+    "telecast_safe": true,
+    "description": "Thakorji + Swamishri as background-removed cutouts on a glowing field with the title (team's Canva style).",
+    "slots": {
+      "left": {
+        "role": "thakorji",
+        "cutout": true,
+        "query": {
+          "tags": [
+            "source:murti-darshan",
+            "shrine:B"
+          ],
+          "latest": true
+        },
+        "fallback": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami",
+            "pramukh-swami"
+          ],
+          "max_faces": 1
+        }
+      },
+      "right": {
+        "role": "guru",
+        "cutout": true,
+        "query": {
+          "subject": "mahant-swami",
+          "require_faces": true,
+          "max_faces": 1,
+          "min_face_area": 0.006,
+          "exclude_subjects": [
+            "murti",
+            "mandir"
+          ]
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      }
+    },
+    "text": [
+      "title_gu",
+      "title",
+      "subtitle"
+    ]
+  },
+  "side/cutout": {
+    "kind": "side",
+    "file": "side/cutout.html",
+    "description": "One cutout darshan subject (Swamishri) + title; mirrored on the right.",
+    "slots": {
+      "hero": {
+        "role": "guru",
+        "cutout": true,
+        "query": {
+          "subject": "mahant-swami",
+          "require_faces": true,
+          "max_faces": 1,
+          "min_face_area": 0.006,
+          "exclude_subjects": [
+            "murti",
+            "mandir"
+          ]
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true
+        }
+      }
+    },
+    "text": [
+      "title_gu",
+      "title",
+      "subtitle"
+    ]
+  },
+  "center/pravachan-stage": {
+    "kind": "center",
+    "file": "center/pravachan-stage.html",
+    "telecast_safe": true,
+    "description": "Broadcast-style pravachan stage: image bay (Swamishri cutout bust; photo dissolve at a fixed head size if the cut fails its gate) | designed-dark speaker bay with backlight | title bay. options.mirror swaps bays.",
+    "slots": {
+      "topic": {
+        "role": "topic",
+        "cutout": true,
+        "query": {
+          "subject": "mahant-swami",
+          "require_faces": true,
+          "max_faces": 1,
+          "min_face_area": 0.012,
+          "exclude_subjects": [
+            "murti",
+            "mandir"
+          ],
+          "scene": "blessing",
+          "exclude_text": [
+            "tilak",
+            "applies",
+            "eats",
+            "lunch",
+            "medical",
+            "checkup",
+            "walks",
+            "sanctifies",
+            "writes",
+            "reads"
+          ]
+        },
+        "fallback": {
+          "subject": "mahant-swami",
+          "require_faces": true,
+          "max_faces": 1,
+          "exclude_subjects": [
+            "murti",
+            "mandir"
+          ],
+          "exclude_text": [
+            "tilak",
+            "applies",
+            "eats",
+            "lunch",
+            "medical",
+            "checkup",
+            "walks",
+            "sanctifies",
+            "writes",
+            "reads"
+          ]
+        },
+        "face_h": 0.24,
+        "face_y": 0.3
+      }
+    },
+    "text": [
+      "label",
+      "title_gu",
+      "title",
+      "subtitle"
+    ]
+  },
+  "side/topic-stage": {
+    "kind": "side",
+    "file": "side/topic-stage.html",
+    "description": "Side companion of pravachan-stage: title block + Thakorji cutout, same stage light and type system.",
+    "slots": {
+      "photo": {
+        "role": "thakorji",
+        "cutout": true,
+        "query": {
+          "tags": [
+            "source:murti-darshan",
+            "shrine:B"
+          ],
+          "latest": true
+        },
+        "fallback": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami",
+            "pramukh-swami"
+          ]
+        }
+      }
+    },
+    "text": [
+      "label",
+      "title_gu",
+      "title",
+      "points"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- side/murti: one murti darshan in a carved gold singhasan with its name. options.mirror puts the singhasan on
+     the left (use on the right screen so both singhasans face the centre screen). -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.col { position:absolute; top:150px; height:780px; width:{{col_w}}px; left:{{col_x}}px; display:flex; flex-direction:column; justify-content:center;
+  gap:18px; text-align:{{col_align}}; align-items:{{col_items}}; }
+.jay { font-family:"Noto Serif Gujarati",serif; font-size:38px; font-weight:600; }
+.name { font-size:64px; line-height:1.2; max-height:360px; width:{{col_w}}px; }
+.side-gu { font-family:"Noto Serif Gujarati",serif; font-weight:800; font-size:88px; line-height:1.35; max-height:250px; width:{{col_w}}px; }
+.meta { font-size:28px; color:var(--muted); line-height:1.6; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="bg"></div><div class="jali" style="opacity:.08"></div>
+  <div class="mandala" style="left:{{mandala_x}}px;top:-200px;width:1400px;height:1400px;opacity:.11"></div>
+  <div class="glow" style="left:{{glow_left}}px;top:-60px;width:1000px;height:1200px;opacity:.8"></div>
+  {{> partials/singhasan-photo.html slot=hero}}
+  <div class="cf col">
+    {{#if title_gu}}<div class="side-gu gold" data-fit data-min="56">{{title_gu}}</div>{{else}}{{#if jay}}<div class="jay gold">{{jay}}</div>{{/if}}{{/if}}
+    <div class="divider" style="width:420px;height:44px"></div>
+    {{#if caption}}<div class="t-italic name" style="color:var(--accent2)" data-fit data-min="{{min_text}}">{{caption}}</div>{{/if}}
+    {{#if meta}}<div class="t-meta meta">{{meta}}</div>{{/if}}
+  </div>
+  {{> partials/festive.html}}
+  <div class="inset-frame"></div>
+</div>
+</body></html>

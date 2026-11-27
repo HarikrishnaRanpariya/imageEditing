@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Create (and render) a "festival" screen set.  Works offline with:  scripts/make-festival --offline ...
+# Help:  scripts/make-festival --help
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+GLOBAL=()
+ARGS=()
+for a in "$@"; do
+  case "$a" in --offline|--json) GLOBAL+=("$a") ;; *) ARGS+=("$a") ;; esac
+done
+exec "$ROOT/scripts/bapsla" ${GLOBAL[@]+"${GLOBAL[@]}"} make festival ${ARGS[@]+"${ARGS[@]}"}

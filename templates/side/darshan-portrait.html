@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- side/darshan-portrait: portrait darshan photo in a gold arch, caption in a text column.
+     Background is the same photo, softly blurred, so colours stay harmonious. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.backdrop { position:absolute; inset:0; overflow:hidden; }
+.backdrop img { width:100%; height:100%; object-fit:cover; filter: blur(46px) saturate(1.05) brightness(.42); transform:scale(1.3); }
+.tint { position:absolute; inset:0; background: linear-gradient(90deg, color-mix(in srgb, var(--bg1) 35%, transparent), color-mix(in srgb, var(--bg1) 80%, transparent)); }
+.col { position:absolute; left:{{col_x}}px; width:{{col_w}}px; top:150px; height:780px; display:flex; flex-direction:column; justify-content:center; gap:26px; }
+.caption { font-size:64px; line-height:1.18; max-height:470px; color:var(--text); }
+.meta { font-size:30px; color:var(--accent); }
+.jay { font-family:"Noto Serif Gujarati",serif; font-size:40px; font-weight:600; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="cf backdrop"><img src="{{hero_src}}"></div>
+  <div class="tint"></div>
+  <div class="mandala" style="left:{{mandala_x}}px;top:-120px;width:1320px;height:1320px;opacity:.10"></div>
+  <div class="glow" style="left:{{glow_left}}px;top:-40px;width:900px;height:1160px;opacity:.75"></div>
+  {{> partials/arch-photo.html slot=hero x=@arch_x y=70 w=@arch_w h=930}}
+  <div class="cf col">
+    {{#if jay}}<div class="jay gold">{{jay}}</div>{{/if}}
+    <div class="divider" style="width:420px;height:44px;margin-left:-40px"></div>
+    {{#if caption}}<div class="t-serif t-shadow caption" data-fit data-max="92" data-min="{{min_text}}">{{caption}}</div>{{/if}}
+    {{#if meta}}<div class="t-meta meta">{{meta}}</div>{{/if}}
+  </div>
+  <div class="inset-frame"></div>
+</div>
+</body></html>

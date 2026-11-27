@@ -1,0 +1,47 @@
+{
+  "id": "2026-12-06-satsang-shibir",
+  "category": "sabha",
+  "created": "2026-11-22T16:33:12",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "Satsang Shibir",
+    "title_gu": "સત્સંગ શિબિર",
+    "subtitle": "",
+    "date": "2026-12-06",
+    "date_text": "Sunday, 06 December 2026",
+    "show_date": false
+  },
+  "screens": {
+    "left": {
+      "layout": "side/welcome",
+      "slots": {}
+    },
+    "center": {
+      "layout": "center/hero-panorama",
+      "slots": {
+        "hero": {
+          "query": {
+            "text": "shibir",
+            "subject": "mahant-swami",
+            "require_faces": true,
+            "min_face_area": 0.003,
+            "orientation": "landscape"
+          },
+          "replace": true,
+          "fallback": {
+            "text": "shibir",
+            "subject": "mahant-swami",
+            "require_faces": true,
+            "min_face_area": 0.003
+          }
+        }
+      }
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "palette": "kesari-gold"
+}

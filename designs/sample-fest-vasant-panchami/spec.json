@@ -1,0 +1,108 @@
+{
+  "id": "sample-fest-vasant-panchami",
+  "category": "festival",
+  "created": "2026-11-22T16:23:06",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "Vasant Panchami",
+    "title_gu": "વસંત પંચમી",
+    "subtitle": "",
+    "date": "2026-01-23",
+    "date_text": "Friday, 23 January 2026",
+    "show_date": false,
+    "tithi_gu": "મહા સુદ ૫",
+    "tithi_en": "Maha sud 5",
+    "calendar_source": "https://www.anirdesh.com/kirtan/utsav-dates.php?year=2026"
+  },
+  "screens": {
+    "left": {
+      "layout": "side/festival-message",
+      "slots": {
+        "photo": {
+          "query": {
+            "festival": "vasant-panchami",
+            "subject": "mahant-swami",
+            "require_faces": true
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        }
+      }
+    },
+    "center": {
+      "layout": "center/festival-mosaic",
+      "slots": {
+        "t1": {
+          "query": {
+            "festival": "vasant-panchami"
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        },
+        "t2": {
+          "query": {
+            "festival": "vasant-panchami"
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        },
+        "t3": {
+          "query": {
+            "festival": "vasant-panchami"
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        },
+        "t4": {
+          "query": {
+            "festival": "vasant-panchami"
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        },
+        "t5": {
+          "query": {
+            "festival": "vasant-panchami"
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        },
+        "t6": {
+          "query": {
+            "festival": "vasant-panchami"
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        }
+      }
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "palette": "vasant-pitambar",
+  "festival": "vasant-panchami"
+}

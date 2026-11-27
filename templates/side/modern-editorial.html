@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.field { position:absolute; inset:0; background:linear-gradient(120deg,var(--bg1),var(--bg2)); }
+.wash { position:absolute; right:-300px; top:-300px; width:1500px; height:1500px; border-radius:50%;
+  border:24px solid color-mix(in srgb,var(--accent) 13%,transparent); }
+.photo .ph-bg { display:none; }
+.copy { position:absolute; left:125px; top:270px; width:820px; height:530px; display:flex;
+  flex-direction:column; justify-content:center; gap:26px; }
+.rule { width:150px; height:6px; background:var(--accent); }
+.headline { font-size:110px; width:800px; max-height:250px; color:var(--accent2); }
+.english { font-size:55px; width:800px; max-height:150px; color:var(--text); }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas"><div class="field"></div><div class="wash"></div>
+  {{> partials/rect-photo.html slot=photo x=1010 y=65 w=760 h=950}}
+  <div class="copy">
+    <div class="rule"></div>
+    {{#if title_gu}}<div class="t-gu-display headline" data-fit data-min="70">{{title_gu}}</div>{{/if}}
+    {{#if title}}<div class="t-display english" data-fit data-min="46">{{title}}</div>{{/if}}
+  </div>
+</div></body></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- side/topic: pravachan topic card — label, topic (GU + EN), speaker, optional key points, Thakorji arch. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.col { position:absolute; left:110px; width:1000px; top:90px; height:900px; display:flex; flex-direction:column; justify-content:center; gap:16px; }
+.label { font-size:30px; color:var(--accent); }
+.title-gu { font-size:100px; max-height:270px; width:1000px; }
+.title-en { font-size:{{title_en_px}}px; line-height:1.12; max-height:{{title_en_h}}px; width:1000px; }
+.speaker { font-size:56px; color:var(--accent2); max-height:130px; width:1000px; }
+.points { font-family:"Cormorant Garamond",serif; font-weight:600; font-size:52px; line-height:1.35; color:var(--text); max-height:300px; width:1000px; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="bg"></div><div class="jali"></div>
+  <div class="glow" style="left:1030px;top:-80px;width:950px;height:1240px"></div>
+  {{> partials/arch-photo.html slot=photo x=1180 y=80 w=620 h=920}}
+  <div class="cf col">
+    <div class="t-meta label">{{label}}</div>
+    {{#if title_gu}}<div class="t-gu-display gold title-gu" data-fit data-min="56">{{title_gu}}</div>{{/if}}
+    {{#if title}}<div class="t-display gold title-en" data-fit data-min="{{min_text}}">{{title}}</div>{{/if}}
+    <div class="divider" style="width:480px;height:48px;margin-left:-40px"></div>
+    {{#if subtitle}}<div class="t-italic t-shadow speaker" data-fit data-min="{{min_text}}">{{subtitle}}</div>{{/if}}
+    {{#if points_html}}<div class="points t-shadow" data-fit data-max="60" data-min="{{min_text}}">{{points_html}}</div>{{/if}}
+  </div>
+  <div class="inset-frame"></div>
+  <div class="vignette" style="opacity:.6"></div>
+</div>
+</body></html>

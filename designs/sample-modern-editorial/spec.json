@@ -1,0 +1,41 @@
+{
+  "id": "sample-modern-editorial",
+  "created": "2026-11-27T11:56:02",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "palette": "night-indigo",
+  "festival": null,
+  "event": {
+    "title": "Satsang Sabha",
+    "title_gu": "સત્સંગ સભા",
+    "subtitle": "",
+    "date": "2026-11-27",
+    "date_text": "Friday, 27 November 2026"
+  },
+  "screens": {
+    "left": {
+      "layout": "side/modern-editorial",
+      "slots": {"photo": {"media_id": "md-43-20261120B", "fit": "contain"}},
+      "text": {
+        "title": "Satsang Sabha",
+        "title_gu": "સત્સંગ સભા",
+        "subtitle": "",
+        "meta": "Friday, 27 November 2026"
+      }
+    },
+    "center": {
+      "layout": "center/modern-editorial",
+      "slots": {"hero": {"media_id": "882044", "fit": "contain"}}
+    },
+    "right": {
+      "layout": "side/modern-editorial",
+      "slots": {"photo": {"media_id": "md-43-20261120B", "fit": "contain"}},
+      "text": {
+        "title": "Satsang Sabha",
+        "title_gu": "સત્સંગ સભા",
+        "subtitle": "",
+        "meta": "Friday, 27 November 2026"
+      }
+    }
+  }
+}

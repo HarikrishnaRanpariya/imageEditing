@@ -1,0 +1,45 @@
+{
+  "id": "2026-11-22-ravi-sabha-06-baps",
+  "category": "pravachan",
+  "created": "2026-11-24T23:15:42",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "BAPS",
+    "title_gu": "",
+    "subtitle": "",
+    "date": "2026-11-22",
+    "date_text": "Sunday, 22 November 2026",
+    "show_date": false
+  },
+  "screens": {
+    "left": {
+      "layout": "side/topic-stage",
+      "slots": {}
+    },
+    "center": {
+      "layout": "center/pravachan-stage",
+      "slots": {},
+      "options": {
+        "image_side": "left"
+      }
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "palette": "kesari-gold",
+  "look": "soft-matte",
+  "telecast_pct": 48,
+  "telecast_shape": "center",
+  "telecast_width_pct": 60,
+  "exclude_media_ids": [
+    "882154",
+    "882172",
+    "882555",
+    "md-43-20261122A",
+    "md-43-20261122B",
+    "md-43-20261122D"
+  ]
+}

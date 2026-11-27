@@ -1,0 +1,50 @@
+{
+  "id": "2026-11-29-ravi-sabha-02-opening",
+  "category": "kirtan",
+  "created": "2026-11-24T12:37:21",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "Kirtan Aradhana",
+    "title_gu": "કીર્તન આરાધના",
+    "subtitle": "",
+    "date": "2026-11-29",
+    "date_text": "Sunday, 29 November 2026",
+    "show_date": false
+  },
+  "screens": {
+    "left": {
+      "layout": "side/welcome",
+      "slots": {
+        "photo": {
+          "query": {
+            "subject": "mahant-swami",
+            "require_faces": true,
+            "min_face_area": 0.004,
+            "exclude_subjects": [
+              "murti",
+              "mandir"
+            ]
+          },
+          "fallback": {
+            "subject": "mahant-swami",
+            "require_faces": true
+          },
+          "replace": true
+        }
+      }
+    },
+    "center": {
+      "layout": "center/kirtan",
+      "slots": {}
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "palette": "kesari-gold",
+  "look": "temple-glow",
+  "telecast_pct": 30,
+  "telecast_shape": "band"
+}

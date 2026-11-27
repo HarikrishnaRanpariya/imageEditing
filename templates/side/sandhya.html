@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- side/sandhya: companion of center/sandhya — same painted dusk sky, horizon, parikrama silhouette and water;
+     the sun glow sits on the inner edge (toward the stage). Darshan photo in a gold arch window + title column.
+     options.mirror puts the window on the right and the glow on the left (use on the right screen). -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+:root { --hz: 884px; --wx: 150px; --cx: 830px; --sunx: 2050px; }
+.sky { position:absolute; left:0; right:0; top:0; height:var(--hz);
+  background: linear-gradient(180deg, var(--bg1) 0%, color-mix(in srgb, var(--bg1) 55%, var(--bg2)) 26%, var(--bg2) 52%,
+    color-mix(in srgb, var(--bg2) 45%, var(--bg3)) 74%, var(--bg3) 92%, color-mix(in srgb, var(--bg3) 50%, var(--accent2)) 100%); }
+.sun-bloom { position:absolute; left:calc(var(--sunx) - 1100px); top:calc(var(--hz) - 640px); width:2200px; height:1280px; border-radius:50%;
+  background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--accent2) 55%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 30%, transparent) 18%, color-mix(in srgb, var(--bg3) 24%, transparent) 38%, transparent 62%); }
+.stars { position:absolute; inset:0; opacity:.55;
+  background-image:
+    radial-gradient(circle at 12% 7%, var(--accent2) 0 1.6px, transparent 2.4px), radial-gradient(circle at 28% 15%, var(--accent2) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 44% 5%, var(--accent2) 0 1.8px, transparent 2.6px), radial-gradient(circle at 61% 12%, var(--accent2) 0 1.4px, transparent 2.2px),
+    radial-gradient(circle at 76% 4%, var(--accent2) 0 1.8px, transparent 2.6px), radial-gradient(circle at 88% 17%, var(--accent2) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 5% 21%, var(--accent2) 0 1.2px, transparent 2px), radial-gradient(circle at 95% 9%, var(--accent2) 0 1.4px, transparent 2.2px);
+  -webkit-mask: linear-gradient(180deg, #000 0%, transparent 30%); }
+svg.paint { position:absolute; left:0; top:0; width:1900px; height:1080px; }
+.far { position:absolute; left:0; width:1900px; top:calc(var(--hz) - 200px); height:210px; opacity:.75;
+  background: color-mix(in srgb, var(--bg2) 55%, var(--bg3));
+  -webkit-mask: url("{{assets}}/ornaments/far-skyline.svg") 0 100% / auto 210px repeat-x; }
+.haze { position:absolute; left:0; right:0; top:calc(var(--hz) - 140px); height:150px;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg3) 45%, transparent) 70%, color-mix(in srgb, var(--accent2) 26%, transparent)); }
+.rim { position:absolute; inset:0; filter: drop-shadow(0 -2px 1px color-mix(in srgb, var(--accent2) 70%, transparent))
+  drop-shadow(0 -6px 14px color-mix(in srgb, var(--accent) 40%, transparent)); }
+.ground { position:absolute; left:0; right:0; top:calc(var(--hz) - 150px); height:152px;
+  background: color-mix(in srgb, var(--bg1) 90%, var(--bg2));
+  -webkit-mask: url("{{assets}}/ornaments/ground-skyline.svg") 0 100% / auto 152px repeat-x; }
+.birds { position:absolute; left:calc(var(--cx) + 560px); top:120px; width:360px; height:132px; opacity:.55;
+  background: var(--bg1); -webkit-mask: url("{{assets}}/ornaments/birds.svg") center / contain no-repeat; }
+.water { position:absolute; left:0; right:0; top:var(--hz); bottom:0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg3) 55%, var(--bg2)) 0%, color-mix(in srgb, var(--bg2) 60%, var(--bg1)) 45%, var(--bg1) 100%); }
+.reflect { position:absolute; left:0; right:0; top:var(--hz); height:196px; opacity:.5; filter:url(#ripple) blur(1px);
+  -webkit-mask: linear-gradient(180deg, #000 0%, transparent 90%); }
+.reflect > div { position:absolute; inset:0; transform: scaleY(-1); transform-origin: 50% 0; }
+.reflect .ground { top:-150px; }
+.shore { position:absolute; left:0; right:0; top:calc(var(--hz) - 2px); height:4px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent2) 50%, transparent) 50%, transparent); }
+.win-glow { position:absolute; left:calc(var(--wx) - 160px); top:20px; width:880px; height:1000px; border-radius:50%;
+  background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--accent) 34%, transparent) 0%, transparent 62%); }
+.photo[data-slot="photo"] { left:var(--wx) !important; border-radius: 280px 280px 6px 6px / 210px 210px 6px 6px; box-shadow: 0 34px 80px rgba(0,0,0,.6); }
+.photo[data-slot="photo"] .ph-bg { display:none; }
+.win-frame { position:absolute; pointer-events:none; border:8px solid var(--accent);
+  border-radius: 298px 298px 12px 12px / 228px 228px 12px 12px;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent2) 70%, transparent), 0 0 40px color-mix(in srgb, var(--accent) 40%, transparent); }
+.win-frame.outer { border-width:3px; border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow:none;
+  border-radius: 318px 318px 14px 14px / 248px 248px 14px 14px; }
+.win-base { position:absolute; height:20px; background:var(--gold); border-radius:3px; box-shadow:0 12px 26px rgba(0,0,0,.5); }
+.title-plate { position:absolute; left:calc(var(--cx) - 40px); top:80px; width:1020px; height:700px;
+  background: radial-gradient(ellipse 50% 50% at 50% 48%, color-mix(in srgb, var(--bg1) 50%, transparent), transparent 80%); }
+.copy { position:absolute; left:var(--cx); top:150px; width:940px; height:600px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; gap:10px; }
+.kicker { font-family:"Noto Serif Gujarati", serif; font-weight:500; font-size:40px; color:var(--muted); }
+.headline { font-size:150px; width:940px; max-height:230px; }
+.english { display:flex; align-items:center; gap:26px; }
+.english .rule { width:110px; height:3px; background: linear-gradient(90deg, transparent, var(--accent)); }
+.english .rule.r { background: linear-gradient(90deg, var(--accent), transparent); }
+.english .t { font-family:"Cinzel", serif; font-weight:600; font-size:50px; letter-spacing:.3em; padding-left:.3em; color:var(--text);
+  white-space:nowrap; max-width:700px; }
+.sub { font-size:46px; color:var(--accent2); width:900px; max-height:130px; margin-top:12px; }
+.meta { margin-top:18px; font-size:34px; letter-spacing:.28em; color:var(--accent2); width:900px; max-height:90px; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="paint" x="-20%" y="-60%" width="140%" height="220%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.0032 0.021" numOctaves="4" seed="9" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="110" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="3"/>
+  </filter>
+  <filter id="ripple" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.16" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <linearGradient id="cloud-lit" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" style="stop-color:var(--bg2)" stop-opacity="0"/>
+    <stop offset=".55" style="stop-color:var(--bg3)" stop-opacity=".55"/>
+    <stop offset="1" style="stop-color:var(--accent2)" stop-opacity=".8"/>
+  </linearGradient>
+  <linearGradient id="cloud-dim" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" style="stop-color:var(--bg1)" stop-opacity="0"/>
+    <stop offset="1" style="stop-color:var(--bg3)" stop-opacity=".5"/>
+  </linearGradient>
+</defs></svg>
+<div class="canvas">
+  <div class="sky"></div><div class="stars"></div><div class="sun-bloom"></div>
+  <svg class="paint" viewBox="0 0 1900 1080">
+    <g filter="url(#paint)">
+      <ellipse cx="500" cy="300" rx="560" ry="28" fill="url(#cloud-dim)"/>
+      <ellipse cx="1300" cy="560" rx="760" ry="34" fill="url(#cloud-lit)"/>
+      <ellipse cx="600" cy="660" rx="620" ry="26" fill="url(#cloud-lit)"/>
+      <ellipse cx="1500" cy="770" rx="700" ry="16" fill="url(#cloud-lit)"/>
+    </g>
+  </svg>
+  <div class="far"></div><div class="haze"></div><div class="birds"></div>
+  <div class="water"></div>
+  <div class="reflect"><div><div class="ground"></div></div></div>
+  <div class="rim"><div class="ground"></div></div>
+  <div class="shore"></div>
+
+  <div class="win-glow"></div>
+  {{> partials/rect-photo.html slot=photo x=150 y=110 w=560 h=840}}
+  <div class="win-frame" style="left:calc(var(--wx) - 18px);top:92px;width:596px;height:876px"></div>
+  <div class="win-frame outer" style="left:calc(var(--wx) - 40px);top:70px;width:640px;height:920px"></div>
+  <div class="win-base" style="left:calc(var(--wx) - 52px);top:968px;width:664px"></div>
+
+  <div class="title-plate"></div>
+  <div class="copy cf">
+    <div class="kicker">જય સ્વામિનારાયણ</div>
+    {{#if title_gu}}<div class="t-gu-display gold headline" data-fit data-min="96">{{title_gu}}</div>{{/if}}
+    {{#if title}}<div class="english"><div class="rule"></div><div class="t" data-fit data-min="40">{{title}}</div><div class="rule r"></div></div>{{/if}}
+    {{#if subtitle}}<div class="t-italic sub" data-fit data-min="{{min_text}}">{{subtitle}}</div>{{/if}}
+    {{#if meta}}<div class="t-meta meta" data-fit data-min="{{min_text}}">{{meta}}</div>{{/if}}
+  </div>
+  <div class="vignette" style="background: radial-gradient(ellipse 80% 90% at 50% 52%, transparent 60%, rgba(0,0,0,.42) 100%)"></div>
+</div>
+</body></html>

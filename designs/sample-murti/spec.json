@@ -1,0 +1,33 @@
+{
+  "id": "sample-murti",
+  "category": "murti",
+  "created": "2026-11-24T21:58:03",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "",
+    "title_gu": "નિત્ય દર્શન",
+    "subtitle": "",
+    "date": "2026-11-24",
+    "date_text": "Tuesday, 24 November 2026",
+    "show_date": false
+  },
+  "screens": {
+    "left": {
+      "layout": "side/art-window",
+      "slots": {}
+    },
+    "center": {
+      "layout": "center/art-windows",
+      "slots": {}
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "palette": "night-indigo",
+  "look": "moonlight",
+  "art": "sinhasan-stars",
+  "mandir": "los-angeles"
+}

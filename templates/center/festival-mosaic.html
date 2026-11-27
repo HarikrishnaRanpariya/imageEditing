@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- center/festival-mosaic: real moments from past BAPS celebrations of this utsav (vicharan galleries on the
+     festival date) in a gold-edged mosaic around the utsav name. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.title-col { position:absolute; left:{{tc_x}}px; width:{{tc_w}}px; top:24px; height:720px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; gap:6px; border-radius:18px;
+  background: radial-gradient(ellipse 80% 70% at 50% 50%, color-mix(in srgb, var(--bg2) 92%, transparent), var(--bg1)); 
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent); }
+.title-gu { font-size:128px; width:{{tc_iw}}px; max-height:200px; }
+.title-en { font-size:66px; line-height:1.1; width:{{tc_iw}}px; max-height:160px; }
+.tithi { font-family:"Noto Serif Gujarati",serif; font-size:40px; font-weight:600; color:var(--accent2); }
+.subtitle { font-size:44px; color:var(--accent2); width:{{tc_iw}}px; max-height:64px; white-space:nowrap; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="bg"></div><div class="jali"></div>
+  {{&tiles_html}}
+  <div class="title-col">
+    <div class="mandala" style="left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);opacity:.08"></div>
+    {{#if title_gu}}<div class="t-gu-display gold title-gu" data-fit data-min="64">{{title_gu}}</div>{{/if}}
+    {{#if title}}<div class="t-display gold title-en" data-fit data-min="40">{{title}}</div>{{/if}}
+    <div class="divider" style="width:520px;height:48px"></div>
+    {{#if subtitle}}<div class="t-italic t-shadow subtitle" data-fit data-min="{{min_text}}">{{subtitle}}</div>{{/if}}
+    {{#if tithi_gu}}<div class="tithi t-shadow">{{tithi_gu}}</div>{{/if}}
+  </div>
+  <div class="vignette" style="opacity:.5"></div>
+</div>
+</body></html>

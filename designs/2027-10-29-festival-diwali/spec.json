@@ -1,0 +1,109 @@
+{
+  "id": "2027-10-29-festival-diwali",
+  "category": "festival",
+  "created": "2026-11-24T12:39:01",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "text_level": "minimal",
+  "event": {
+    "title": "Diwali",
+    "title_gu": "દિવાળી",
+    "subtitle": "",
+    "date": "2027-10-29",
+    "date_text": "Friday, 29 October 2027",
+    "show_date": false,
+    "tithi_gu": "આસો વદ ૩૦",
+    "tithi_en": "Aso vad 30",
+    "calendar_source": "https://www.anirdesh.com/kirtan/utsav-dates.php?year=2027"
+  },
+  "screens": {
+    "left": {
+      "layout": "side/festival-message",
+      "slots": {
+        "photo": {
+          "query": {
+            "festival": "diwali",
+            "subject": "mahant-swami",
+            "require_faces": true
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        }
+      }
+    },
+    "center": {
+      "layout": "center/festival-mosaic",
+      "slots": {
+        "t1": {
+          "query": {
+            "festival": "diwali"
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        },
+        "t2": {
+          "query": {
+            "festival": "diwali"
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        },
+        "t3": {
+          "query": {
+            "festival": "diwali"
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        },
+        "t4": {
+          "query": {
+            "festival": "diwali"
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        },
+        "t5": {
+          "query": {
+            "festival": "diwali"
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        },
+        "t6": {
+          "query": {
+            "festival": "diwali"
+          },
+          "fallback": {
+            "scene": "festival",
+            "require_faces": true
+          },
+          "replace": true
+        }
+      }
+    },
+    "right": {
+      "same_as": "left"
+    }
+  },
+  "palette": "diya-night",
+  "look": "festive-sparkle",
+  "festival": "diwali"
+}

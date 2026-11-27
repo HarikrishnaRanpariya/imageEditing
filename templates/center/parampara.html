@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- center/parampara: Akshar-Purushottam guru parampara in seven arches, in canonical order. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.title { position:absolute; left:0; right:0; top:26px; height:120px; display:flex; align-items:center; justify-content:center; gap:40px; }
+.title .t-gu-display { font-size:72px; max-width:1500px; height:110px; white-space:nowrap; }
+.title .divider { width:300px; height:44px; }
+.name { position:absolute; top:690px; width:310px; text-align:center; font-family:"Noto Serif Gujarati",serif;
+  font-weight:600; font-size:30px; color:var(--accent2); height:50px; white-space:nowrap; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="bg"></div><div class="jali"></div>
+  <div class="glow" style="left:780px;top:-300px;width:1000px;height:1400px;opacity:.7"></div>
+  <div class="title">
+    <div class="divider"></div>
+    <div class="t-gu-display gold" data-fit data-min="44">{{#if title_gu}}{{title_gu}}{{else}}{{title}}{{/if}}</div>
+    <div class="divider"></div>
+  </div>
+  {{> partials/arch-photo.html slot=p1 x=110 y=180 w=280 h=490}}
+  {{> partials/arch-photo.html slot=p2 x=440 y=180 w=280 h=490}}
+  {{> partials/arch-photo.html slot=p3 x=770 y=180 w=280 h=490}}
+  {{> partials/arch-photo.html slot=p4 x=1140 y=160 w=280 h=510}}
+  {{> partials/arch-photo.html slot=p5 x=1510 y=180 w=280 h=490}}
+  {{> partials/arch-photo.html slot=p6 x=1840 y=180 w=280 h=490}}
+  {{> partials/arch-photo.html slot=p7 x=2170 y=180 w=280 h=490}}
+  <div class="name" style="left:95px" data-fit data-min="{{min_text}}">{{p1_name}}</div>
+  <div class="name" style="left:425px" data-fit data-min="{{min_text}}">{{p2_name}}</div>
+  <div class="name" style="left:755px" data-fit data-min="{{min_text}}">{{p3_name}}</div>
+  <div class="name" style="left:1125px" data-fit data-min="{{min_text}}">{{p4_name}}</div>
+  <div class="name" style="left:1495px" data-fit data-min="{{min_text}}">{{p5_name}}</div>
+  <div class="name" style="left:1825px" data-fit data-min="{{min_text}}">{{p6_name}}</div>
+  <div class="name" style="left:2155px" data-fit data-min="{{min_text}}">{{p7_name}}</div>
+  <div class="vignette"></div>
+</div>
+</body></html>

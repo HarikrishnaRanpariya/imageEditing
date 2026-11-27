@@ -1,0 +1,156 @@
+{
+  "$comment": "Organisation-level background artworks (official BAPS art supplied by the team). zones = where text may be placed on the CENTER screen, as [x, y, w, h] fractions of the canvas — chosen to avoid every figure/murti (verified with face detection). style: 'clear' = text directly on art; 'glass' = text on a dark frosted plate (for bright/busy areas). subjects = who appears in the art (used for devotional-focus QA). Add new art: drop the file in assets/backgrounds/ and add an entry (or `bapsla backgrounds add`).",
+  "parampara-cosmic": {
+    "file": "assets/backgrounds/parampara-cosmic.png",
+    "label": "Guru Parampara on a cosmic night sky",
+    "palette": "night-indigo",
+    "subjects": [
+      "bhagwan-swaminarayan",
+      "gunatitanand-swami",
+      "bhagatji-maharaj",
+      "shastriji-maharaj",
+      "yogiji-maharaj",
+      "pramukh-swami",
+      "mahant-swami"
+    ],
+    "figure_span": [
+      0.26,
+      0.74
+    ],
+    "zones": {
+      "left": [
+        0.025,
+        0.16,
+        0.21,
+        0.66
+      ],
+      "right": [
+        0.765,
+        0.16,
+        0.21,
+        0.66
+      ]
+    },
+    "style": "clear",
+    "provided_by": "user (BAPS org background)"
+  },
+  "parampara-clouds": {
+    "file": "assets/backgrounds/parampara-clouds.png",
+    "label": "Guru Parampara among clouds",
+    "palette": "night-indigo",
+    "subjects": [
+      "bhagwan-swaminarayan",
+      "gunatitanand-swami",
+      "bhagatji-maharaj",
+      "shastriji-maharaj",
+      "yogiji-maharaj",
+      "pramukh-swami",
+      "mahant-swami"
+    ],
+    "figure_span": [
+      0.3,
+      0.68
+    ],
+    "zones": {
+      "left": [
+        0.025,
+        0.16,
+        0.24,
+        0.66
+      ],
+      "right": [
+        0.715,
+        0.16,
+        0.26,
+        0.66
+      ]
+    },
+    "style": "glass",
+    "provided_by": "user (BAPS org background)"
+  },
+  "murti-mandir-gold": {
+    "file": "assets/backgrounds/murti-mandir-gold.png",
+    "label": "Bhagwan Swaminarayan murti in a carved marble mandir",
+    "palette": "royal-maroon",
+    "subjects": [
+      "bhagwan-swaminarayan",
+      "murti"
+    ],
+    "figure_span": [
+      0.21,
+      0.79
+    ],
+    "zones": {
+      "left": [
+        0.015,
+        0.18,
+        0.185,
+        0.62
+      ],
+      "right": [
+        0.8,
+        0.18,
+        0.185,
+        0.62
+      ]
+    },
+    "style": "glass",
+    "provided_by": "user (BAPS org background)"
+  },
+  "sinhasan-stars": {
+    "file": "assets/backgrounds/sinhasan-stars.png",
+    "label": "Three carved gold arches on a starry sky above clouds (khand murti)",
+    "palette": "night-indigo",
+    "subjects": [],
+    "overlay": true,
+    "windows": {
+      "left": [
+        317,
+        186,
+        451,
+        467
+      ],
+      "center": [
+        1054,
+        186,
+        451,
+        451
+      ],
+      "right": [
+        1783,
+        182,
+        468,
+        484
+      ]
+    },
+    "side_crop": [
+      220,
+      0,
+      645,
+      768
+    ],
+    "side_window": "left",
+    "starfield": "assets/backgrounds/generated-starfield-1900x1080.jpg",
+    "clouds": "assets/backgrounds/generated-clouds-strip.png",
+    "provided_by": "user (BAPS LA)",
+    "feet_above_ground": 34,
+    "murti_height_frac": 0.84
+  },
+  "baps-charities": {
+    "file": "assets/backgrounds/baps-charities.png",
+    "label": "BAPS Charities banner (logo + tagline on brand red)",
+    "palette": "brand:baps-charities",
+    "subjects": [],
+    "brand": "baps-charities",
+    "style": "clear",
+    "zones": {
+      "right": [
+        0.73,
+        0.12,
+        0.25,
+        0.76
+      ]
+    },
+    "provided_by": "user (BAPS Charities)"
+  }
+}

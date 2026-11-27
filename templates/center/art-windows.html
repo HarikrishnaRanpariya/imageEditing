@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- center/art-windows: artwork with transparent windows (config/backgrounds.json → windows), e.g. Sinhasan_Stars:
+     three carved gold arches on a starry sky. Murti darshan photos sit BEHIND each arch; clouds cover their base. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.canvas { background:#03040c; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  {{&windows_html}}
+  <img class="art-overlay" src="{{art_src}}">
+  {{#veil_src}}<img class="art-overlay" src="{{veil_src}}">{{/veil_src}}
+</div>
+</body></html>

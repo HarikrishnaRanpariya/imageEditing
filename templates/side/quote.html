@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- side/quote: arch photo + scripture quote (Gujarati original, English translation, reference). -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.col { position:absolute; left:860px; width:950px; top:96px; height:888px; display:flex; flex-direction:column; justify-content:center; gap:22px; }
+.label { font-family:"Noto Serif Gujarati",serif; font-size:36px; font-weight:600; letter-spacing:.03em; }
+.q-gu { font-size:50px; max-height:420px; color:var(--text); }
+.q-en { font-size:42px; line-height:1.3; max-height:300px; color:var(--accent2); }
+.ref { font-size:30px; color:var(--accent); }
+.qmark { position:absolute; left:800px; top:40px; font-family:"Cormorant Garamond",serif; font-size:300px; line-height:1; color:var(--accent); opacity:.22; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="bg"></div><div class="jali"></div>
+  <div class="mandala" style="left:980px;top:-200px;width:1300px;height:1300px;opacity:.09"></div>
+  <div class="glow" style="left:-120px;top:-60px;width:1050px;height:1200px"></div>
+  {{> partials/arch-photo.html slot=photo x=110 y=70 w=640 h=930}}
+  <div class="text-plate" style="left:760px;top:40px;width:1160px;height:1000px;opacity:.8"></div>
+  <div class="cf qmark">&ldquo;</div>
+  <div class="cf col">
+    {{#if label}}<div class="label gold">{{label}}</div>{{/if}}
+    {{#if quote_gu}}<div class="t-gu t-shadow q-gu" data-fit data-max="66" data-min="{{min_text}}">{{quote_gu}}</div>{{/if}}
+    <div class="divider" style="width:440px;height:44px;margin-left:-30px"></div>
+    {{#if quote_en}}<div class="t-italic t-shadow q-en" data-fit data-max="56" data-min="{{min_text}}">{{quote_en}}</div>{{/if}}
+    {{#if ref}}<div class="t-meta ref">{{ref}}</div>{{/if}}
+  </div>
+  <div class="inset-frame"></div>
+  <div class="vignette" style="opacity:.7"></div>
+</div>
+</body></html>

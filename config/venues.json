@@ -1,0 +1,14 @@
+{
+  "$comment": "Venues map named screen POSITIONS to formats from screens.json. Add more screens/venues here (e.g. 'stage-floor', 'entrance', 'overflow-hall'). Order = left-to-right as seen by the audience.",
+  "default_venue": "main-sabha-hall",
+  "venues": {
+    "main-sabha-hall": {
+      "label": "Main Sabha Hall",
+      "screens": [
+        { "position": "left", "format": "side-1900x1080", "role": "darshan" },
+        { "position": "center", "format": "center-2560x768", "role": "backdrop" },
+        { "position": "right", "format": "side-1900x1080", "role": "message" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "2026-11-29-ravi-sabha",
+  "created": "2026-11-22T14:29:15",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "palette": "kesari-gold",
+  "festival": null,
+  "event": {
+    "title": "Ravi Sabha",
+    "title_gu": "રવિ સભા",
+    "subtitle": "Guru Bhakti — the path to Akshardham",
+    "date": "2026-11-29",
+    "date_text": "Sunday, 29 November 2026"
+  },
+  "screens": {
+    "left": {
+      "layout": "side/darshan",
+      "slots": {}
+    },
+    "center": {
+      "layout": "center/darshan-trio",
+      "slots": {}
+    },
+    "right": {
+      "layout": "side/quote",
+      "slots": {},
+      "quote": {
+        "source": "vato",
+        "prakaran": 5,
+        "number": 4
+      }
+    }
+  }
+}

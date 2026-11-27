@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- side/topic-stage: side companion of center/pravachan-stage — same stage light, same type system.
+     Title block on a 12-col grid (margin 140), Thakorji / topic image in the right bay. Mirrored on the right screen. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.stage { position:absolute; inset:0; background:
+  radial-gradient(ellipse 40% 70% at 74% 52%, color-mix(in srgb, var(--bg3) 55%, transparent) 0%, transparent 70%),
+  linear-gradient(180deg, color-mix(in srgb, var(--bg1) 92%, var(--bg2)) 0%, color-mix(in srgb, var(--bg1) 70%, black) 100%); }
+.motif { position:absolute; left:-420px; top:-260px; width:1200px; height:1200px; opacity:.06; }
+.keyline { position:absolute; left:140px; right:140px; top:70px; height:1px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, transparent), transparent 60%); }
+.tblock { position:absolute; left:140px; width:900px; top:150px; height:780px; display:flex; flex-direction:column; justify-content:center; gap:22px; }
+.eyebrow { font-family:"Montserrat",sans-serif; font-weight:600; font-size:30px; letter-spacing:.34em; text-transform:uppercase; color:var(--muted); }
+.rule { width:140px; height:3px; background:var(--gold); border-radius:2px; }
+.t-gu { font-family:"Noto Serif Gujarati",serif; font-weight:800; font-size:128px; line-height:1.3; width:900px; max-height:360px; }
+.t-en-sub { font-family:"Cormorant Garamond",serif; font-weight:600; font-size:62px; line-height:1.15; color:var(--accent2); width:900px; max-height:160px; }
+.t-en-main { font-family:"Cormorant Garamond",serif; font-weight:700; font-size:150px; line-height:1.0; letter-spacing:-.005em; width:900px; max-height:440px; }
+.points { font-family:"Cormorant Garamond",serif; font-weight:600; font-size:50px; line-height:1.4; color:var(--text); width:900px; max-height:300px; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<div class="canvas">
+  <div class="stage"></div>
+  <div class="mandala motif"></div>
+  {{> partials/cutout-photo.html slot=photo x=1080 y=90 w=700 h=990}}
+  <div class="keyline"></div>
+  <div class="cf tblock">
+    {{#if label}}<div class="eyebrow">{{label}}</div>{{/if}}
+    <div class="rule"></div>
+    {{#if title_gu}}<div class="t-gu gold" data-fit data-min="64">{{title_gu}}</div>
+      {{#if title}}<div class="t-en-sub" data-fit data-min="{{min_text}}">{{title}}</div>{{/if}}
+    {{else}}{{#if title}}<div class="t-en-main gold" data-fit data-min="56">{{title}}</div>{{/if}}{{/if}}
+    {{#if points_html}}<div class="points t-shadow" data-fit data-min="{{min_text}}">{{points_html}}</div>{{/if}}
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,22 @@
+{
+  "$comment": "Brands for professional events. 'palette' maps brand colours onto the standard palette variables so every layout works; brand_* assets are transparent PNGs extracted from the official artwork (bapsla backgrounds/brand assets). Professional screens keep devotional rules but use clean, corporate typography (Open Sans / Montserrat) and minimal ornament.",
+  "baps-charities": {
+    "label": "BAPS Charities",
+    "art": "baps-charities",
+    "logo": "assets/brands/baps-charities/logo-white.png",
+    "icon": "assets/brands/baps-charities/flame-icon-white.png",
+    "tagline_img": "assets/brands/baps-charities/tagline-white.png",
+    "tagline": "the spirit of service",
+    "font": "Open Sans",
+    "palette": { "bg1": "#b8281e", "bg2": "#db382b", "bg3": "#e8574a", "accent": "#ffffff", "accent2": "#ffe3de",
+                 "text": "#ffffff", "muted": "#ffd2ca", "shadow": "rgba(70,8,4,0.35)" },
+    "photo_queries": ["seva", "charit", "health", "blood", "walkathon", "relief", "food drive", "volunteer"]
+  },
+  "baps-professional": {
+    "label": "BAPS (professional / community events)",
+    "font": "Open Sans",
+    "palette": { "bg1": "#0b1430", "bg2": "#152a5c", "bg3": "#2a4a8f", "accent": "#e9c46a", "accent2": "#f6f0e1",
+                 "text": "#ffffff", "muted": "#c7d1ea", "shadow": "rgba(0,4,16,0.45)" },
+    "photo_queries": ["conference", "seminar", "address", "dignitar", "leaders"]
+  }
+}
