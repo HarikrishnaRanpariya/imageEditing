@@ -91,7 +91,7 @@ Anonymous Reddit research uses the third-party Arctic Shift archive and may be i
 ## Layout of the repo
 `bapsla/` Python toolchain (render · layout_ctx registry · chrome · finishing · cutout · deliver · motion ·
 coordinator · program · categories · library · content) · `config/` screens, venues, theme, tags, sources, categories, festivals, programs,
-backgrounds, brands · `reference/cuesheet/` Ontime cue-sheet snapshot · `templates/` HTML/CSS layouts ·
+backgrounds, brands · `reference/cuesheet/` local Ontime cue-sheet snapshots (not in git; sanitised sample in `tests/fixtures/ontime-rundown.json`) · `templates/` HTML/CSS layouts ·
 `assets/` fonts (OFL), generated SVG ornaments, YuNet face model (opencv_zoo), `backgrounds/` org artwork
 (Sinhasan_Stars, Guru Parampara, mandir, BAPS Charities), `brands/` logos, optional `portraits/` ·
 `library/` index.db + images (local only) · `content/` cached scripture (local) · `designs/` concept.md + spec.json (renders stay local) · `config/motifs.json` creative objects, colour meanings and ideas · `tests/`.

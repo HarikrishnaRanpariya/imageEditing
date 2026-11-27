@@ -1,4 +1,4 @@
-# What the Ravi Sabha cue sheet tells us (Ontime, 22 Nov 2026 — snapshot in reference/cuesheet/)
+# What the Ravi Sabha cue sheet tells us (Ontime, 22 Nov 2026 — local snapshot in reference/cuesheet/, sanitised copy in tests/fixtures/ontime-rundown.json)
 
 Ontime data API: `GET /data/rundowns/current` (entries + flatOrder), `/data/project`, `/data/custom-fields`.
 Screen cues live in custom fields `Video_BackScreen` (centre) and `Video_Sidescreens` (sides).

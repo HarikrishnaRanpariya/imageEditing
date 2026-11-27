@@ -39,7 +39,7 @@ class HistoryGuardTest(unittest.TestCase):
 
 class CueSheetTest(unittest.TestCase):
     def test_segments_from_ontime_rundown(self):
-        raw = json.loads((ROOT / "reference" / "cuesheet" / "rundown-2026-11-22.json").read_text(encoding="utf-8"))
+        raw = json.loads((ROOT / "tests" / "fixtures" / "ontime-rundown.json").read_text(encoding="utf-8"))
         segs = program.segments_from_cuesheet(raw, program.programs()["ravi-sabha"]["cuesheet_rules"])
         kinds = [s["kind"] for s in segs]
         self.assertEqual(kinds[0], "opening")
