@@ -69,7 +69,8 @@ Daily refresh (vicharan + murti darshan): `scripts/daily-sync.sh`.
 | Agents | `.github/agents/{studio-coordinator (start here), event-producer, screen-art-director, vicharan-librarian, scripture-researcher, screen-qa-reviewer, canva-publisher}` |
 | Prompts | `.github/prompts/{studio, premium-finish, ravi-sabha, sabha-screens, festival-screens, pravachan, professional, murti-darshan, daily-sync, review-screens}.prompt.md` |
 | Tools + SDK hooks | `.github/extensions/bapsla-screen/extension.mjs` → `bapsla_*` tools (incl. `bapsla_make`, `bapsla_ravi_sabha`, `bapsla_festival`, `bapsla_murti_sync`, `bapsla_plan`, `bapsla_finish`), hooks: session context, prompt → draft plan, post-render art-direction gate, history guard, Canva logging |
-| Hooks (CLI/agent) | `.github/hooks/bapsla-history.json` → `scripts/hooks/history_hook.py` |
+| Agent entry point | `AGENTS.md` (commands, boundaries, toolkit) · `CLAUDE.md` → pointer · `.github/agents/{code-reviewer, repo-explorer}` · skill `toolchain-change` |
+| Hooks (CLI/agent) | `.github/hooks/bapsla-history.json` → `scripts/hooks/history_hook.py`; `.github/hooks/bapsla-guard.json` → `scripts/hooks/agent_guard.py` (blocks secrets, destructive commands, edits to renders/`content/`/`library/`) |
 | MCP | Canva: `.vscode/mcp.json` and `~/.copilot/mcp-config.json` (`https://mcp.canva.com/mcp`, OAuth login on first use) |
 
 ## Recorded history

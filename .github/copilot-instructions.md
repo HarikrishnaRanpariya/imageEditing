@@ -1,5 +1,7 @@
 # BapslaScreen — Copilot instructions
 
+> Commands, boundaries, repo map and the agent toolkit (reviewer, explorer, toolchain-change skill): [AGENTS.md](../AGENTS.md).
+
 This repository produces **event backdrop and side-screen images for BAPS satsang sabhas** (main sabha hall:
 left side screen 1900×1080, center stage screen 2560×768, right side screen 1900×1080 — see `config/venues.json`).
 
