@@ -284,6 +284,8 @@ def make(category: str, render_now: bool = True, draft: bool = False, exclude_me
     if exclude_media_ids:
         spec["exclude_media_ids"] = sorted(set(exclude_media_ids))
     render.save_spec(spec)
+    from bapsla import concept
+    concept.ensure(spec)  # new designs start with their thinking (never overwrites an existing concept)
     history.record("designs", "spec", design_id=spec["id"], category=category, festival=spec.get("festival"),
                    brand=spec.get("brand"), title=spec["event"]["title"], palette=spec["palette"],
                    offline=net.is_offline(), layouts={k: v.get("layout", "same_as:" + str(v.get("same_as")))

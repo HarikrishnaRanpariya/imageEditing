@@ -62,6 +62,18 @@ def fetch_bytes(url: str, retries: int = 3, delay: float | None = None) -> bytes
     raise RuntimeError(f"GET {url} failed after {retries} attempts: {last_err}")
 
 
+def post_json(url: str, payload: dict, headers: dict | None = None, timeout: int = 240) -> dict:
+    """POST JSON (e.g. an image-generation API). Offline-aware; single attempt (not idempotent)."""
+    import json
+    if is_offline():
+        raise OfflineError(f"offline mode: not posting to {url}")
+    req = urllib.request.Request(url, data=json.dumps(payload).encode(), method="POST",
+                                 headers={"Content-Type": "application/json", "User-Agent": _settings()["user_agent"],
+                                          **(headers or {})})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read())
+
+
 def fetch_text(url: str, max_age_sec: float | None = 6 * 3600, cache: bool = True) -> str:
     """Fetch a page, caching raw HTML under .cache/http. max_age_sec=None caches forever."""
     key = hashlib.sha1(url.encode()).hexdigest()

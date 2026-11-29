@@ -23,6 +23,33 @@ description: Pro finishing for BAPS screens using Photoshop / Lightroom / Canva 
 | Smart Objects / templates | layouts are HTML/CSS templates driven by `spec.json` — re-render instead of editing pixels | `bapsla design render <id>` |
 | Package / Collect for output (InDesign) | zip with manifest for the AV team | `bapsla deliver <design>` |
 
+## Output quality pipeline (what guarantees "top-notch" pixels)
+- **Colour:** one working space, sRGB. Source photos with embedded ICC profiles are converted (never graded) in
+  `bapsla/colour.py`; Chrome runs with `--force-color-profile=srgb`; every PNG master, raw, preview and profile is
+  tagged with the sRGB ICC profile.
+- **No lossy intermediates:** resampled photos and window plates are lossless PNG; render-ready photo copies are
+  JPEG q95 with 4:4:4 chroma. Derivatives are keyed by source identity + size + recipe version.
+- **Chrome never resamples a photo:** `resample_for_box` prepares every photo at its exact displayed size
+  (Lanczos down *and* up; light unsharp only when enlarging).
+- **Protected pixels are exact:** the look mask is 0.0 over every protected box (feather lies outside it),
+  sharpening goes through the same mask, unreadable cutout alpha fails closed. QA check `protected` **fails** if a
+  single darshan/artwork pixel differs from `*.raw.png`. In-template grain sits under the photos.
+- **Banding:** ±1 LSB triangular dither on the finished environment at 8-bit quantisation.
+- **Provenance:** each slot records `provenance` (`full` / `single-size` / `web-fallback` / `draft-web`); QA warns
+  when a final render fell back to the ~600 px web copy.
+- **Supersampling (opt-in):** `"supersample": 2` on a format in `config/screens.json` captures at 2× and
+  box-downsamples. Measured on Kamal Talai: ~2.6 % of pixels change (smoother thin keylines), 4× capture time — use
+  for final masters with fine ornament, not for drafts.
+- **Motion:** only background layers move (dust, halo, sweep) at 24 fps; photos never zoom; the sweep is masked off
+  photos and artwork, dust off photos; QA fails `motion-protected` if any darshan pixel changes between frames.
+- **Window plates:** after all environment effects the murti's own pixels (tight silhouette, crown to feet) are
+  restored exactly from the photo.
+- **AI environment assets (optional):** `scripts/bapsla env generate <id> --kind sky|clouds|water|texture|
+  pattern-ground|ornament-study|light --prompt "…"` (OpenAI GPT Image, needs `OPENAI_API_KEY`). Prompt blocklist,
+  "no figures/faces/text" wrapper, text-to-image only, YuNet face check, unapproved until
+  `scripts/bapsla env approve <id>`. Use from templates as `{{assets}}/environment/<id>.png`. Never for Bhagwan,
+  the Gurus, murtis, people, text or logos.
+
 ## Devotional guardrails for every technique
 - Looks never touch protected regions (darshan photos, murtis, gurus, official art). Don't add a look op that
   bypasses the mask, and never "beautify", relight, recolour, face-retouch or AI-upscale a likeness.

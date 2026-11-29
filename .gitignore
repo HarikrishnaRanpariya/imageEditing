@@ -44,3 +44,6 @@ reference/
 
 # Editor/tool lock files
 .github/extensions/*/.source-write.lock
+
+# AI-generated environment assets stay local (regenerate / approve per machine)
+assets/environment/

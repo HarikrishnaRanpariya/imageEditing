@@ -18,6 +18,7 @@ from PIL import Image
 from bapsla import history, templating
 from bapsla.chrome import screenshot
 from bapsla.config import ROOT, rel
+from bapsla.colour import save_png
 from bapsla.finishing import PROFILES, apply_profile
 
 
@@ -67,7 +68,7 @@ def write_profiles(screen: dict, out_dir: Path, profiles: list[str]) -> list[str
             continue
         dest = out_dir / "profiles" / p / Path(screen["png"]).name
         dest.parent.mkdir(parents=True, exist_ok=True)
-        apply_profile(src, p).save(dest)
+        save_png(apply_profile(src, p), dest)
         outs.append(rel(dest))
     return outs
 

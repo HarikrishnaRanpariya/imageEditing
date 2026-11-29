@@ -42,6 +42,10 @@
           "media_id": "881635",
           "cutout": "blend"
         }
+      },
+      "options": {
+        "mandir": "los-angeles",
+        "mandir_view": "front"
       }
     },
     "right": {

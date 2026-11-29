@@ -16,6 +16,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from bapsla import config
+from bapsla.colour import save_png
 
 
 @lru_cache(maxsize=None)
@@ -25,33 +26,47 @@ def looks() -> dict:
 
 
 def protect_mask(size: tuple[int, int], rects: list[list[int]], feather: int = 18) -> np.ndarray:
-    """1.0 where effects may apply, 0.0 over protected rectangles (feathered edges)."""
+    """1.0 where effects may apply, exactly 0.0 over every protected region; the feather lies entirely OUTSIDE
+    the region (Photoshop "feather outward"), so not a single darshan pixel receives any part of an effect."""
     m = Image.new("L", size, 255)
     d = ImageDraw.Draw(m)
+    hard = Image.new("L", size, 255)
+    dh = ImageDraw.Draw(hard)
     silhouettes = []
     for r in rects:
         x, y, w, h = r[:4]
         if len(r) > 4 and r[4]:
             silhouettes.append(r)  # cutout: protect its alpha, not its box
             continue
-        d.rectangle((x - feather // 2, y - feather // 2, x + w + feather // 2, y + h + feather // 2), fill=0)
+        # Gaussian(σ = feather/2) reaches ~0 at 2σ: grow the hard zone by `feather` so the ramp ends at the edge.
+        d.rectangle((x - feather, y - feather, x + w + feather, y + h + feather), fill=0)
+        dh.rectangle((x, y, x + w - 1, y + h - 1), fill=0)
     if feather:
         m = m.filter(ImageFilter.GaussianBlur(feather / 2))
-    arr = np.asarray(m, dtype=np.float32) / 255.0
+    arr = np.minimum(np.asarray(m, dtype=np.float32), np.asarray(hard, dtype=np.float32)) / 255.0
     for x, y, w, h, path in silhouettes:
         try:
             with Image.open(path) as im:
                 a = im.getchannel("A").resize((max(1, w), max(1, h)), Image.Resampling.LANCZOS)
         except (OSError, ValueError):
-            continue
-        a = a.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(3))
-        aa = np.asarray(a, np.float32) / 255
+            # Unreadable alpha: fail closed — protect the whole box rather than leave the subject exposed.
+            a = Image.new("L", (max(1, w), max(1, h)), 255)
+        visible = np.asarray(a, np.uint8) > 0
+        # Soft edge grown outward from the silhouette; every visible alpha pixel is fully protected.
+        soft = np.asarray(a.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(3)), np.float32) / 255
+        aa = np.where(visible, 1.0, np.clip(soft * 1.6, 0, 1))
         x0, y0 = max(0, x), max(0, y)
         x1, y1 = min(size[0], x + w), min(size[1], y + h)
         if x1 > x0 and y1 > y0:
             sub = aa[y0 - y:y1 - y, x0 - x:x1 - x]
             arr[y0:y1, x0:x1] = np.minimum(arr[y0:y1, x0:x1], 1 - sub)
     return arr[..., None]
+
+
+def _dither(h: int, w: int, seed: int = 11) -> np.ndarray:
+    """Triangular-PDF dither of ±1 LSB: breaks 8-bit banding in long dark gradients on LED walls / streams."""
+    rng = np.random.default_rng(seed)
+    return ((rng.random((h, w, 1), np.float32) + rng.random((h, w, 1), np.float32) - 1.0) / 255.0)
 
 
 def _screen(a: np.ndarray, b: np.ndarray) -> np.ndarray:
@@ -156,7 +171,7 @@ def apply_look(png: Path, look: str, protect: list[list[int]] | None = None, fea
     raw = png.with_suffix(".raw.png")
     with Image.open(png) as im:
         base = im.convert("RGB")
-    base.save(raw)
+    save_png(base, raw)
     x = np.asarray(base, np.float32) / 255
     mask = protect_mask(base.size, protect or [], feather)
     y = x
@@ -164,12 +179,15 @@ def apply_look(png: Path, look: str, protect: list[list[int]] | None = None, fea
         fn = OPS.get(op["op"])
         if fn:
             y = fn(y, op)
-    out = x * (1 - mask) + y * mask
-    img = Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8))
     for op in spec["ops"]:
         if op["op"] == "sharpen":
-            img = _sharpen(img, op)  # sharpening is safe everywhere (no colour change)
-    img.save(png)
+            # Unsharp Mask for text/ornament crispness — through the mask like every other layer, so photos that
+            # were already resampled (and lightly sharpened) never get a second, haloing sharpen.
+            y8 = Image.fromarray((np.clip(y, 0, 1) * 255 + 0.5).astype(np.uint8))
+            y = np.asarray(_sharpen(y8, op), np.float32) / 255
+    out = x * (1 - mask) + (y + _dither(*y.shape[:2])) * mask
+    img = Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8))
+    save_png(img, png)
     return {"look": look, "ops": len(spec["ops"]), "protected_regions": len(protect or [])}
 
 

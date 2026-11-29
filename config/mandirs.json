@@ -1,0 +1,79 @@
+{
+  "$comment": "Real BAPS mandirs (from https://www.baps.org/Global-Network.aspx and each mandir's official page). Use these — never an invented building — whenever a design shows 'the mandir'. Photos © BAPS Swaminarayan Sanstha; downloaded locally by `scripts/bapsla mandir fetch <id>` (library/mandirs/, git-ignored) for satsang screens only. 'view' was verified by looking at the photo; add a mandir only after checking its photo shows the building. Optional per-mandir refinements (verified against the photo): `dhaja_on_every_shikhar`, or a full hand-corrected `silhouette` trace (same shape as library/mandirs/<id>-trace.json) used instead of the automatic trace.",
+  "source": "https://www.baps.org/Global-Network.aspx",
+  "mandirs": {
+    "ahmedabad": {
+      "name": "BAPS Shri Swaminarayan Mandir, Ahmedabad",
+      "location": "Shahibaug, Ahmedabad, Gujarat, India",
+      "page_url": "https://www.baps.org/ahmedabad/home",
+      "photo_url": "https://static.wn.baps-apps.org/photo%2Fwebnext%2Fdev%2F2026%2Famdavad%2Flocation%2F17701%2Fdisplay%2F2022-06-23-002-Ahmedabad.jpg_display-1784440019164.jpeg",
+      "view": "exterior, white marble shikhars, day",
+      "credit": "© BAPS Swaminarayan Sanstha"
+    },
+    "robbinsville": {
+      "name": "BAPS Shri Swaminarayan Mandir, Robbinsville, NJ",
+      "location": "Robbinsville, New Jersey, USA",
+      "page_url": "https://www.baps.org/robbinsville/home",
+      "photo_url": "https://static.wn.baps-apps.org/photo%2Fwebnext%2F2026%2Frobbinsville%2Fmedia%2F17398%2Fdisplay%2FMandir_Moods_02_display-1786654891755.jpg",
+      "view": "exterior, carved stone facade at dusk",
+      "credit": "© BAPS Swaminarayan Sanstha"
+    },
+    "london": {
+      "name": "BAPS Shri Swaminarayan Mandir, London (Neasden)",
+      "location": "Neasden, London, UK",
+      "page_url": "https://www.baps.org/london/home",
+      "photo_url": "https://static.wn.baps-apps.org/photo%2Fwebnext%2F2026%2Flondon%2Flocation%2F18354%2Fdisplay%2FLM_Panoramic_display-1785071001679.jpg",
+      "view": "exterior panorama with gardens",
+      "credit": "© BAPS Swaminarayan Sanstha"
+    },
+    "atlanta": {
+      "name": "BAPS Shri Swaminarayan Mandir, Atlanta, GA",
+      "location": "Lilburn, Georgia, USA",
+      "page_url": "https://www.baps.org/atlanta/home",
+      "photo_url": "https://static.wn.baps-apps.org/photo%2Fwebnext%2Fdev%2F2026%2Fatlanta%2Fmedia%2F17458%2Fdisplay%2Fbanner_display-1784591029068.jpg",
+      "view": "aerial view of mandir and grounds",
+      "credit": "© BAPS Swaminarayan Sanstha"
+    },
+    "houston": {
+      "name": "BAPS Shri Swaminarayan Mandir, Houston, TX",
+      "location": "Stafford, Texas, USA",
+      "page_url": "https://www.baps.org/houston/home",
+      "photo_url": "https://static.wn.baps-apps.org/photo%2Fwebnext%2F2026%2Fhouston%2Flocation%2F17517%2Fdisplay%2FMandir-Sunset-Side-Water-Fountains_display-1784954388718.jpg",
+      "view": "exterior at sunset with fountains",
+      "credit": "© BAPS Swaminarayan Sanstha"
+    },
+    "los-angeles": {
+      "name": "BAPS Shri Swaminarayan Mandir, Los Angeles, CA",
+      "location": "Chino Hills, California, USA",
+      "page_url": "https://www.baps.org/losangeles/home",
+      "photo_url": "https://static.wn.baps-apps.org/photo%2Fwebnext%2F2026%2Flos-angeles%2Fmedia%2F17589%2Fdisplay%2FDSC03802_(1)_display-1785212044943.jpg",
+      "view": "exterior, pink sandstone shikhars, day",
+      "credit": "© BAPS Swaminarayan Sanstha",
+      "dhaja_on_every_shikhar": true,
+      "views": {
+        "front": {
+          "file": "library/mandirs/los-angeles-front-source.png",
+          "source": "Front elevation cut-out of BAPS Shri Swaminarayan Mandir, Los Angeles, provided by the team (Nov 2026)",
+          "background": "white",
+          "symmetric": true
+        }
+      }
+    },
+    "edison": {
+      "name": "BAPS Shri Swaminarayan Mandir, Edison, NJ",
+      "location": "Edison, New Jersey, USA",
+      "page_url": "https://www.baps.org/edison/home",
+      "photo_url": "https://static.wn.baps-apps.org/photo%2Fwebnext%2F2026%2Fedison%2Flocation%2F17280%2Fdisplay%2F52449112496_a2e2f27e65_o_display-1785359670621.jpg",
+      "view": "exterior facade with domes and dhajas",
+      "credit": "© BAPS Swaminarayan Sanstha"
+    },
+    "san-jose": {
+      "name": "BAPS Shri Swaminarayan Mandir, San Jose, CA",
+      "location": "Milpitas, California, USA",
+      "page_url": "https://www.baps.org/sanjose/home",
+      "photo_url": "https://static.wn.baps-apps.org/01_Hero_Home_display-1784281029981.jpg",
+      "view": "shikhars and dhajas close-up",
+      "credit": "© BAPS Swaminarayan Sanstha"
+    }
+  }
+}

@@ -283,6 +283,7 @@ def generate() -> list[str]:
              "far-skyline.svg": far_skyline(), "birds.svg": birds()}
     jh = jharokha()
     files.update({"jharokha-window.svg": jh["window"], "jharokha-frame.svg": jh["frame"]})
+    files.update({name: kamal_talai(w, h, prof, seed=11) for name, (w, h, prof) in KAMAL_TALAI_PROFILES.items()})
     for name, svg in files.items():
         (out / name).write_text(svg, encoding="utf-8")
     return [str(out / n) for n in files]
@@ -540,3 +541,110 @@ def jharokha(w: float = 440, h: float = 600) -> dict:
           f'<path d="M{ax - 7:.1f},{ay - 46:.1f} Q{ax},{ay - 82:.1f} {ax + 7:.1f},{ay - 46:.1f} Z"/>',
           "</svg>"]
     return {"window": window, "frame": "\n".join(f)}
+
+
+# ---------------------------------------------------------------- kamal talai (lotus pond pichwai)
+
+def _kt_petal(bx: float, by: float, length: float, width: float, angle: float) -> str:
+    """Pointed lotus petal rising from (bx, by), tilted `angle` degrees from vertical."""
+    a = math.radians(angle)
+    ux, uy = math.sin(a), -math.cos(a)
+    px, py = -uy, ux
+    tx, ty = bx + ux * length, by + uy * length
+    c1 = (bx + ux * length * .45 + px * width, by + uy * length * .45 + py * width)
+    c2 = (bx + ux * length * .45 - px * width, by + uy * length * .45 - py * width)
+    return (f"M{_f(bx)},{_f(by)} Q{_f(c1[0])},{_f(c1[1])} {_f(tx)},{_f(ty)} "
+            f"Q{_f(c2[0])},{_f(c2[1])} {_f(bx)},{_f(by)}Z")
+
+
+def _lotus_flower(cx: float, cy: float, s: float) -> list[str]:
+    """Open lotus in side view (pichwai style): back petals filled at low opacity, front petals outlined."""
+    back = [_kt_petal(cx, cy, 46 * s, 13 * s, a) for a in (-62, -34, 34, 62)]
+    front = [_kt_petal(cx, cy, 52 * s, 15 * s, a) for a in (-18, 0, 18)]
+    cup = (f"M{_f(cx - 30 * s)},{_f(cy - 6 * s)} Q{_f(cx)},{_f(cy + 16 * s)} {_f(cx + 30 * s)},{_f(cy - 6 * s)}")
+    return ([f'<path d="{p}" fill-opacity=".38" stroke="#000" stroke-opacity=".8" stroke-width="3"/>' for p in back]
+            + [f'<path d="{p}" fill-opacity=".72" stroke="#000" stroke-width="3.2"/>' for p in front]
+            + [f'<path d="{cup}" fill="none" stroke="#000" stroke-width="3.2"/>'])
+
+
+def _lotus_bud(cx: float, cy: float, s: float, tilt: float) -> list[str]:
+    return [f'<path d="{_kt_petal(cx, cy, 44 * s, 12 * s, tilt)}" fill-opacity=".7" stroke="#000" stroke-width="3"/>',
+            f'<path d="{_kt_petal(cx, cy, 30 * s, 9 * s, tilt - 24)}" fill-opacity=".4" stroke="#000" stroke-width="3"/>']
+
+
+def _lotus_pad(cx: float, cy: float, rx: float, nxt) -> list[str]:
+    """Lotus pad in perspective (flattened ellipse) with a notch and radiating veins."""
+    ry = rx * (0.26 + 0.1 * nxt())
+    rot = (nxt() - .5) * 14
+    out = [f'<g transform="rotate({rot:.1f} {_f(cx)} {_f(cy)})">',
+           f'<path d="M{_f(cx)},{_f(cy)} L{_f(cx - rx * .18)},{_f(cy + ry)} A{_f(rx)},{_f(ry)} 0 1 1 '
+           f'{_f(cx + rx * .18)},{_f(cy + ry)} Z" fill-opacity=".3" stroke="#000" stroke-opacity=".85" '
+           f'stroke-width="3"/>']
+    for k in range(7):
+        t = math.pi * (0.08 + 0.84 * k / 6)
+        out.append(f'<path d="M{_f(cx)},{_f(cy)} L{_f(cx - math.cos(t) * rx * .86)},{_f(cy - math.sin(t) * ry * .8)}" '
+                   f'stroke="#000" stroke-opacity=".4" stroke-width="3"/>')
+    out.append("</g>")
+    return out
+
+
+def kamal_talai(w: float, h: float, profile: list[tuple[float, float]], seed: int = 7,
+                baseline: float | None = None) -> str:
+    """Lotus-pond pichwai mask (single colour, alpha = tone): stems rise from a water line; open flowers, buds and
+    pads at heights following `profile` [(x_frac, max_height_frac)] so the pond can frame a darshan (low where the
+    hero stands, tall at the wings). A far layer (smaller, dimmer) sits behind a near layer for depth."""
+    nxt = _rng(seed)
+    base = h - 24 if baseline is None else baseline
+    xs, hs = zip(*profile)
+
+    def max_h(xf: float) -> float:
+        for i in range(len(xs) - 1):
+            if xs[i] <= xf <= xs[i + 1]:
+                t = (xf - xs[i]) / max(1e-6, xs[i + 1] - xs[i])
+                t = t * t * (3 - 2 * t)
+                return (hs[i] + (hs[i + 1] - hs[i]) * t) * h
+        return hs[-1] * h
+
+    def layer(scale: float, step: float, opacity: float, hmul: float) -> list[str]:
+        g = [f'<g opacity="{opacity}" fill="#000" stroke-linecap="round" stroke-linejoin="round">']
+        x = -20 + nxt() * step
+        while x < w + 20:
+            top = max_h(min(1, max(0, x / w))) * hmul * (0.62 + 0.38 * nxt())
+            kind = nxt()
+            lean = (nxt() - .5) * 0.5 * top
+            tx, ty = x + lean, base - top
+            stem = (f'<path d="M{_f(x)},{_f(base)} Q{_f(x - lean * .4)},{_f(base - top * .55)} {_f(tx)},{_f(ty)}" '
+                    f'fill="none" stroke="#000" stroke-opacity=".75" stroke-width="{max(3, 4 * scale):.1f}"/>')
+            if kind < 0.5:
+                g += [stem, *_lotus_flower(tx, ty, scale * (0.8 + 0.4 * nxt()))]
+            elif kind < 0.72:
+                g += [stem, *_lotus_bud(tx, ty, scale * (0.8 + 0.3 * nxt()), (nxt() - .5) * 30)]
+            else:
+                g += [stem.replace('stroke-opacity=".75"', 'stroke-opacity=".6"'),
+                      *_lotus_pad(tx, ty, 46 * scale * (0.8 + 0.5 * nxt()), nxt)]
+            x += step * (0.7 + 0.6 * nxt())
+        g.append("</g>")
+        return g
+
+    water = [f'<path d="M{_f(x0)},{_f(base + dy)} h{_f(lw)}" stroke="#000" stroke-opacity=".35" stroke-width="3" '
+             f'stroke-linecap="round"/>'
+             for x0, dy, lw in ((nxt() * w, 6 + nxt() * 14, 60 + nxt() * 160) for _ in range(int(w / 55)))]
+    floats = []
+    for _ in range(int(w / 140)):
+        floats += _lotus_pad(nxt() * w, base - 6 + nxt() * 10, 34 + nxt() * 30, nxt)
+    body = (layer(0.62, 58, 0.45, 0.72) + floats + layer(1.0, 92, 1.0, 1.0)
+            + ['<g fill="none">', *water, '</g>'])
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" width="{w:.0f}" '
+            f'height="{h:.0f}">' + "".join(body) + "</svg>")
+
+
+KAMAL_TALAI_PROFILES = {
+    # centre 2560×768: tall at the outer edges, low behind Thakorji (axis) and under the title, rising around
+    # Swamishri's window — a V that points to the darshan.
+    "kamal-talai-center.svg": (2560, 768, [(0, .58), (.045, .46), (.09, .12), (.33, .12), (.39, .44), (.44, .26),
+                                            (.5, .16), (.56, .26), (.63, .44), (.68, .24), (.84, .24), (.93, .5),
+                                            (1, .6)]),
+    # side 1900×1080: tall around the darshan window (left third), low under the title column, rising at the edge.
+    "kamal-talai-side.svg": (1900, 1080, [(0, .5), (.08, .44), (.14, .2), (.34, .2), (.41, .42), (.47, .2),
+                                           (.9, .18), (1, .42)]),
+}

@@ -68,6 +68,16 @@ scripts/bapsla library stats
 ```
 Daily refresh (cron, macOS): `crontab -e` → `30 7 * * * /path/to/BapslaScreen/scripts/daily-sync.sh`.
 
+## 6b. Real mandirs (for "the mandir" in designs)
+```bash
+scripts/bapsla mandir list                      # registered BAPS mandirs (from baps.org Global Network)
+scripts/bapsla mandir fetch                     # download their official photos (local only)
+scripts/bapsla mandir add-view los-angeles front /path/to/front.png --symmetric --white-bg   # optional front view
+scripts/bapsla mandir silhouette los-angeles --view front                                     # check the silhouette
+```
+Designs use them with a `{"mandir": "<id>"}` slot or `options.mandir` (+ `options.mandir_view`). Without the
+optional view photo the main photo is used and QA warns `mandir-view`.
+
 ## 7. Your first design — thinking first
 ```bash
 # 1) spec + concept scaffold
@@ -92,7 +102,17 @@ Open the folder in VS Code with GitHub Copilot. The workspace provides:
 - **Agents** (`.github/agents/`): start with `studio-coordinator` ("screens for this Sunday").
 - **Prompts** (`.github/prompts/`) and the `bapsla-screen` extension tools.
 
-## 9. Canva (optional)
+## 9. AI environment assets (optional)
+Generated skies, clouds, textures and pichwai pattern grounds (never likenesses) use OpenAI GPT Image:
+```bash
+export OPENAI_API_KEY=sk-...            # in your shell profile only — never commit it
+scripts/bapsla env generate indigo-dusk --kind sky --prompt "deep indigo dusk sky with faint warm horizon glow"
+open assets/environment/indigo-dusk.png  # look at it
+scripts/bapsla env approve indigo-dusk --by "<your name>"
+```
+Generated files stay local (git-ignored). See `.github/skills/image-finishing/SKILL.md` for the guardrails.
+
+## 10. Canva (optional)
 `.vscode/mcp.json` registers the official Canva connector (`https://mcp.canva.com/mcp`). VS Code: *MCP: List
 Servers → canva → Start* and approve the sign-in. If sign-in fails, log in at canva.com in a browser and upload the
 rendered PNGs manually (see `.github/skills/canva-screen-publish/SKILL.md`).

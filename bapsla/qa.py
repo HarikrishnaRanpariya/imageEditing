@@ -65,6 +65,55 @@ def band_luma(png: str, bottom_pct: float, width_pct: float | None = None) -> fl
         return round(ImageStat.Stat(band).mean[0] / 255, 3)
 
 
+def _protected_unchanged(s: dict) -> list[dict]:
+    """Devotional guard: finishing must not change a single pixel inside a protected rectangle (darshan photo,
+    murti window, official artwork). Compares the finished master with its un-finished `.raw.png`."""
+    png = ROOT / s["png"]
+    raw = png.with_suffix(".raw.png")
+    rects = [r for r in (s.get("protect") or []) if not (len(r) > 4 and r[4])]
+    if not raw.exists() or not rects:
+        return []
+    import numpy as np
+    with Image.open(png) as a, Image.open(raw) as b:
+        fa, fb = np.asarray(a.convert("RGB")), np.asarray(b.convert("RGB"))
+    if fa.shape != fb.shape:
+        return [_c("warn", "protected", "finished and raw renders differ in size", s["position"])]
+    h, w = fa.shape[:2]
+    changed = total = 0
+    for x, y, rw, rh in (r[:4] for r in rects):
+        sl = (slice(max(0, y), min(h, y + rh)), slice(max(0, x), min(w, x + rw)))
+        d = np.any(fa[sl] != fb[sl], axis=2)
+        changed += int(d.sum()); total += d.size
+    if changed:
+        return [_c("fail", "protected", f"finishing changed {changed} of {total} protected darshan/artwork pixels",
+                   s["position"])]
+    return [_c("pass", "protected", f"{total} protected darshan/artwork pixels untouched by finishing", s["position"])]
+
+
+def _shown_area(slot: dict) -> float:
+    """Area the photo actually occupies on screen (contain/card fits draw smaller than their box)."""
+    box = slot.get("box") or [0, 0]
+    bw, bh = box[0], box[1]
+    iw, ih = slot.get("width") or 0, slot.get("height") or 0
+    if slot.get("fit") in ("contain", "card") and iw and ih:
+        k = min(bw / iw, bh / ih)
+        return iw * k * ih * k
+    return bw * bh
+
+
+def _murti_scale(s: dict) -> list[dict]:
+    """Devotional rule: Thakorji (murti) is never shown smaller than a photo of the guru on the same screen."""
+    slots = [v for v in s["slots"].values() if v.get("source") not in ("none", "missing", None)]
+    murti = [_shown_area(v) for v in slots if v.get("role") == "thakorji"]
+    guru = [_shown_area(v) for v in slots if v.get("role") == "guru"]
+    if not murti or not guru or not all(murti + guru):
+        return []
+    if max(murti) < 0.97 * max(guru):
+        return [_c("fail", "murti-scale", f"Thakorji is shown smaller ({max(murti):.0f} px²) than the guru photo "
+                   f"({max(guru):.0f} px²) - enlarge the murti window or reduce the guru window", s["position"])]
+    return [_c("pass", "murti-scale", "Thakorji shown at least as large as the guru photo", s["position"])]
+
+
 def check(spec: dict, screens: list[dict], slides: list[dict] | None = None) -> dict:
     out: list[dict] = []
     category = spec.get("category", "sabha")
@@ -78,6 +127,7 @@ def check(spec: dict, screens: list[dict], slides: list[dict] | None = None) -> 
             else:
                 out.append(_c("pass", "dimensions", f"{s['width']}x{s['height']}", pos))
         lumas[pos] = _luma(s["png"])
+        out.extend(_protected_unchanged(s))
         if lumas[pos] < 0.06:
             out.append(_c("warn", "brightness", f"very dark ({lumas[pos]}) - may look muddy on LED", pos))
         elif lumas[pos] > 0.75:
@@ -86,6 +136,10 @@ def check(spec: dict, screens: list[dict], slides: list[dict] | None = None) -> 
         for w in s.get("warnings") or []:
             if "not telecast-safe" in w:
                 out.append(_c("fail", "telecast", w + " - choose a telecast-safe layout", pos))
+            if w.startswith("capture-size"):
+                out.append(_c("warn", "capture", w, pos))
+            if w.startswith("mandir view fallback"):
+                out.append(_c("warn", "mandir-view", w + " - used the main photo; `scripts/bapsla mandir add-view`", pos))
         if s.get("telecast_pct"):
             centre = s.get("telecast_shape") == "center"
             lum = band_luma(s["png"], s["telecast_pct"], s.get("telecast_width_pct") if centre else None)
@@ -115,6 +169,9 @@ def check(spec: dict, screens: list[dict], slides: list[dict] | None = None) -> 
                 out.append(_c("info", "resolution", f"slot '{name}' enlarged x{scale} (Lanczos-resampled + sharpened)", pos))
             if src == "file" and not slot.get("authentic_source"):
                 out.append(_c("warn", "authenticity", f"slot '{name}' uses an external file - confirm it is an authentic BAPS photo", pos))
+            if slot.get("provenance") == "web-fallback":
+                out.append(_c("warn", "provenance", f"slot '{name}' used the ~600 px web copy because the original could "
+                              "not be downloaded - re-render online for the full-size original", pos))
             if slot.get("fit") == "cover" and s["layout"] == "side/darshan" and slot.get("faces"):
                 # Would a face sit under the caption band (bottom 30%)?
                 bw, bh = slot["box"]
@@ -128,6 +185,8 @@ def check(spec: dict, screens: list[dict], slides: list[dict] | None = None) -> 
                         break
 
     center = [s for s in screens if s["position"] == "center"] or screens[:1]
+    for s in screens:
+        out.extend(_murti_scale(s))
     focus_hit = any(_subjects(slot) & FOCUS for s in center for slot in s["slots"].values())
     if spec.get("brand") and not focus_hit:
         focus_level = "info"
@@ -188,6 +247,8 @@ def check(spec: dict, screens: list[dict], slides: list[dict] | None = None) -> 
     cs = concept.status(spec["id"])
     if cs["status"] == "ready":
         out.append(_c("pass", "concept", "design concept written (designs/<id>/concept.md)"))
+    elif cs["status"] == "missing":  # designs from before the concept-first process
+        out.append(_c("info", "concept", "no design concept yet - `scripts/bapsla design concept <id>` to start one"))
     else:
         out.append(_c("warn", "concept", f"design concept {cs['status']}"
                       + (f" ({cs['todos']} TODOs)" if cs["todos"] else "")

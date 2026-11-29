@@ -49,6 +49,7 @@ filter / pymatting, grain match, LED levels).
 | Figma MCP https://github.com/figma/mcp-server-guide | – | Only if the team adopts Figma |
 | Photoshop MCP https://github.com/alisaitteke/photoshop-mcp · Photopea MCP https://github.com/attalla1/photopea-mcp-server | MIT | Skip in unattended agents (script execution); our layered PSD export opens in Photoshop/Photopea |
 | ComfyUI / image-generation MCPs | – | **Never** for Bhagwan or the Gurus (devotional rule) |
+| OpenAI GPT Image (`bapsla env generate`) | API | Environment-only assets (sky, clouds, water, textures, pattern grounds, ornament studies) with blocklist + face check + human approval |
 | ImageMagick MCPs | – | Skip (published command-injection advisory) |
 | blend_modes https://github.com/flrs/blend_modes | MIT | Candidate for Photoshop blend modes in finishing |
 | pymatting https://github.com/pymatting/pymatting | MIT | Candidate for cutout edge refinement |

@@ -148,6 +148,22 @@ def resolve_slot(name: str, spec_slot: dict, layout_slot: dict, box_aspect: floa
     if layout_slot.get("optional") and not spec_slot:
         out.update(source="none")
         return out
+    mandir_id = spec_slot.get("mandir") or layout_slot.get("mandir")
+    if mandir_id:
+        # A real BAPS mandir (config/mandirs.json) — never an invented building.
+        from bapsla import mandirs
+        rec_m = mandirs.get(mandir_id)
+        try:
+            path = mandirs.photo(mandir_id)
+        except Exception as e:  # offline / not yet fetched: show nothing rather than a wrong building
+            out.update(source="missing", mandir=mandir_id, error=str(e))
+            return out
+        with Image.open(path) as im:
+            w, h = im.size
+        out.update(source="mandir", mandir=mandir_id, path=str(path), width=w, height=h,
+                   focal=spec_slot.get("focal") or [0.5, 0.4], faces=[], caption=rec_m["name"],
+                   page_url=rec_m["page_url"], tags=["subject:mandir"], authentic_source=True, provenance="official")
+        return out
     file_ = spec_slot.get("file") or (None if spec_slot.get("media_id") else _portrait_file(parampara))
     if file_:
         path = (ROOT / file_) if not Path(file_).is_absolute() else Path(file_)
@@ -184,12 +200,16 @@ def resolve_slot(name: str, spec_slot: dict, layout_slot: dict, box_aspect: floa
     if draft:
         path = ROOT / rec["local_web"]
         w, h = rec["width"], rec["height"]
+        provenance = "draft-web"
     else:
         path = library.ensure_render_image(media_id)
         rec = library.get(media_id)
         with Image.open(path) as im:
             w, h = im.size
-    out.update(source="library", media_id=media_id, path=str(path), width=w, height=h,
+        single = not rec.get("full_url") or rec.get("full_url") == rec.get("web_url")
+        provenance = ("single-size" if single else
+                      "web-fallback" if media_id in library.FALLBACKS else "full")
+    out.update(source="library", media_id=media_id, path=str(path), width=w, height=h, provenance=provenance,
                focal=spec_slot.get("focal") or rec.get("focal") or [0.5, 0.38], faces=rec.get("faces") or [],
                caption=rec.get("caption", ""), date=rec.get("date"), location=rec.get("location"),
                page_url=rec.get("page_url"), web_url=rec.get("web_url"), tags=rec.get("tags") or [],
@@ -197,22 +217,33 @@ def resolve_slot(name: str, spec_slot: dict, layout_slot: dict, box_aspect: floa
     return out
 
 
+PLATE_VERSION = 4  # bump when plates.window_plate changes (cache key)
+RESAMPLE_VERSION = 3  # bump when the resampling recipe changes (part of every derivative's cache key)
+
+
 def resample_for_box(path: Path, w: int, h: int, box_w: float, box_h: float, fit: str) -> Path:
-    """Pre-resample photos that must be enlarged (Photoshop 'Bicubic Smoother'-style): Lanczos to the exact
-    displayed size + a light unsharp mask, instead of the browser's soft bilinear stretch. Pure resampling —
-    no AI, no change to the likeness. Cached by size."""
+    """Prepare a photo at the exact displayed size so Chrome never resamples it: Lanczos for enlargement
+    (Photoshop 'Bicubic Smoother'-style + a light unsharp mask) and for reduction (Chrome's own downscale is
+    softer and can alias jewellery/jali detail). Converted to sRGB, written lossless (PNG). Pure resampling — no AI,
+    no change to the likeness. Cached by source identity + target size + recipe version."""
+    import hashlib
+    from bapsla.colour import save_png, to_srgb
     scale = _scale_needed(w, h, box_w, box_h, fit)
-    if scale <= 1.05:
+    if 0.98 <= scale <= 1.02:
         return path
-    tw, th = round(w * scale), round(h * scale)
-    out = config.CACHE / "resampled" / f"{path.stem}_{tw}x{th}.jpg"
-    if not out.exists() or out.stat().st_mtime < path.stat().st_mtime:
+    tw, th = max(1, round(w * scale)), max(1, round(h * scale))
+    st = path.stat()
+    key = hashlib.sha1(f"{path.resolve()}|{st.st_size}|{st.st_mtime_ns}|{RESAMPLE_VERSION}".encode()).hexdigest()[:10]
+    out = config.CACHE / "resampled" / f"{path.stem}_{tw}x{th}_{key}.png"
+    if not out.exists():
         from PIL import ImageFilter
         out.parent.mkdir(parents=True, exist_ok=True)
         with Image.open(path) as im:
-            big = im.convert("RGB").resize((tw, th), Image.Resampling.LANCZOS)
-        big = big.filter(ImageFilter.UnsharpMask(radius=1.2 * scale, percent=45, threshold=3))
-        big.save(out, "JPEG", quality=94)
+            src = to_srgb(im, keep_alpha=True)  # transparent PNGs (portraits, cutouts) keep their alpha
+        big = src.resize((tw, th), Image.Resampling.LANCZOS, reducing_gap=3.0 if scale < 1 else None)
+        if scale > 1.05:
+            big = big.filter(ImageFilter.UnsharpMask(radius=min(2.0, 0.8 * scale), percent=40, threshold=3))
+        save_png(big, out, compress_level=3)
     return out
 
 
@@ -240,7 +271,7 @@ def _apply_plate(res: dict, p: dict, bw: int, bh: int, draft: bool) -> None:
     except Exception as e:  # rembg unavailable: keep the plain photo
         res["plate_info"] = {"error": str(e)}
         return
-    out = config.CACHE / "plates" / f"{res['media_id']}_{bw}x{bh}_{p['baseline_frac']:.3f}_{p['crown_frac']:.3f}.jpg"
+    out = config.CACHE / "plates" / f"{res['media_id']}_{bw}x{bh}_{p['baseline_frac']:.3f}_{p['crown_frac']:.3f}_v{PLATE_VERSION}.png"
     region = None
     if p.get("art_file"):
         region = plates.art_region(Path(p["art_file"]), tuple(p["art_box"]), p.get("scale", 1.0))
@@ -477,6 +508,23 @@ def render_screen(spec: dict, screen: dict, used: list[str], draft: bool) -> dic
     _apply_text(ctx, s_spec)
     if opts.get("mirror"):
         ctx["body_class"] = "mirror"
+    mandir_id = opts.get("mandir")  # (spec["mandir"] means the murti-darshan source mandir — not this)
+    if mandir_id:
+        # Scenic layouts draw "the mandir": use the REAL one's silhouette (traced from its official photo) + its name.
+        # Any failure (offline, optional deps, view photo not on this machine) falls back, never breaks the render.
+        from bapsla import mandirs
+        try:
+            try:
+                ctx["mandir_mask"] = mandirs.silhouette(mandir_id, opts.get("mandir_view")).resolve().as_uri()
+            except Exception as e:
+                if not opts.get("mandir_view"):
+                    raise
+                ctx["mandir_mask"] = mandirs.silhouette(mandir_id).resolve().as_uri()
+                ctx.setdefault("_warnings", []).append(f"mandir view fallback: {e}")
+            ctx["mandir_name"] = mandirs.get(mandir_id)["name"]
+        except Exception as e:
+            ctx.setdefault("_warnings", []).append(f"mandir view fallback: real mandir unavailable ({e}); "
+                                                   "generic decorative skyline used, unnamed")
     quote_meta = _quote_ctx(ctx, s_spec.get("quote"))
     kirtan_meta = _kirtan_ctx(ctx, spec)
     warnings = _layout_ctx(layout_id, ctx, spec, screen, s_spec)
@@ -556,6 +604,8 @@ def render_screen(spec: dict, screen: dict, used: list[str], draft: bool) -> dic
         label = ((s_spec.get("slots") or {}).get(slot) or {}).get("label")
         if label:
             ctx[f"{slot}_label"] = label
+        if res.get("source") == "mandir":
+            ctx[f"{slot}_mandir_name"] = res.get("caption", "")  # a shown mandir is always named correctly
         slot_info[slot] = {**{k: v for k, v in res.items() if k != "path"}, "path": rel(res["path"]) if res.get("path") else None,
                            "box": [bw, bh], **info}
 
@@ -564,6 +614,7 @@ def render_screen(spec: dict, screen: dict, used: list[str], draft: bool) -> dic
     text_qa, warn2, protect = _write_and_shoot(out_dir, pos, tpl, ctx, png, screen)
     look = s_spec.get("look") or spec.get("look")
     finish = None
+    png.with_suffix(".raw.png").unlink(missing_ok=True)  # a stale raw from an earlier look would mislead QA
     if look and look != "none":
         from bapsla import finishing
         finish = finishing.apply_look(png, look, protect)
@@ -573,7 +624,7 @@ def render_screen(spec: dict, screen: dict, used: list[str], draft: bool) -> dic
             "slots": slot_info, "text_qa": text_qa, "quote": quote_meta, "kirtan": kirtan_meta,
             "telecast_pct": ctx.get("telecast_pct"), "telecast_shape": spec.get("telecast_shape", "band"),
             "telecast_width_pct": spec.get("telecast_width_pct", 46), "mirror": bool(opts.get("mirror")),
-            "finish": finish, "protect": protect, "warnings": warnings + warn2, "_ctx": ctx, "_tpl": str(tpl)}
+            "finish": finish, "protect": protect, "warnings": warnings + warn2 + ctx.get("_warnings", []), "_ctx": ctx, "_tpl": str(tpl)}
 
 
 def _write_and_shoot(out_dir: Path, name: str, tpl: Path, ctx: dict, png: Path, screen: dict) -> tuple[list, list]:
@@ -581,7 +632,8 @@ def _write_and_shoot(out_dir: Path, name: str, tpl: Path, ctx: dict, png: Path, 
     build.mkdir(parents=True, exist_ok=True)
     html_path = build / f"{name}.html"
     html_path.write_text(templating.render_file(tpl, ctx), encoding="utf-8")
-    warnings = screenshot(html_path, png, screen["width"], screen["height"])
+    warnings = screenshot(html_path, png, screen["width"], screen["height"],
+                          supersample=int(screen.get("supersample", 1)))
     dom = dump_dom(html_path, screen["width"], screen["height"])
     m = _PROTECT.search(dom)
     protect = json.loads(htmllib.unescape(m.group(1))) if m else []
@@ -629,7 +681,8 @@ def preview(design_id: str, screens_out: list[dict]) -> Path:
         canvas.paste(im, (x, (H - im.height) // 2))
         x += im.width + gap
     out = design_dir(design_id) / "preview.png"
-    canvas.save(out)
+    from bapsla.colour import save_png
+    save_png(canvas, out)
     return out
 
 
@@ -677,9 +730,8 @@ def render_extras(spec: dict) -> list[dict]:
 
 
 def render(design_id: str, draft: bool = False, animate: bool | None = None) -> dict:
-    from bapsla import qa, concept
+    from bapsla import qa
     spec = load_spec(design_id)
-    concept.ensure(spec)
     venue_screens = config.venue_screens(spec.get("venue"))
     used: list[str] = list((spec.get("exclude_media_ids") or []))
     outs: list[dict] = []
@@ -708,8 +760,12 @@ def render(design_id: str, draft: bool = False, animate: bool | None = None) -> 
         from bapsla import motion
         center = next((o for o in outs if o.get("kind") == "center"), None)
         if center:
-            animation = motion.animate(spec, center, fps=spec.get("fps", 12), seconds=spec.get("loop_seconds", 4))
+            animation = motion.animate(spec, center, fps=spec.get("fps", 24), seconds=spec.get("loop_seconds", 4))
     report = qa.check(spec, outs, slides + extras)
+    if animation and animation.get("protected_px_changed"):
+        report["checks"].append({"level": "fail", "check": "motion-protected", "screen": "center",
+                                 "message": f"animation moved {animation['protected_px_changed']} protected darshan px"})
+        report["status"] = "fail"
     deliverables = {}
     if not draft:
         from bapsla import deliver

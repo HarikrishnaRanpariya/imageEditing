@@ -32,6 +32,14 @@ QA warns until every TODO is replaced. Like a painter who can explain each strok
 - **Rejected ideas** — and why; this is the team's memory.
 See `designs/sample-suvarna/concept.md` for a complete example.
 
+## 1b. Modern, faithfully
+"Modern" is a design language — Swiss grid, generous space, contemporary type, light, material — applied **around**
+unchanged truths. Real mandirs only (`scripts/bapsla mandir list`: official photos from the BAPS Global Network, or
+`mandir silhouette <id>` traced from them), murtis and gurus as authentic photos only, sampradaya facts and
+scripture exact. Full rule: `.github/instructions/satsang-content.instructions.md` → "Modern changes the design,
+never the faith". Every concept ends with a filled **Faithfulness check** (sources of every mandir, murti, guru
+photo and text).
+
 ## 2. Token plan (write it, then review it)
 4–6 named colours with hex (deep ground, gold dark/mid/light, ivory text, one festival accent) · type roles
 (Gujarati display, English companion, label) with a scale (e.g. 1 : 1.618) · grid (centre: symmetric wings around

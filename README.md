@@ -39,8 +39,12 @@ In Copilot, just ask the **studio-coordinator** agent (or `/studio`); a prompt h
 ## Finishing (Photoshop-style, darshan photos always protected)
 `--look temple-glow | cinematic | festive-sparkle | soft-matte | moonlight | brand-clean | none` — masked
 adjustment-layer stacks (`config/looks.json`). `--center center/cutout-duo --side side/cutout` = background-removed
-Thakorji/Swamishri (team's Canva style) with a quality gate. Enlarged photos are Lanczos-resampled + sharpened.
+Thakorji/Swamishri (team's Canva style) with a quality gate. Photos are prepared at their exact displayed size
+(Lanczos, lossless, sRGB-managed) and QA fails if finishing changes a single protected darshan pixel.
 Final renders also write `layered/*.psd` (Photoshop / Photopea / Affinity / GIMP) and `profiles/{projector,stream}/`.
+Optional AI **environment** assets (skies, textures, pattern grounds — never likenesses):
+`scripts/bapsla env generate <id> --kind sky --prompt "…"` → review → `scripts/bapsla env approve <id>` (needs
+`OPENAI_API_KEY`).
 
 ## One command per event category (online or `--offline`)
 ```bash

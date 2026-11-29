@@ -32,6 +32,9 @@ Registry: `templates/layouts.json` · HTML: `templates/<kind>/<name>.html` · Pa
 | `side/background-focus` / `side/background-panorama` | side | `art` | Artwork cropped to figures / full panorama band. |
 | `side/pro-title` / `side/slide-background` | side | optional `photo` / — | Brand card / empty slide backgrounds for decks. |
 | `side/murti` | side | `hero` murti | Murti in a generated singhasan. |
+| `center/modern-architectural` | center | `thakorji` + `mandir` + `guru` | "Mandir in the Light": Swiss-grid triptych — Thakorji (widest) · the REAL mandir's official photo (`mandir` slot, named on screen) · Swamishri (narrower). |
+| `center/sandhya` options | center | — | `options.mandir: "<id>"` draws the REAL mandir's silhouette (traced massing + drawn kalash/dhaja, named at the waterline); `options.mandir_view: "front"` uses a registered front elevation. |
+| `center/kamal-talai` / `side/kamal-talai` | center / side | `thakorji` + `guru` / `photo` | Lotus-pond pichwai on indigo: gold line lotus pond (`ornaments.kamal_talai`, V-shaped height profile pointing to the darshan), ruled gold border, gilt jharokha windows (Swamishri at 80 % of Thakorji). Example + full concept: `designs/sample-kamal-talai/`. |
 
 Any side layout can be shown mirrored with `options.mirror: true`; categories set the right screen to
 `{"same_as": "left"}` which renders the left content mirrored.

@@ -17,6 +17,7 @@ from bapsla.config import LIBRARY, LIBRARY_DB, LIBRARY_IMAGES, rel
 
 STICKY_TAG_PREFIXES = ("source:", "shrine:", "mandir:")
 RENDER_MAX_PX = 3200  # long edge kept for render-ready derivatives of full-size photos
+FALLBACKS: set[str] = set()  # media ids that fell back to web-size in this process (provenance for QA)
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS pages (
@@ -182,15 +183,20 @@ def ensure_render_image(media_id: str, keep_original: bool = False) -> Path:
     try:
         net.download(rec["full_url"], orig)
         src = orig
+        FALLBACKS.discard(media_id)
     except Exception:
         # Offline or full-size unavailable: use the web-size image for this render only. It is not cached as
-        # the render copy, so the next online render still upgrades to the full-size original.
+        # the render copy, so the next online render still upgrades to the full-size original. The fallback is
+        # recorded so QA can flag a "final" render that is not using the original.
+        FALLBACKS.add(media_id)
         return LIBRARY.parent / rec["local_web"]
+    from bapsla.colour import srgb_icc, to_srgb
     with Image.open(src) as im:
-        im = ImageOps.exif_transpose(im).convert("RGB")
+        im = to_srgb(ImageOps.exif_transpose(im))  # ICC → sRGB (colour-space conversion only, never a grade)
         im.thumbnail((RENDER_MAX_PX, RENDER_MAX_PX), Image.Resampling.LANCZOS)
         out.parent.mkdir(parents=True, exist_ok=True)
-        im.save(out, "JPEG", quality=92, optimize=True)
+        # 4:4:4 chroma (no subsampling) so saffron/red vastra edges and jewellery stay crisp
+        im.save(out, "JPEG", quality=95, subsampling=0, optimize=True, icc_profile=srgb_icc())
     if src == orig and not keep_original:
         orig.unlink(missing_ok=True)
     with db() as con:

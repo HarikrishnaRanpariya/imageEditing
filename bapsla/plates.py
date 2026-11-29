@@ -233,8 +233,22 @@ def window_plate(src: Path, mask: np.ndarray, box_w: int, box_h: int, baseline_f
                              (0, 0), 0.6)
     mid = 1 - np.abs(plate.mean(axis=2, keepdims=True) / 127.5 - 1)  # grain lives in the midtones
     plate = plate + noise[..., None] * (0.5 + 0.5 * mid) * env
+    # Keep: every environment effect above (floor shadow, occlusion, mist, grain, black floor) is approximate around
+    # the subject, so the murti's own pixels — its tight silhouette with holes filled (white vastra), from the crown
+    # down to the feet line — are restored exactly from the resampled photo, with a 1–2 px inward anti-aliased edge.
+    if cw > 0 and ch > 0:
+        tight = (np.asarray(Image.fromarray(mask).resize((W, H), Image.Resampling.BILINEAR)) > 128).astype(np.uint8) * 255
+        ff = cv2.copyMakeBorder(tight, 1, 1, 1, 1, cv2.BORDER_CONSTANT, value=0)  # fill always starts outside
+        cv2.floodFill(ff, np.zeros((H + 4, W + 4), np.uint8), (0, 0), 255)
+        tight = cv2.bitwise_or(tight, cv2.bitwise_not(ff[1:-1, 1:-1]))
+        keep = cv2.GaussianBlur(cv2.erode(tight, np.ones((3, 3), np.uint8)), (0, 0), 1.0).astype(np.float32) / 255
+        keep = np.where(tight > 0, np.maximum(keep, (cv2.erode(tight, np.ones((5, 5), np.uint8)) > 0) * 1.0), keep)
+        kk = keep[sy0:sy0 + ch, sx0:sx0 + cw] * (yy[dy0:dy0 + ch, dx0:dx0 + cw] <= feet_y + 2)
+        kk = kk[..., None]
+        plate[dy0:dy0 + ch, dx0:dx0 + cw] = big[sy0:sy0 + ch, sx0:sx0 + cw] * kk + plate[dy0:dy0 + ch, dx0:dx0 + cw] * (1 - kk)
     out.parent.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(np.clip(plate, 0, 255).astype(np.uint8)).save(out, quality=94)
+    from bapsla.colour import save_png
+    save_png(Image.fromarray(np.clip(plate + 0.5, 0, 255).astype(np.uint8)), out, compress_level=3)  # lossless
     return {"scale": round(k, 3), "subject_px": [round((x1 - x0) * k), round((y1 - y0) * k)],
             "crown_y": round(oy + y0 * k), "feet_y": round(oy + y1 * k)}
 

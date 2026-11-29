@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- center/kamal-talai: "lotus pond pichwai". Indigo cloth ground with a ruled gold border; gold line-drawn lotus
+     pond (assets/ornaments/kamal-talai-center.svg) rising from a water band — tall at the wings, low behind the
+     darshan, so the stems point to it. Thakorji in a large gilt jharokha on the axis; Swamishri in the same
+     jharokha at 80 % in the right wing (murti never smaller); title inscribed on the left wing. One warm light
+     per darshan; the gold brightens toward them. -->
+<html><head><meta charset="utf-8"><style>
+{{> partials/base.css}}
+.ground { position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, transparent 0%, transparent 74%, color-mix(in srgb, var(--bg3) 55%, transparent) 100%),
+    radial-gradient(ellipse 60% 90% at 50% 0%, var(--bg2) 0%, var(--bg1) 85%); }
+svg.fx { position:absolute; left:0; top:0; width:2560px; height:768px; }
+.grain { opacity:.2; mix-blend-mode:overlay; }
+/* one warm light per darshan */
+.glow { position:absolute; border-radius:50%; pointer-events:none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 30%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 9%, transparent) 42%, transparent 70%); }
+/* the pond: gold as a material, brightest near the darshan (radial falloff intersected with the motif mask) */
+.pond { position:absolute; inset:0; pointer-events:none;
+  background: linear-gradient(180deg, var(--accent2) 0%, var(--accent) 48%, color-mix(in srgb, var(--accent) 55%, var(--bg1)) 100%);
+  -webkit-mask: url("{{assets}}/ornaments/kamal-talai-center.svg") 0 0 / 100% 100% no-repeat,
+    radial-gradient(ellipse 70% 120% at 50% 100%, #000 30%, rgba(0,0,0,.55) 75%, rgba(0,0,0,.35) 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect; opacity:.92; }
+.water { position:absolute; left:0; right:0; top:742px; height:2px; opacity:.5;
+  background: linear-gradient(90deg, transparent, var(--accent) 20%, var(--accent2) 50%, var(--accent) 80%, transparent); }
+/* pichwai border: ruled double gold keyline */
+.border { position:absolute; pointer-events:none; border:4px solid color-mix(in srgb, var(--accent) 75%, transparent); }
+.border.inner { border-width:3px; border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+/* gilt jharokha windows (crop + frame only — nothing over a murti or face) */
+.photo[data-slot="thakorji"], .photo[data-slot="guru"] {
+  -webkit-mask: url("{{assets}}/ornaments/jharokha-window.svg") 0 0 / 100% 100% no-repeat; }
+.photo .ph-bg { display:none; }
+.jh-depth { position:absolute; pointer-events:none;
+  background: radial-gradient(ellipse 72% 64% at 50% 48%, transparent 60%, rgba(0,0,0,.5) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.28) 0%, transparent 16%, transparent 82%, rgba(0,0,0,.4) 100%);
+  -webkit-mask: url("{{assets}}/ornaments/jharokha-window.svg") 0 0 / 100% 100% no-repeat; }
+.jh-shadow { position:absolute; filter: drop-shadow(0 26px 44px rgba(0,0,0,.75)); }
+.jh-shadow > div { position:absolute; inset:0; background: var(--bg1);
+  -webkit-mask: url("{{assets}}/ornaments/jharokha-window.svg") 0 0 / 100% 100% no-repeat; }
+.jh-frame { position:absolute; pointer-events:none;
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 45%, transparent)) drop-shadow(0 4px 6px rgba(0,0,0,.6)); }
+.jh-frame > div { position:absolute; inset:0; background: var(--gold);
+  -webkit-mask: url("{{assets}}/ornaments/jharokha-frame.svg") 0 0 / 100% 100% no-repeat; }
+/* title inscribed on the left wing */
+.copy { position:absolute; left:250px; top:70px; width:720px; height:440px; z-index:6; display:flex;
+  flex-direction:column; justify-content:center; align-items:flex-start; text-align:left; }
+.kicker { display:flex; align-items:center; gap:18px; font-family:"Noto Serif Gujarati", serif; font-weight:500;
+  font-size:30px; color:var(--muted); white-space:nowrap; }
+.kicker .bar { width:70px; height:3px; background:var(--accent); }
+.headline { font-size:168px; width:700px; max-height:236px; margin-top:2px; }
+.english { font-family:"Cinzel", serif; font-weight:600; font-size:48px; letter-spacing:.3em; color:var(--text);
+  white-space:nowrap; max-width:700px; margin-top:-10px; }
+.date { margin-top:24px; padding-right:6px; font-size:31px; letter-spacing:.22em; color:var(--accent2); display:flex;
+  align-items:center; gap:18px; max-width:700px; white-space:nowrap; }
+.date::before { content:""; width:13px; height:13px; transform:rotate(45deg); background:var(--accent); flex:none; }
+</style></head><body class="{{body_class}}">
+{{> partials/runtime.html}}
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="4"/>
+    <feColorMatrix type="saturate" values="0"/></filter>
+</defs></svg>
+<div class="canvas">
+  <div class="ground"></div>
+  <!-- paper grain textures the ground only — never the darshan photos -->
+  <svg class="fx grain" viewBox="0 0 2560 768"><rect width="2560" height="768" filter="url(#paper)"/></svg>
+  <div class="glow" style="left:880px;top:-60px;width:800px;height:800px"></div>
+  <div class="glow" style="left:1690px;top:130px;width:500px;height:500px;opacity:.8"></div>
+  <div class="pond"></div>
+  <div class="water"></div>
+
+  <!-- Thakorji: jharokha window 410×560 on the axis (frame padded 40/96/40 of the 440×600 master) -->
+  <div class="jh-shadow" style="left:1075px;top:96px;width:410px;height:560px"><div></div></div>
+  {{> partials/rect-photo.html slot=thakorji x=1075 y=96 w=410 h=560}}
+  <div class="jh-depth" style="left:1075px;top:96px;width:410px;height:560px"></div>
+  <div class="jh-frame" style="left:1038px;top:6px;width:484px;height:687px"><div></div></div>
+
+  <!-- Swamishri: the same jharokha at 80 %, same baseline -->
+  <div class="jh-shadow" style="left:1781px;top:208px;width:328px;height:448px"><div></div></div>
+  {{> partials/rect-photo.html slot=guru x=1781 y=208 w=328 h=448}}
+  <div class="jh-depth" style="left:1781px;top:208px;width:328px;height:448px"></div>
+  <div class="jh-frame" style="left:1751px;top:136px;width:388px;height:550px"><div></div></div>
+
+  <div class="copy">
+    <div class="kicker"><span class="bar"></span>॥ શ્રી સ્વામિનારાયણો વિજયતે ॥</div>
+    {{#if title_gu}}<div class="t-gu-display gold headline" data-fit data-min="96">{{title_gu}}</div>{{/if}}
+    {{#if title}}<div class="english" data-fit data-min="34">{{title}}</div>{{/if}}
+    {{#if date_text}}<div class="t-meta date" data-fit data-min="30">{{date_text}}</div>{{/if}}
+  </div>
+
+  <div class="border" style="left:18px;top:18px;right:18px;bottom:18px"></div>
+  <div class="border inner" style="left:30px;top:30px;right:30px;bottom:30px"></div>
+  <div class="vignette" style="background: radial-gradient(ellipse 80% 100% at 50% 45%, transparent 62%, rgba(0,0,0,.45) 100%)"></div>
+</div>
+</body></html>

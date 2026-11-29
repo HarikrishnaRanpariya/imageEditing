@@ -118,6 +118,118 @@ class ConceptTest(unittest.TestCase):
             self.assertEqual(concept.status("t-diwali"), {"status": "ready", "todos": 0})
 
 
+class QualityPipelineTest(unittest.TestCase):
+    def test_finishing_never_touches_protected_pixels_even_with_sharpen(self):
+        import tempfile
+        from bapsla import finishing
+        rng = np.random.default_rng(3)
+        img = rng.integers(0, 255, (200, 300, 3), dtype=np.uint8)
+        with tempfile.TemporaryDirectory() as d:
+            png = Path(d) / "s.png"
+            Image.fromarray(img).save(png)
+            finishing.apply_look(png, "temple-glow", [[100, 50, 80, 90]])
+            with Image.open(png) as im:
+                out = np.asarray(im.convert("RGB"))
+                self.assertTrue(im.info.get("icc_profile"))  # tagged sRGB
+        self.assertTrue(np.array_equal(out[50:140, 100:180], img[50:140, 100:180]))
+        self.assertFalse(np.array_equal(out[:40], img[:40]))  # the environment was finished
+
+    def test_env_generation_refuses_likenesses_and_starts_unapproved(self):
+        import io, tempfile
+        from unittest import mock
+        from bapsla import genart
+        for bad in ("Mahant Swami Maharaj in clouds", "a murti of Ghanshyam", "golden text Jay Swaminarayan",
+                    "crowd of devotees"):
+            with self.assertRaises(genart.GuardrailError):
+                genart.check_prompt("sky", bad)
+        with self.assertRaises(genart.GuardrailError):
+            genart.check_prompt("portrait", "sunset")
+        with self.assertRaises(genart.GuardrailError):
+            genart.approve("../../config/mandirs")  # no path traversal through asset ids
+        buf = io.BytesIO()
+        Image.new("RGB", (64, 48), (20, 30, 90)).save(buf, "PNG")
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(genart, "ENV_DIR", Path(d)), \
+                mock.patch.object(genart.history, "record"), mock.patch.object(genart, "_faces", return_value=0):
+            rec = genart.generate("night-sky", "sky", "deep indigo dusk sky", caller=lambda *a: buf.getvalue())
+            self.assertFalse(rec["approved"])
+            self.assertNotIn("night-sky", [r["id"] for r in genart.list_assets(approved_only=True)])
+            genart.approve("night-sky", by="test")
+            self.assertEqual([r["id"] for r in genart.list_assets(approved_only=True)], ["night-sky"])
+
+    def test_resampled_derivative_is_lossless_exact_size_and_keyed_by_source(self):
+        import tempfile
+        from unittest import mock
+        from bapsla import render
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(config, "CACHE", Path(d)):
+            a, b = Path(d) / "a" / "x.jpg", Path(d) / "b" / "x.jpg"
+            for p, c in ((a, (200, 0, 0)), (b, (0, 0, 200))):
+                p.parent.mkdir()
+                Image.new("RGB", (400, 300), c).save(p)
+            ra = render.resample_for_box(a, 400, 300, 200, 150, "cover")  # downscale is prepared too
+            rb = render.resample_for_box(b, 400, 300, 200, 150, "cover")
+            self.assertNotEqual(ra, rb)  # same stem + size, different source -> different derivative
+            self.assertEqual(ra.suffix, ".png")
+            with Image.open(ra) as im:
+                self.assertEqual(im.size, (200, 150))
+
+
+class FaithfulnessTest(unittest.TestCase):
+    def test_murti_never_shown_smaller_than_guru(self):
+        from bapsla import qa
+        def scr(mw, gw, fit="cover"):
+            return {"position": "center", "slots": {
+                "a": {"source": "library", "role": "thakorji", "box": [mw, 600], "fit": fit, "width": 600, "height": 1200},
+                "b": {"source": "library", "role": "guru", "box": [gw, 600], "fit": "cover", "width": 800, "height": 1200}}}
+        self.assertEqual(qa._murti_scale(scr(500, 460))[0]["level"], "pass")
+        self.assertEqual(qa._murti_scale(scr(400, 460))[0]["level"], "fail")
+        self.assertEqual(qa._murti_scale(scr(500, 460, fit="contain"))[0]["level"], "fail")  # contain draws it smaller
+
+    def test_real_mandir_silhouette_keeps_the_true_roofline(self):
+        from bapsla import mandirs
+        mask = np.zeros((100, 60), np.uint8)
+        mask[60:, 5:55] = 255          # body
+        mask[20:60, 28:32] = 255       # shikhar spire
+        mask[80:90, 10:20] = 0         # hole in the facade (doorway) must not cut the silhouette
+        sil = mandirs.skyline_from_mask(mask, smooth=1)
+        self.assertEqual(int(np.argmax(sil[:, 30] > 0)), 20)  # spire top preserved exactly
+        self.assertTrue((sil[60:, 5:55] > 0).all())
+        self.assertFalse((sil[:, :5] > 0).any())
+        self.assertIn("los-angeles", mandirs.registry())
+        with self.assertRaises(KeyError):
+            mandirs.get("imaginary-mandir")
+
+    def test_front_view_registration_and_symmetric_white_background_mask(self):
+        import json, shutil, tempfile
+        from unittest import mock
+        from bapsla import mandirs
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "cfg").mkdir()
+            shutil.copy(config.CONFIG / "mandirs.json", d / "cfg" / "mandirs.json")
+            img = np.full((80, 100, 3), 255, np.uint8)
+            img[40:80, 20:80] = (180, 120, 100)   # body
+            img[10:40, 45:55] = (180, 120, 100)   # central shikhar
+            img[25:40, 24:30] = (180, 120, 100)   # left tower only (photo taken slightly off-axis)
+            Image.fromarray(img).save(d / "front.png")
+            (d / "m").mkdir()
+            keep_other = d / "m" / "los-angeles-front-b1-source.png"
+            keep_other.write_bytes(b"x")
+            with mock.patch.object(config, "CONFIG", d / "cfg"), mock.patch.object(mandirs, "DIR", d / "m"), \
+                    mock.patch("bapsla.history.record"):
+                mandirs.registry.cache_clear()
+                rec = mandirs.add_view("los-angeles", "front", d / "front.png", symmetric=True, white_bg=True)
+                self.assertTrue(json.loads((d / "cfg" / "mandirs.json").read_text())["mandirs"]["los-angeles"]
+                                ["views"]["front"]["symmetric"])
+                m = mandirs._view_mask("los-angeles", "front", d / "front.png")
+                with self.assertRaises(KeyError):
+                    mandirs.photo("los-angeles", "rear")
+                self.assertTrue(keep_other.exists())  # registering "front" never deletes another view's files
+            mandirs.registry.cache_clear()
+        self.assertEqual(rec["background"], "white")
+        self.assertTrue((m[45:80, 20:80] > 0).all())
+        self.assertEqual(bool(m[30, 27]), bool(m[30, 72]))  # mirror-averaged about the building axis
+
+
 class WindowPlateTest(unittest.TestCase):
     def test_sliver_above_murti_is_ignored_and_murti_pixels_are_untouched(self):
         import tempfile
@@ -134,8 +246,11 @@ class WindowPlateTest(unittest.TestCase):
             info = plates.window_plate(src, mask, 300, 400, 0.8, 0.2, out)
             plate = np.asarray(Image.open(out).convert("RGB")).astype(int)
         self.assertAlmostEqual(info["crown_y"], 80, delta=2)  # scaled from the crown, not the sliver top
-        cy, cx = (info["crown_y"] + info["feet_y"]) // 2, 150
-        self.assertLess(np.abs(plate[cy - 5:cy + 5, cx - 5:cx + 5] - [200, 150, 100]).max(), 6)
+        # the whole murti interior (crown to feet, inset 3 px) is restored exactly, despite shadows / mist / grain
+        ys, xs = np.nonzero(np.abs(plate - [200, 150, 100]).max(axis=2) <= 30)  # where the murti landed
+        self.assertAlmostEqual(ys.min(), info["crown_y"], delta=2)
+        inner = plate[ys.min() + 3:ys.max() - 3, xs.min() + 3:xs.max() - 3]
+        self.assertLessEqual(np.abs(inner - [200, 150, 100]).max(), 1)
         self.assertLess(plate[40, 10].mean(), 60)  # shrine wall away from the murti recedes into shadow
 
 

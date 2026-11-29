@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from pathlib import Path
 import sys
 from datetime import date, timedelta
 
@@ -315,6 +316,27 @@ def cmd_research(a):
     return research.search(a.query or "")
 
 
+def cmd_mandir(a):
+    from bapsla import config as _c, mandirs
+    if a.cmd == "fetch":
+        ids = a.ids or list(mandirs.registry())
+        return {i: _c.rel(mandirs.photo(i)) for i in ids}
+    if a.cmd == "add-view":
+        return mandirs.add_view(a.id, a.view, Path(a.file), a.symmetric, a.white_bg, a.source or "")
+    if a.cmd == "silhouette":
+        return {"silhouette": _c.rel(mandirs.silhouette(a.id, a.view))}
+    return mandirs.list_all()
+
+
+def cmd_env(a):
+    from bapsla import genart
+    if a.cmd == "generate":
+        return genart.generate(a.id, a.kind, a.prompt, a.shape)
+    if a.cmd == "approve":
+        return genart.approve(a.id, a.by or "")
+    return genart.list_assets(approved_only=a.approved)
+
+
 def cmd_motifs(a):
     from bapsla import concept
     lib = concept.library()
@@ -411,6 +433,25 @@ def build_parser() -> argparse.ArgumentParser:
     des.add_parser("qa").add_argument("design_id")
     des.add_parser("concept", help="scaffold/check designs/<id>/concept.md (the thinking before the design)"
                    ).add_argument("design_id")
+    mdr = sub.add_parser("mandir", help="real BAPS mandirs (config/mandirs.json, from baps.org Global Network)"
+                         ).add_subparsers(dest="cmd", required=True)
+    mdr.add_parser("list")
+    mdr.add_parser("fetch").add_argument("ids", nargs="*")
+    s = mdr.add_parser("add-view", help="register another verified photo of a mandir (e.g. front elevation)")
+    s.add_argument("id"); s.add_argument("view"); s.add_argument("file")
+    s.add_argument("--symmetric", action="store_true", help="the view is a frontal, symmetric elevation")
+    s.add_argument("--white-bg", action="store_true", help="cut-out photo on a plain white background")
+    s.add_argument("--source", help="where the photo came from")
+    s = mdr.add_parser("silhouette", help="roofline silhouette traced from the real photo")
+    s.add_argument("id"); s.add_argument("--view", help="another verified view, e.g. front")
+    env = sub.add_parser("env", help="AI-generated ENVIRONMENT assets (skies, textures, pattern grounds) — never "
+                         "likenesses; needs OPENAI_API_KEY").add_subparsers(dest="cmd", required=True)
+    s = env.add_parser("generate"); s.add_argument("id"); s.add_argument("--prompt", required=True)
+    s.add_argument("--kind", required=True, choices=["sky", "clouds", "water", "texture", "pattern-ground",
+                                                     "ornament-study", "light"])
+    s.add_argument("--shape", default="landscape", choices=["landscape", "square", "portrait"])
+    s = env.add_parser("approve"); s.add_argument("id"); s.add_argument("--by")
+    env.add_parser("list").add_argument("--approved", action="store_true")
     s = sub.add_parser("motifs", help="creative objects, colour meanings and ideas (config/motifs.json)")
     s.add_argument("words", nargs="*", help="themes to match, e.g. diwali night darshan")
     s.add_argument("--ideas", action="store_true", help="list creative ideas only")
@@ -525,7 +566,8 @@ def main(argv: list[str] | None = None) -> int:
                 "history": cmd_history, "ornaments": cmd_ornaments, "doctor": cmd_doctor, "make": cmd_make,
                 "festival": cmd_festival, "murti": cmd_murti, "backgrounds": cmd_backgrounds, "plan": cmd_plan,
                 "run": cmd_run, "deliver": cmd_deliver, "look": cmd_look, "research": cmd_research,
-                "motifs": cmd_motifs}
+                "motifs": cmd_motifs, "env": cmd_env,
+                "mandir": cmd_mandir}
     try:
         _out(handlers[a.group](a), a.json)
     except (KeyError, ValueError, LookupError, RuntimeError, FileNotFoundError, OSError) as e:

@@ -31,28 +31,39 @@ def chrome_path() -> str:
 
 
 def _chrome(args: list[str], w: int, h: int, url: str, timeout: int = 90,
-            profile: Path | None = None) -> subprocess.CompletedProcess:
+            profile: Path | None = None, scale: int = 1) -> subprocess.CompletedProcess:
     profile = profile or Path(tempfile.gettempdir()) / "bapsla-chrome-profile"
     cmd = [chrome_path(), "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
-           "--no-default-browser-check", "--allow-file-access-from-files", "--force-device-scale-factor=1",
+           "--no-default-browser-check", "--allow-file-access-from-files", f"--force-device-scale-factor={scale}",
+           "--force-color-profile=srgb", "--font-render-hinting=none",
            f"--user-data-dir={profile}", f"--window-size={w},{h}", "--virtual-time-budget=10000",
            "--run-all-compositor-stages-before-draw", *args, url]
     return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
 
 
-def screenshot(html_path: Path, png_path: Path, w: int, h: int) -> list[str]:
+def screenshot(html_path: Path, png_path: Path, w: int, h: int, supersample: int = 1) -> list[str]:
+    """Capture exactly w×h CSS px. `supersample` > 1 rasterises at that device scale (finer anti-aliasing of
+    thin gold keylines, curved ornament and Gujarati matras) and downsamples once with a box/area filter."""
+    from bapsla.colour import save_png
     warnings = []
     png_path.parent.mkdir(parents=True, exist_ok=True)
-    res = _chrome([f"--screenshot={png_path}"], w, h, html_path.resolve().as_uri())
-    if not png_path.exists():
+    tmp = png_path.with_name(png_path.stem + ".capture.png")
+    tmp.unlink(missing_ok=True)  # never mistake a stale file for a successful capture
+    ss = max(1, int(supersample))
+    res = _chrome([f"--screenshot={tmp}"], w, h, html_path.resolve().as_uri(), scale=ss)
+    if not tmp.exists():
         raise RuntimeError(f"Chrome screenshot failed: {res.stderr[-800:]}")
-    with Image.open(png_path) as im:
-        if im.size != (w, h):
-            warnings.append(f"chrome produced {im.size}, normalised to {(w, h)}")
-            fixed = im.convert("RGB").crop((0, 0, min(w, im.width), min(h, im.height)))
-            if fixed.size != (w, h):
-                fixed = fixed.resize((w, h), Image.Resampling.LANCZOS)
-            fixed.save(png_path)
+    with Image.open(tmp) as im:
+        img = im.convert("RGB")
+    if img.size != (w * ss, h * ss):
+        warnings.append(f"capture-size: chrome produced {img.size} for {(w * ss, h * ss)} - cropped/padded, check layout")
+        fixed = Image.new("RGB", (w * ss, h * ss))
+        fixed.paste(img.crop((0, 0, min(w * ss, img.width), min(h * ss, img.height))))
+        img = fixed
+    if ss > 1:
+        img = img.reduce(ss)  # exact box filter: each output px = mean of its ss×ss samples (no ringing)
+    save_png(img, png_path)
+    tmp.unlink(missing_ok=True)
     return warnings
 
 

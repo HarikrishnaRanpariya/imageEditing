@@ -1,0 +1,60 @@
+{
+  "id": "sample-kamal-talai",
+  "created": "2026-11-27T23:09:31",
+  "venue": "main-sabha-hall",
+  "theme": "satsang",
+  "palette": "night-indigo",
+  "festival": null,
+  "event": {
+    "title": "Ravi Sabha",
+    "title_gu": "રવિ સભા",
+    "subtitle": "",
+    "date": "2026-12-06",
+    "date_text": "Sunday, 06 December 2026"
+  },
+  "screens": {
+    "left": {
+      "layout": "side/kamal-talai",
+      "slots": {
+        "photo": {
+          "media_id": "md-43-20261116B",
+          "focal": [
+            0.5,
+            0.56
+          ],
+          "zoom": 1.22
+        }
+      },
+      "text": {
+        "meta": "Sunday · 6 December 2026"
+      }
+    },
+    "center": {
+      "layout": "center/kamal-talai",
+      "slots": {
+        "thakorji": {
+          "media_id": "md-43-20261116A",
+          "focal": [
+            0.5,
+            0.46
+          ],
+          "zoom": 1.38
+        },
+        "guru": {
+          "media_id": "882498",
+          "focal": [
+            0.5,
+            0.42
+          ],
+          "zoom": 1.0
+        }
+      }
+    },
+    "right": {
+      "same_as": "left",
+      "options": {
+        "mirror": true
+      }
+    }
+  }
+}

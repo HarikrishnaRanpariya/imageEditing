@@ -53,6 +53,8 @@ svg.fx { position:absolute; left:0; top:0; width:1900px; height:1080px; }
 </defs></svg>
 <div class="canvas">
   <div class="ground"></div>
+  <!-- paper grain textures the ground only — never the darshan photos -->
+  <svg class="fx grain" viewBox="0 0 1900 1080"><rect width="1900" height="1080" filter="url(#paper)"/></svg>
   <svg class="fx" viewBox="0 0 1900 1080">
     <g opacity=".5" mask="url(#dustmask)"><rect width="1900" height="1080" filter="url(#dust)"/></g>
     <g filter="url(#brush)" fill="none" stroke="url(#leaf)" stroke-linecap="round">
@@ -77,7 +79,6 @@ svg.fx { position:absolute; left:0; top:0; width:1900px; height:1080px; }
     {{#if subtitle}}<div class="t-italic sub" data-fit data-min="{{min_text}}">{{subtitle}}</div>{{/if}}
     {{#if meta}}<div class="t-meta meta" data-fit data-min="{{min_text}}">{{meta}}</div>{{/if}}
   </div>
-  <svg class="fx grain" viewBox="0 0 1900 1080"><rect width="1900" height="1080" filter="url(#paper)"/></svg>
   <div class="vignette" style="background: radial-gradient(ellipse 80% 90% at 50% 50%, transparent 60%, rgba(0,0,0,.5) 100%)"></div>
 </div>
 </body></html>

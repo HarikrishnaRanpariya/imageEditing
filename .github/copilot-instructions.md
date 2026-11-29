@@ -38,7 +38,9 @@ left side screen 1900×1080, center stage screen 2560×768, right side screen 19
 ## Devotional guidelines (non-negotiable)
 - **Bhagwan Swaminarayan** (murti/Thakorji) and **Pragat Brahmaswarup Mahant Swami Maharaj** are the primary focus;
   the center screen must feature at least one of them (QA fails otherwise).
-- Use **authentic photographs only** (baps.org vicharan galleries or official portraits in `assets/portraits/`).
+- Use **authentic photographs only** (baps.org vicharan galleries or official portraits in `assets/portraits/`;
+  real mandirs from `config/mandirs.json` — BAPS Global Network). **"Modern" changes the design language only, never
+  the mandir, murti, guru, sampradaya facts or scripture** — see `.github/instructions/satsang-content.instructions.md`.
   Never AI-generate, morph, cartoonise, face-swap or "enhance" likenesses of Bhagwan or the Gurus.
 - Never mirror/flip, distort the aspect ratio, crop through a face, or place text over a face or murti.
 - Guru Parampara order is fixed: Bhagwan Swaminarayan → Aksharbrahma Gunatitanand Swami → Bhagatji Maharaj →

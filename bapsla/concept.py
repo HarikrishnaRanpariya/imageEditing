@@ -104,6 +104,12 @@ def scaffold(spec: dict) -> str:
         "## 9. Rejected ideas",
         f"{TODO}: what was tried or considered and why it was dropped.",
         "",
+        "## 10. Faithfulness check",
+        "Modern changes the design language only (satsang-content instructions). List the source of every element:",
+        f"- Mandir shown: {TODO} (id from `scripts/bapsla mandir list` + page URL, or \"none\"; never an invented building)",
+        f"- Murti / guru photos: {TODO} (media ids — authentic, unretouched, murti not smaller than the guru)",
+        f"- Text & scripture: {TODO} (verbatim with reference; names and honorifics exact)",
+        "",
     ]
     return "\n".join(parts)
 

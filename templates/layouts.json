@@ -3,7 +3,7 @@
   "center/sandhya": {
     "kind": "center",
     "file": "center/sandhya.html",
-    "description": "Painted dusk sky: low sun behind a silhouetted shikharbaddha mandir reflected in water; Thakorji in a gold arch window (left), Swamishri photo dissolve (right), title in the sky.",
+    "description": "Painted dusk sky: low sun behind the silhouette of the REAL mandir (options.mandir = id from `scripts/bapsla mandir list`, traced from its official photo and named under the shore line; generic decorative skyline otherwise) reflected in water; Thakorji in a gold arch window (left, the larger darshan), Swamishri photo dissolve (right, smaller), title in the sky.",
     "slots": {
       "left": {
         "role": "thakorji",
@@ -146,9 +146,9 @@
   "center/modern-architectural": {
     "kind": "center",
     "file": "center/modern-architectural.html",
-    "description": "Contemporary architectural lines around two authentic darshan photographs.",
+    "description": "Mandir in the Light — modern Swiss-grid triptych of three authentic photographs on warm-black lacquer: Thakorji (widest darshan panel) | the REAL mandir (official BAPS Global Network photo, named on screen; `mandir` slot, default los-angeles — see `scripts/bapsla mandir list`) | Swamishri (narrower). Title in the mandir's open sky. No invented architecture, no ornament.",
     "slots": {
-      "left": {
+      "thakorji": {
         "role": "thakorji",
         "query": {
           "subject": "bhagwan-swaminarayan",
@@ -157,7 +157,11 @@
           ]
         }
       },
-      "right": {
+      "mandir": {
+        "role": "mandir",
+        "mandir": "los-angeles"
+      },
+      "guru": {
         "role": "guru",
         "query": {
           "subject": "mahant-swami",
@@ -167,7 +171,8 @@
     },
     "text": [
       "title_gu",
-      "title"
+      "title",
+      "date_text"
     ]
   },
   "side/modern-editorial": {
@@ -1322,6 +1327,67 @@
       "title_gu",
       "title",
       "points"
+    ]
+  },
+  "center/kamal-talai": {
+    "kind": "center",
+    "file": "center/kamal-talai.html",
+    "description": "Lotus-pond pichwai (Kamal Talai): indigo cloth with a ruled gold border; gold line-drawn lotus pond rising from a water band, tall at the wings and low behind the darshan. Thakorji in a large gilt jharokha on the axis, Swamishri in the same jharokha at 80 % (right wing), Gujarati title inscribed on the left wing. Night palettes (night-indigo).",
+    "slots": {
+      "thakorji": {
+        "role": "thakorji",
+        "query": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami",
+            "pramukh-swami"
+          ]
+        },
+        "fallback": {
+          "subject": "murti"
+        }
+      },
+      "guru": {
+        "role": "guru",
+        "query": {
+          "subject": "mahant-swami",
+          "require_faces": true,
+          "exclude_subjects": [
+            "murti"
+          ]
+        }
+      }
+    },
+    "text": [
+      "title_gu",
+      "title",
+      "date_text"
+    ]
+  },
+  "side/kamal-talai": {
+    "kind": "side",
+    "file": "side/kamal-talai.html",
+    "description": "Companion of center/kamal-talai: indigo pichwai cloth, ruled gold border, gold lotus pond rising around a gilt jharokha darshan window (left third) + title column. options.mirror for the right screen.",
+    "slots": {
+      "photo": {
+        "role": "thakorji",
+        "query": {
+          "subject": "bhagwan-swaminarayan",
+          "exclude_subjects": [
+            "mahant-swami",
+            "pramukh-swami"
+          ]
+        },
+        "fallback": {
+          "subject": "murti"
+        }
+      }
+    },
+    "text": [
+      "title_gu",
+      "title",
+      "subtitle",
+      "meta"
     ]
   }
 }
